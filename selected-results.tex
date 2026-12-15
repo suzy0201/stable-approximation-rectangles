@@ -1,0 +1,99 @@
+% Selected statements only. The full manuscript contains the proofs.
+% Compile with pdflatex selected-results.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\begin{document}
+
+\begin{center}
+{\large\bfseries Sharp high-dimensional stable approximation on rectangles\par}
+\vspace{3pt}
+{\small Selected results from the anonymous research draft
+\quad$\cdot$\quad Version 1.1\quad$\cdot$\quad December 2026}
+\end{center}
+
+These statements are shared for independent verification. The full manuscript
+contains the proofs, the general error bound in Theorem~2, and the statement on AI use.
+
+\medskip
+\textbf{Anti-concentration for symmetric stable laws (Theorem 1, p.~2).}
+
+Let $0<\alpha<2$ and let $Z$ be a symmetric $\alpha$-stable random vector
+in $\R^d$ with $\E e^{itZ_j}=e^{-|t|^\alpha}$ for each coordinate $j$.
+For an axis-parallel rectangle $A$, write $A^h$ for the rectangle obtained by
+moving each finite face outwards by $h$. For all $x\in\R^d$ and $h>0$,
+\begin{equation}
+ \Prb\{Z+x\in A^h\setminus A\}\le C_\alpha h\,\Prb\{Z+x\notin A\}.
+ \tag{1.2}
+\end{equation}
+The constant depends only on $\alpha$. The bound includes singular target laws.
+
+\medskip
+\textbf{Sharp rates at minimal spectral mass (Corollary 1, p.~6).}
+
+Write $\nu$ for the L\'evy measure of $Z$ and
+$b_\alpha=2\Gamma(\alpha)\sin(\pi\alpha/2)/\pi$.
+Consider the case $\lambda=1$ and $K=0$ of Theorem~2.
+The target has minimal spectral mass, so
+$\nu\{z:\norm z>t\}=b_\alpha t^{-\alpha}$ for $t>0$.
+For $n,d\ge 2$, let $X_1,\ldots,X_n$ be independent random vectors in $\R^d$
+with laws $\mu_i$. The average law $n^{-1}\sum_i\mu_i$ agrees with $\nu$
+on $\{z:\norm z>R_0\}$, where $R_0=\max\{2,(4b_\alpha)^{1/\alpha}\}$.
+For sufficiently large fixed $B_0$, assume $b_\alpha\le H\le B_0d$ and
+\[
+ \max_{i,j}\sup_{t>0}t^\alpha\Prb(|X_{ij}|>t)\le B_0,\qquad
+ \max_i\sup_{t>0}t^\alpha\Prb(\norm{X_i}>t)\le H.
+\]
+Set $S_n=n^{-1/\alpha}(\sum_i X_i-c_n)$, where $c_n=0$ for $\alpha<1$
+and $c_n=\sum_i\E X_i$ for $\alpha>1$. At $\alpha=1$ use
+$c_n=\lim_{T\to\infty}\sum_i\E\,\mathrm{clip}_T(X_i)$, with each
+coordinate clipped to $[-T,T]$ before taking expectations.
+
+The worst rectangle distance $D(n,d,1,H,0)$ is the supremum of
+$|\Prb(S_n\in A)-\Prb(Z\in A)|$ over all such arrays, targets and
+axis-parallel rectangles $A$. With $L=\log(ed)$, the draft gives
+\begin{equation}
+ D(n,d,1,H,0)\asymp
+ \begin{cases}
+  n^{-1}, &0<\alpha<1/2,\\
+  n^{-1}\bigl[1+\log\min\{n,L\}\bigr], &\alpha=1/2,\\
+  n^{-(1-\alpha)/\alpha}, &1/2<\alpha<1,\\
+  1\wedge\sqrt{L/n^{(2-\alpha)/\alpha}}, &1\le\alpha<2.
+ \end{cases}
+ \tag{1.16}
+\end{equation}
+The comparison is uniform in $n,d,H$. The lower bound concerns the
+joint supremum over arrays and targets.
+
+\medskip
+\textbf{How fast can the dimension grow?}
+For fixed $0<\alpha<1$ the worst error in this class converges to zero
+uniformly over all admissible $d,H$. For fixed $1\le\alpha<2$ it converges
+to zero along an admissible sequence $(d_n,H_n)$ precisely when
+$\log(ed_n)=o(n^{(2-\alpha)/\alpha})$. In particular, at the Cauchy index
+$\alpha=1$ the condition is $\log(ed_n)=o(n)$.
+
+\medskip
+\textbf{Beyond exact average tails (Theorem 2, p.~5).}
+
+In the general case, $\lambda$ bounds the normalized spectral mass. The
+average law may differ from $\nu$ on dyadic annuli, subject to the
+H\"older test bound (1.6) with parameters $K,p,s$. Fix $0<\alpha<2$, $p>\alpha$,
+$0<s\le 1$ and a sufficiently large $B_0$. Under (1.1) and (1.4)--(1.7),
+the two-sided bound for the joint supremum is
+\begin{equation}
+ D(n,d,\lambda,H,K)\asymp 1\wedge(I_\alpha+B_\alpha).
+ \tag{1.15}
+\end{equation}
+Here $I_\alpha$ is the baseline term and $B_\alpha$ accounts for the
+allocation of jumps among summands. Equations (1.8)--(1.14) on pp.~4--5
+define both quantities. The comparison constants depend only on
+$\alpha,p,s,B_0$.
+\end{document}

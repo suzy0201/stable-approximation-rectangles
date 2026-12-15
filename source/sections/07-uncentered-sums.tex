@@ -1,0 +1,283 @@
+\section{Upper bounds for uncentered sums}\label{sec:part-7}
+
+For~$0<\alpha<1$ we have~$S_n=\sum_i Y_i$ with~$Y_i=n^{-1/\alpha}X_i$. The reference rows~$V_i$ of Section~\ref{sec:coupling} separate two errors. We control the passage back to the observations by the baseline term~$I_\alpha$ of~\eqref{eq:mainraw} and a common small-ball radius for the rows. Comparing the reference sum with~$Z$ also involves pairs of jumps from the same row. Their contribution depends on the allocation term~$B_\alpha$ of~\eqref{eq:mainhet}.
+
+\begin{lemma}[Rectangle bound for uncentered sums]\label{lem:uncentered-rectangles}
+Fix~$0<\alpha<1$, $p>\alpha$, $0<s\le1$ and a sufficiently large~$B_0$. There is a constant~$C=C(\alpha,p,s,B_0)$ such that for all integers~$n,d\ge2$, all parameters satisfying~\eqref{eq:parameters}, every symmetric stable target~$Z$ as in~\eqref{eq:mainlevy} with~$\Lambda\le\lambda$ and all independent summands satisfying~\eqref{eq:mainweak} and~\eqref{eq:mainann},
+\begin{equation*}
+ \dist(S_n,Z)\le C[1\wedge(I_\alpha+B_\alpha)]\,.
+\end{equation*}
+\end{lemma}
+
+When~$K=0$ we take~$w=0$. For~$K>0$ the exceptional rule for~$w$ applies precisely when~$\lambda<2$, $\alpha<p\le s$ and~$p<1$. In this case put~$\varepsilon=Kn^{1-p/\alpha}$. For~$0<\varepsilon\le c_0$ we use~\eqref{eq:mainspecial}, including the minimum of~$d$ and~$\log(1/\varepsilon)$ at~$p=s$. For~$\varepsilon>c_0$ we have~$w=1$. The threshold is the one fixed in the definition of~$I_\alpha$. In all other cases with~$K>0$, including~$p=s=1$, we use the equation for~$w$ involving~\eqref{eq:mainJ}.
+
+We first compare the reference sum directly with~$Z$, then transfer the bound to~$S_n$. The transfer in Sections~\ref{sec:rawstandard} and~\ref{sec:rawspecial} accepts any bound for the reference sum. The direct comparison~\eqref{eq:rawrough} suffices for~$0<\alpha<1/2$ and in part of the remaining range.
+
+For the finer estimate we replace jumps in order of increasing radius. This leaves larger Poisson points available to smooth the mixed difference on each small annulus. At~$\alpha=1/2$ a bound by absolute increments can charge the same amount on every scale even for fixed~$d$. We retain the signs within each small annulus where this loss occurs. The proof ends in Section~\ref{ah:sec:hrestore}.
+
+We take path errors to be suprema over times and rectangles. For a positive supremum we can always choose a time and a rectangle giving at least half its value.
+
+\subsection{A preliminary comparison for \texorpdfstring{$0<\alpha<1$}{0 < alpha < 1}}\label{sec:rawbase}
+The direct comparison uses the smaller jump in a mixed difference to estimate the change in a ramp. Set~$F_\alpha(0)=0$ and, for~$0<t\le1$, put
+\begin{equation*}
+ F_\alpha(t)=
+ \begin{cases}
+ t,&0<\alpha<1/2,\\
+ t\log(e/t),&\alpha=1/2,\\
+ t^{(1-\alpha)/\alpha},&1/2<\alpha<1,
+ \end{cases}
+ \qquad U_\alpha=n^{-1}+F_\alpha(1/n)+\delta F_\alpha(\kappa)\,.
+\end{equation*}
+We will prove
+\begin{equation}\label{eq:rawrough}
+ \dist(S_n,Z)\lesssim 1\wedge(I_\alpha+U_\alpha).
+\end{equation}
+A strip of width~$r$ and the aggregate tail give the factor~$r^{1-\alpha}$. Capping a row tail of order~$ur^{-\alpha}$ at one leads to the following bound for~$0\le u\le1$.
+\begin{equation}\label{eq:ir-F}
+ u+\sum_{j\ge0,\ r=2^{-j}} r^{1-\alpha}\min(1,u r^{-\alpha})\le C F_\alpha(u)\,.
+\end{equation}
+For~$u>0$ the scales below~$u^{1/\alpha}$ contribute~$O(u^{(1-\alpha)/\alpha})$. Above it we sum~$u r^{1-2\alpha}$. The largest scales dominate for~$\alpha<1/2$, the smallest for~$\alpha>1/2$. At equality each of~$O(\log(e/u))$ scales contributes~$u$. For~$u=0$ the sum vanishes.
+
+For the reference rows of Section~\ref{sec:coupling} we show
+\begin{equation}\label{eq:ir-final-ref}
+ \dist\Big(\sum_i V_i,Z\Big)\le C U_\alpha
+\end{equation}
+for small~$U_\alpha$. Start at~$Z$, realized as the absolutely convergent sum of Poisson points of intensity~$\nu$. We transfer part of this intensity to independent single-point rows. Write~$\xi_i$ for the restriction of~$\nu_i$ to the points to be replaced in row~$i$. The current sum~$W$ consists of independent~$\operatorname{Ber}(\beta_i)$ rows and an independent Poisson process of intensity~$\nu-\sum_i\beta_i$.
+
+The cutoffs below give~$\beta_i\le\xi_i$ and~$\xi_i(\R^d)\le1/4$. Since row~$i$ is zero with probability at least~$3/4$, deleting only this row gives~$\mathcal L(W^{-i})\le(4/3)\mathcal L(W)$. On the direct path~$\beta_i=t\xi_i$, $0\le t\le1$. The varying Poisson intensity in~\eqref{eq:ir-derivative} is~$(1-t)\sum_i\xi_i$, of mass at most~$n/4$, and the independent background has intensity~$\nu-\sum_i\xi_i$.
+
+Let~$e_*$ be the supremum of~$\dist(W,Z)$ along the path. Omit empty rectangles and the whole space. For any maximum~$M$ of positively weighted face violations, including fixed translations,
+\begin{equation*}
+ \PP\{|M(W)|\le l\}\le\PP\{|M(Z)|\le l\}+2e_*\qquad(l\ge0)\,.
+\end{equation*}
+Subtract~$\{M<-l\}$ from~$\{M\le l\}$. The strict sublevel is an increasing union of closed rectangles, possibly empty. This subtraction retains any atom at~$-l$, including when~$l=0$. If~$W=X+U$ with independent summands and~$\PP(\|U\|\le b_0)\ge c'>0$, the unweighted maximum~$\Phi$ of Section~\ref{sec:perturb} satisfies for fixed~$v$
+\begin{equation*}
+ c'\PP\{|\Phi(X+v)|\le l\}\le\PP\{|\Phi(W+v)|\le l+b_0\}
+ \lesssim l+b_0+e_*
+\end{equation*}
+by~\eqref{eq:actwosided}. Take~$l=r+h$ for a shift of length~$r$ and multiply by~$1\wedge(r/h)$, using one for~$r>1$. This gives~\eqref{eq:rowramp} at~$X$ for~$h>0$, $h\ge b_0$, also when~$U=0$.
+
+\subsubsection{Bounded spectral mass}
+For~$\lambda<2$ let~$\xi_i$ be the part of~$\nu_i$ above~$b_G=(C_b/n)^{1/\alpha}$ in~$G$ and above~$b_D=[C_b(\kappa\vee n^{-1})]^{1/\alpha}$ in~$D$. By~\eqref{eq:ir-colors} a fixed large~$C_b$ gives both cutoffs above~$r_0$ and~$\xi_i(\R^d)\le1/4$. Multiply each total tail by its largest row tail capped at one. By~\eqref{eq:ir-colors} and~$(x+y)^2\le2(x^2+y^2)$,
+\begin{equation*}
+ \sum_i q_i(r/2)^2\lesssim r^{-\alpha}
+ [\min(1,n^{-1}r^{-\alpha})+\delta\min(1,\kappa r^{-\alpha})]\,.
+\end{equation*}
+If the smaller radius lies in~$(r/2,r]$, $r\le1$, bound the mixed difference in~\eqref{eq:ir-derivative} by two increments of the smaller jump, one translated by the other jump. By~\eqref{eq:rowramp} their expected absolute values sum to at most~$C(1+e_*/h)r$. Both row measures are restricted to radii above~$r/2$, so the preceding sum of squares applies. When both radii exceed one, use the bound two and~$\sum_i q_i(1)^2\lesssim n^{-1}+\delta\kappa$.
+
+Integrate to any time, using~\eqref{eq:ir-F} with~$u=1/n,\kappa$. The two ramps bound the indicator from below and above and cost~$O(h)$ at~$Z$ by~\eqref{eq:actwosided}. Thus~$e_*\le Ch+C(1+e_*/h)U_\alpha$. Take~$h=C'U_\alpha$ with~$C'$ large and absorb.
+
+The following passage from the endpoint to the full reference sum works for any path with these cutoffs. Draw the reference rows independently. Keep~$V_i$ if its norm exceeds the cutoff for its direction and use zero otherwise. Add the independent residual Poisson sum to obtain the path endpoint. Restore the discarded points and remove the Poisson sum as an extra row. The expected norms of these changes sum to at most
+\begin{equation*}
+ 2\int\|z\|\,(\nu-\textstyle\sum_i\xi_i)(dz)
+ \lesssim b_G^{1-\alpha}+\delta b_D^{1-\alpha}\,.
+\end{equation*}
+Use four times this bound as the radius in~\eqref{eq:ir-transfer}. Each starting row lies inside with probability at least~$3/4$ by its atom at zero or, for the extra row, by Markov's inequality. The resulting error is~$C(e_*+b_G^{1-\alpha}+\delta b_D^{1-\alpha})$, proving~\eqref{eq:ir-final-ref} since~$u^{(1-\alpha)/\alpha}\le F_\alpha(u)$ on~$[0,1]$ and~$F_\alpha(\kappa\vee n^{-1})\le F_\alpha(\kappa)+F_\alpha(1/n)$.
+
+\subsubsection{Arbitrary spectral mass}
+For~$\lambda\ge2$ we have~$\delta=1$, so small~$U_\alpha$ implies small~$\kappa=H/n$. Take~$\xi_i=\nu_i|_{\{\|z\|>b\}}$ with~$b=(C_b\kappa)^{1/\alpha}$. Fix~$C_b$ large by~\eqref{eq:ir-reference} so that~$b>r_0$ and~$q_i(b)\le1/4$, then take~$\kappa$ small so that~$b<1$.
+
+For small~$\kappa$, Lemma~\ref{lem:achit} gives, with~$m=m_A$ and even after deleting one row,
+\begin{equation}\label{eq:ir-witness}
+ \PP\{V_A(W+y)\le u\}\le C/m+C\exp\{-cm/(1+r_A(y))^\alpha\},\qquad 0\le u\le1\,.
+\end{equation}
+Indeed, by symmetry and~\eqref{eq:ir-reference} the positive score tail after deletion is at least~$[(m-1)/2-C\kappa]v^{-\alpha}$ for~$v\ge2$, even if the aggregate intensity agrees with~$\nu$ only above two and is dominated by~$\nu$ elsewhere. This suffices for~$m\ge2$. Otherwise use one.
+
+If~$e_*=0$ only the endpoint remains. For~$e_*>0$ fix a rectangle and time giving error at least~$e_*/2$. By~\eqref{eq:ir-witness} at~$u=0$, $y=0$ for~$W$ and~$Z$ we have~$me_*\lesssim1$. Choose~$\omega>0$ using this bound. Use ramps~$f$ in~$V_A$ of width~$h=\omega m e_*<1/128$ for both signs, at stable error~$O(h/m)$ by~\eqref{eq:relshell}.
+
+Keep this rectangle and width at every time. For~$c=1/16$, $r_A(v)\le c$ and~$0\le l\le c$,
+\begin{equation*}
+ \PP\{|V_A(W+v)|\le C(l+h)\}\lesssim (l+h)/m+e_*\lesssim_\omega(l+h)/m\,.
+\end{equation*}
+In fact, at a ramp level~$|\tau|\le h$ the thresholds~$t'_f=t_f-\ell_fv+\tau/w_f$ satisfy
+\begin{equation*}
+ (1-c-h)/w_f\le1+(t'_f)_+\le(1+c+h)/w_f\,.
+\end{equation*}
+By the weight comparison following~\eqref{eq:actwosided}, every nonempty level has mass comparable to~$m$. At~$\tau=0$ the adjusted width is at most~$C(l+h)/(1-c)$. Use the strip comparison and~\eqref{eq:relshell} if this is at most~$1/8$. Otherwise~$l+h$ is bounded below and~\eqref{eq:achit} at a fixed level suffices. Multiplying by~$(4/3)\min(1,l/h)$ gives a bound~$C_\omega l/m$ for an increment of projected size~$l$ after deletion.
+
+For the last band in Section~\ref{ah:sec:path} we need a cutoff on the original radius~$\|z\|$. In this estimate only, let~$L\ge0$ denote that cutoff. At any time, even after earlier bands have been replaced,
+\begin{equation}\label{eq:projected-pairs}
+ \sum_i\iint_{\|z\|>L}\E|\Delta_y\Delta_z f(W^{-i})|\,\nu_i(dy)\nu_i(dz)
+ \lesssim_\omega \kappa+\int_0^c t^{-\alpha}\min\{1,\kappa(t\vee L)^{-\alpha}\}\,dt\,.
+\end{equation}
+If both projected radii are at most~$c$, take the increment of the smaller point at zero translation and at the other point. Integrate the resulting bound~$C_\omega\min(r_A(y),r_A(z))/m$ by layers. The total tail for~$r_A(y)>t$ is at most~$(m-1)t^{-\alpha}$. For~$r_A(z)>t$ and~$\|z\|>L$ the row tail is at most~$1\wedge C\kappa(t\vee L)^{-\alpha}$. Zero projections give zero differences.
+
+If both exceed~$c$, integrate the larger projected radius~$v$ against~$\nu$. The other row mass is~$O(\kappa)$ and all translations have projected radius at most~$2v$. By~\eqref{eq:ir-witness} we obtain
+\begin{equation*}
+ C\kappa(m-1)\int_c^\infty [m^{-1}+\exp(-c'm/(1+2v)^\alpha)]v^{-1-\alpha}\,dv\lesssim\kappa
+\end{equation*}
+since~$1+2v\lesssim v$ there and~$d(mv^{-\alpha})=-\alpha m v^{-1-\alpha}\,dv$.
+
+When just one projected radius exceeds~$c$, group the smaller projected radius in~$(l/2,l]$, $l=c2^{-j}$. Its row mass is~$O(\kappa l^{-\alpha})$ and the larger point has total mass~$O(m)$, giving~$O_\omega(\kappa l^{1-\alpha})$ for the untranslated difference. To bound the translated difference put~$B=\{r_A>c\}$ and~$S=\{|V_A|\le l+h\}$. If~$N$ counts both row and Poisson points in~$B$, then
+\begin{equation*}
+ \sum_i\int_B\PP\{W^{-i}+x\in S\}\,\nu_i(dx)
+ \le\tfrac43\E[N\ind_{\{W\in S\}}]\,.
+\end{equation*}
+The part~$\beta_i$ restores row~$i$. For the rest use~$\mathcal L(W^{-i})\le(4/3)\mathcal L(W)$, then~$\sum_i(\nu_i-\beta_i)\le\nu-\sum_i\beta_i$ and~\eqref{eq:acmecke}. This works at both endpoints. Independence gives~$\log\E e^N\le(e-1)\nu(B)\lesssim m$. For~$p_S=\PP(W\in S)>0$, Jensen's inequality conditional on~$W\in S$ gives
+\begin{equation*}
+ \E[N\ind_{\{W\in S\}}]\le p_S(Cm+\log(1/p_S))
+  \lesssim_\omega(l+h)[1+\log(e+1/(l+h))]\,.
+\end{equation*}
+Here~$p_S\lesssim_\omega(l+h)/m$ and~$p_S\log((l+h)/p_S)\le(l+h)/e$. The expectation vanishes for~$p_S=0$. Multiplying by~$C\kappa l^{-\alpha}\min(1,l/h)$ leaves a summable bound~$C_\omega\kappa(1+j)l^{1-\alpha}$, proving~\eqref{eq:projected-pairs}.
+
+On the direct path we may take absolute values in~\eqref{eq:ir-derivative} and enlarge~$t\xi_i\otimes\xi_i$ to~$\nu_i\otimes\nu_i$. Take~$L=0$ in~\eqref{eq:projected-pairs}. Integrating in time and applying~\eqref{eq:ir-F} on dyadic intervals gives~$e_*/2\le C\omega e_*+C_\omega F_\alpha(\kappa)$. Fix~$\omega$ small and absorb.
+
+At the endpoint keep the points of~$V_i$ above~$b$ and draw the residual Poisson process independently. For fixed~$A$ let~$T$ be the sum of the projected radii of the small reference and Poisson points. Each jump is at most~$b$. By independence across rows and~$e^{x/b}-1\le(e-1)x/b$ on~$[0,b]$, without conditioning on the large points,
+\begin{equation*}
+ \E T\le2\int_{\{r_A\le b\}}r_A\,d\nu\lesssim m b^{1-\alpha},\qquad
+ \log\E e^{T/b}\le(e-1)\E T/b\lesssim m b^{-\alpha}\,.
+\end{equation*}
+Thus~$T\le C'm b^{1-\alpha}$ except with probability at most~$e^{-m b^{-\alpha}}\lesssim b^{1-\alpha}$. If~$C'm b^{1-\alpha}\le1/8$, apply~\eqref{eq:relshell} plus~$2e_*$ to the strip of this width at the path endpoint. Otherwise~\eqref{eq:ir-witness} bounds both hitting probabilities by~$C/m\lesssim b^{1-\alpha}$ since~$q_i(2)\le1/4$ and both intensities agree with~$\nu$ above two. Any path to this endpoint thus gives error~$C(e_*+b^{1-\alpha})$, proving~\eqref{eq:ir-final-ref}.
+
+\subsubsection{Passing from the reference rows to the sample}\label{sec:rawstandard}
+We now leave the direct path. Write~$e_V=\dist(\sum_iV_i,Z)$ and put~$B_*=C(n^{-1}+\kappa)^{1/\alpha}$. For either choice of~$w$ we prove, independently of the size of~$U_\alpha$,
+\begin{equation*}
+ \dist(S_n,Z)\lesssim e_V+B_*+I_\alpha\,.
+\end{equation*}
+For~$C$ large and~$B_*<1$, each~$V_i$ has norm at most~$B_*$ with probability at least~$3/4$ by~\eqref{eq:ir-colors} or~\eqref{eq:ir-reference}. Indeed, for~$\lambda<2$ add the two row tails at~$B_*$, while for~$\lambda\ge2$ the condition~$B_*<1$ forces~$\kappa=H/n$. It suffices to consider small~$e_V+B_*+I_\alpha$, since otherwise the bound follows from~$\dist(S_n,Z)\le1$.
+
+The displacement cutoff requires only small~$I_\alpha$. In the regime of~\eqref{eq:mainJ}, including~$K=0$, put~$t_0=\psi^{-1}(w)$ and~$q=a\vee t_0$. Then~$J(q)=w<1$, also for~$K=w=t_0=0$. Fix~$C_3\ge1$ with~$C_3a\ge2r_0$. Call a pair small if both endpoint norms are at most~$C_3a$.
+
+Write~$D_i=Y_i-V_i$. Outside the small pairs, on~$\{\|D_i\|>t_0\}$ the larger endpoint has norm greater than~$\max(C_3a,t_0/2)$. Its band~$(r,2r]$ therefore has~$4r>q$. For retained pairs, $l=\|D_i\|\le r/8$ gives~$1\wedge l\le(r\wedge r^s)(l/r)^s$. Integrating against the retained plan costs at most~$CK_n r^{-p}(r\wedge r^s)$ by Section~\ref{sec:coupling}. Alternatively, use~$1\wedge l\le1\wedge r$ and the reference mass~$O(\lambda r^{-\alpha})$. Taking the smaller bound gives the first minimum in~\eqref{eq:mainJ}.
+
+Residual endpoints may lie in different bands. Charge twice the larger truncated radius to the band of the larger endpoint. The residual sample and reference masses there are at most
+\begin{equation*}
+ C\min\{n,Hr^{-\alpha},K_n r^{-p}\},\qquad C\min\{\lambda r^{-\alpha},K_n r^{-p}\}\,,
+\end{equation*}
+respectively. Indeed, the discarded mass on either side of the original plan costs at least~$8^{-s}$ per unit. The other bounds come from the sample size, the radial tail in~\eqref{eq:mainweak} and the target tail in~\eqref{eq:mainlevy}. Multiplying by~$1\wedge r$ gives the second summand of the integrand in~\eqref{eq:mainJ} for the sample and at most the first for the reference, since~$1\wedge r\le r\wedge r^s$. Each summand at~$r$ is comparable to its integral against~$dx/x$ on~$[4r,8r]$, where all powers vary by bounded factors. These intervals lie above~$q$ and have disjoint interiors. Hence
+\begin{equation}\label{eq:large-residual}
+ \sum_i\E[(1\wedge\|D_i\|)\ind_{\{\|D_i\|>t_0,\ \max(\|Y_i\|,\|V_i\|)>C_3a\}}]
+ \lesssim J(q)=w.
+\end{equation}
+Including the small pairs gives a cutoff~$u\ge0$ with
+\begin{equation}\label{ah:eq:cut}
+ \psi(u)\lesssim I_\alpha,\qquad
+ \sum_i\E[(1\wedge\|D_i\|)\ind_{\{\|D_i\|>u\}}]\lesssim I_\alpha\,.
+\end{equation}
+Indeed, if~$na\le\psi(a)$, take~$u=t_0$ and add at most~$2C_3na$ to~\eqref{eq:large-residual}. Otherwise take~$u=t_0\vee(2C_3a)$, which excludes all small pairs and satisfies~$\psi(u)\lesssim w+\psi(a)$.
+
+In the ordinary case, including~$K=0$, first form the independent rows~$V_i+D_i\ind_{\{\|D_i\|>u\}}$. In~\eqref{eq:ir-transfer} the starting rows are~$V_i$, $B=B_*$ and~$D_0\lesssim I_\alpha$ by~\eqref{ah:eq:cut}. This proves the desired bound for the new sum, which equals~$S_n$ if~$u=0$.
+
+For~$u>0$ put~$D_i'=D_i\ind_{\{\|D_i\|\le u\}}$. By~\eqref{eq:mainweak} and~\eqref{eq:ir-reference} at~$v/2$ we have~$\sum_i\PP(|D_{ij}'|>v)\lesssim v^{-\alpha}$. Integration to~$u$, convexity and independence give
+\begin{equation*}
+ \log\E\exp\Big(\frac{\vartheta}{u}\sum_i|D_{ij}'|\Big)
+ \le\frac{e^\vartheta-1}{u}\sum_i\E|D_{ij}'|
+ \lesssim u^{-\alpha}(e^\vartheta-1)\qquad(\vartheta>0)\,.
+\end{equation*}
+For~$\vartheta=1\vee\log(1+u^\alpha L)$, $L=\log(ed)$, a union bound gives for~$z\ge0$, outside probability~$e^{-z}$,
+\begin{equation*}
+ \max_j\sum_i|D_{ij}'|
+ \le\frac{u}{\vartheta}\big[L+C u^{-\alpha}(e^\vartheta-1)+z\big]
+ \le C'\psi(u)+uz\,.
+\end{equation*}
+Take~$z=\log(1/I_\alpha)$. Since~$u^{1-\alpha}\lesssim I_\alpha$, we have~$uz\lesssim I_\alpha$. Outside probability~$I_\alpha$ the intermediate sum and~$S_n$ thus differ by at most~$C I_\alpha$ in maximum norm. Test the intermediate sum on the expanded and contracted rectangles, allowing an empty contraction. The cost at~$Z$ is~$O(I_\alpha)$ by~\eqref{eq:actwosided}. This argument allows the small displacement to depend on the intermediate sum.
+
+\subsubsection{The exceptional regime near unit spectral mass}\label{sec:rawspecial}
+Now suppose~$K>0$, $\lambda<2$, $\alpha<p\le s$, $p<1$ and~$0<\varepsilon\le c_0$. Summing the transport bounds~$\varepsilon r^{s-p}$ alone over large bands would give a divergent series. We estimate the probability of crossing a face along a ray instead. Switch from the full~$V_i$ to~$Y_i$ only on retained pairs in bands~$r\ge16$, obtaining~$\widetilde Y_i$. This preserves the probability within radius~$B_*<1$. Since~$K_n\asymp\varepsilon$,
+\begin{equation*}
+ \sum_i\E(1\wedge\|Y_i-\widetilde Y_i\|)
+ \lesssim nr_0+\varepsilon\sum_{r<16}r^{1-p}+
+ \varepsilon\sum_r(1\wedge r)r^{-p}\lesssim I_\alpha\,.
+\end{equation*}
+Charge~$nr_0$ for endpoints inside radius~$r_0$, use~$l\le r^{1-s}l^s$ for retained lengths and count residual endpoints in their own bands. Both series converge since~$0<p<1$. Also~$\varepsilon\le w$ and~$nr_0\lesssim na=\lambda a^{1-\alpha}\lesssim I_\alpha$.
+
+Mix the laws of~$V_i$ and~$\widetilde Y_i$ independently with weights~$1-t,t$, $0\le t\le1$. Write~$S,S^{-i}$ for the full and deleted sums and~$e_*$ for this path's supremal error. The retained plan~$\pi_{i,r}$ of row~$i$ uses only~$y,z\in A_r$ with~$\|y-z\|\le r/8$, excluding~$\partial$. For either ramp~$f=f_h^\pm$, $B_*\le h<1$, differentiating the product of the row laws gives
+\begin{equation*}
+ \frac{d}{dt}\E f(S)
+ =\sum_i\sum_{r\ge16}\int\E[f(S^{-i}+y)-f(S^{-i}+z)]\,d\pi_{i,r}(y,z)\,.
+\end{equation*}
+Fix~$y,z$ and put~$l=\|y-z\|$. An independent mixed row has norm at most~$h$ with probability at least~$3/4$. A nonzero difference requires~$|\Phi(S^{-i}+z)|\le l+h$. Restoring the row on this small-ball event gives
+\begin{equation*}
+ \E|f(S^{-i}+y)-f(S^{-i}+z)|
+ \lesssim(1\wedge(l/h))\PP\{|\Phi(S+z)|\le l+2h\}\,.
+\end{equation*}
+By~\eqref{eq:rowramp} and~$1\wedge l\le l^s$ the contribution per band is at most~$C(1+e_*/h)\varepsilon r^{s-p}$ since~$\sum_i\int l^s\,d\pi_{i,r}\lesssim\varepsilon r^{s-p}$. For~$\eta=1\wedge d(\lambda-1)$ we also have
+\begin{equation*}
+ \sigma\{\min_j|\theta_j|<1/2\}
+ \le\sigma(\mathbb S_\infty)\wedge
+ \sum_j\frac{\int(1-|\theta_j|^\alpha)\,d\sigma}{1-2^{-\alpha}}\lesssim\eta\,.
+\end{equation*}
+On these rays the reference marginal costs at most~$C\eta r^{-\alpha}$ per band. Take the minimum with the transport bound and sum. Each band radius lies in some~$[2^j,2^{j+1})$ with at most one radius per such interval, giving the series in~\eqref{eq:mainspecial} up to~$C(1+e_*/h)$.
+
+On rays~$z=x\theta$ with~$\min_j|\theta_j|\ge1/2$, fix~$v>0$. For~$l\le v$ enlarge the strip to width~$v+2h$. The law of~$S$ is common to all rows, so we can sum first and bound the reference marginal by~$\nu$. For fixed~$S$, the increasing and decreasing envelopes in~$\Phi(S+x\theta)$ each have absolute slope at least~$1/2$ when present. If the maximum lies in the strip, one envelope lies there. Each spends length at most~$4(v+2h)$ in the strip, giving a total of at most~$8(v+2h)$. Since~$(v+2h)\min(1,v/h)\le3v$, the radial density and the moment bound for~$l>v$ give
+\begin{equation*}
+ C\left(r^{-1-\alpha}v+\varepsilon r^{s-p}v^{-s}\right)\,.
+\end{equation*}
+Set~$r_*=\varepsilon^{-1/(1+\alpha+s-p)}$. For~$r\ge r_*$ take~$v=(r/r_*)^{(1+\alpha+s-p)/(1+s)}$, so that
+\begin{equation*}
+ r^{-1-\alpha}v=\varepsilon r^{s-p}v^{-s}
+ =r_*^{-1-\alpha}(r/r_*)^{-(\alpha s+p)/(1+s)}\,.
+\end{equation*}
+The sum is~$O(r_*^{-1-\alpha})$. Below~$r_*$ the transport estimate gives, apart from~$C(1+e_*/h)$,
+\begin{equation*}
+ \varepsilon\sum_{16\le r<r_*}r^{s-p}\lesssim
+ \begin{cases}
+ \varepsilon^{(1+\alpha)/(1+\alpha+s-p)},&p<s,\\
+ \varepsilon[1+\log(1/\varepsilon)],&p=s\,.
+ \end{cases}
+\end{equation*}
+For~$p=s<1$ return to the deleted sum on these same rays. If~$\|S^{-i}\|<r/8$, a nonzero difference requires some~$|t_f|\in[r/8,3r]$ since~$r/2\le|z_j|\le2r$, $l\le r/8$ and~$h<1\le r/16$. Each of the at most~$2d$ thresholds meets this condition on a bounded number of dyadic bands. Thus only~$O(d)$ bands qualify, each contributing at most~$C(1+e_*/h)\varepsilon$.
+
+Elsewhere we need~$\|S^{-i}\|\ge r/8$. The aggregate radial tail is~$O(x^{-\alpha})$ by comparability of retained radii, so truncation at~$r/8$ and Markov's inequality give probability~$O(r^{-\alpha})$. Independence from the pair being inserted lets us take the smaller of this probability bound and the increment bound~\eqref{eq:rowramp}. Since
+\begin{equation*}
+ \min(l,r^{-\alpha})\le l^s r^{-\alpha(1-s)},\qquad
+ \sum_{r\ge16}\varepsilon r^{-\alpha(1-s)}\lesssim\varepsilon
+\end{equation*}
+the total on these rays is also bounded by~$C(1+e_*/h)\varepsilon(1+d)$. This gives the minimum in~\eqref{eq:mainspecial}.
+
+Integrating the derivative and using both ramps gives~$e_*\le e_V+Ch+C(1+e_*/h)w$. Take~$h=C'(e_V+B_*+I_\alpha)$ with~$C'$ large, then take the error range small enough that~$h<1$. Since~$w\le I_\alpha$ here, we can absorb the term containing~$e_*$ on the right. Finally use~\eqref{eq:ir-transfer} from~$\widetilde Y_i$ to~$Y_i$ with the preserved small-ball probability at~$B_*$ and the remaining cost in the first estimate of this subsection.
+
+Since~$\kappa^{1/\alpha}\le\kappa F_\alpha(\kappa)\le\delta F_\alpha(\kappa)$, we have~$B_*\lesssim U_\alpha$. Thus~\eqref{eq:ir-final-ref} gives~\eqref{eq:rawrough}, using one outside the small range. For~$0<\alpha<1/2$ this suffices since~$U_\alpha=2/n+\delta\kappa\le2I_\alpha+B_\alpha$.
+
+\subsection{Interpolation for \texorpdfstring{$1/2\le\alpha<1$}{1/2 <= alpha < 1}}\label{ah:sec:hprep}
+Through Section~\ref{ah:sec:hrestore} take~$1/2\le\alpha<1$ and put
+\begin{equation*}
+ q=(1-\alpha)/\alpha,\qquad k=1\vee(n\kappa),\qquad \mathcal E=I_\alpha+B_\alpha\,.
+\end{equation*}
+Assume~$\mathcal E$ small. We have~$L/G_\kappa=\min\{L,\log(e+n\kappa)\}\asymp\log(e+k)$ by~$n\kappa\le H\le B_0d$, and~$I_\alpha\ge a^{1-\alpha}\ge n^{-q}$ by~$na=\lambda a^{1-\alpha}$.
+
+For~$1/2<\alpha<1$ only~$\delta\kappa^q$ in~\eqref{eq:rawrough} can be too large. It vanishes at~$\delta=0$ and is~$O(I_\alpha)$ for bounded~$k$. For~$\delta>0$ its ratio to the other term in the minimum of~\eqref{eq:mainhet} is~$[\delta/(\kappa G_\kappa)]^{1-q}$, so a bounded ratio suffices. For~$\lambda\ge2$ bounded~$H/\lambda$ also suffices since~$\kappa=H/n$ and~$I_\alpha\ge(\lambda/n)^q$.
+
+At~$\alpha=1/2$ the factor~$\log(en)$ multiplying~$1/n$ must be reduced to~$1+\log\min\{n,L\}$ even at~$\delta=0$. For~$\delta>0$ the required factor on~$\delta\kappa$ is~$1+\log\min\{1/\kappa,G_\kappa/\delta\}$. If~$\lambda\ge2$ and~$1/(\kappa G_\kappa)$ is bounded, this differs from~$\log(e/\kappa)$ by~$O(1)$ and~$n^{-1}\log(en)\lesssim\kappa\log(e/\kappa)$, so~\eqref{eq:rawrough} suffices.
+
+\subsubsection{Coordinate marks and strip bounds}
+Use the pairs of Section~\ref{sec:coupling}. Fix the same coordinate map~$(Py)_j=c_jy_{k_j}$, $|c_j|\le1$, for all rows and apply it before choosing the mark. For~$v=PV_i$ set
+\begin{equation}
+ W=PY_i\ind_{\{\|PY_i-v\|\le\|v\|/2\}},\qquad E=v-W .
+ \label{ah:eq:proxy}
+\end{equation}
+By Lemma~\ref{lem:projected-mark-tails},
+\begin{equation*}
+ \|W\|\le2\|v\|,\quad \|E\|\le2\min(\|D_i\|,\|v\|),\quad
+ \PP(|W_j|>r)\le B_0/(nr^\alpha),\quad\sum_i\PP(|E_{ij}|>r)\lesssim r^{-\alpha}\,.
+\end{equation*}
+We use the coordinate tail of~$W$ row by row and that of~$E$ after summing over rows. Both marks vanish at~$v=0$. Restrict the joint law without renormalizing. For Poisson points integrate the conditional mark law against the corresponding intensity.
+
+Use~\eqref{ah:eq:cut} only in the ordinary regime of Section~\ref{sec:rawstandard}. For~$\lambda<2$ and~$P$ the identity, with~$G,D$ as in~\eqref{eq:ir-colors}, both the ordinary and the exceptional choices of~$w$ give
+\begin{equation}\label{ah:eq:smallproxy}
+ \sum_i\E\big[\|V_i-W_i\|\ind_{\{0<\|V_i\|\le1\}}\big]\lesssim I_\alpha .
+\end{equation}
+On retained pairs~$W_i=Y_i$ and~$l=\|D_i\|\le r^{1-s}l^s$. For residuals charge twice the reference radius. Each band~$r\le1$ contributes at most~$C\min(K_n r^{1-p},\lambda r^{1-\alpha})$. In the ordinary case use~\eqref{eq:mainJ} with~$q_0=a\vee\psi^{-1}(w)$. Since~$\lambda<2$ and~$\psi(t)\ge t^{1-\alpha}$, the second term sums to at most~$C\lambda q_0^{1-\alpha}\lesssim a^{1-\alpha}+w$ over~$r\le q_0$. For~$q_0<r\le1$ compare the minimum with the integral over~$(r,2r]$ to bound the sum by~$CJ(q_0)=Cw$. In the exceptional case of Section~\ref{sec:rawspecial} sum~$C\varepsilon r^{1-p}$ directly since~$p<1$ and~$\varepsilon\le w$.
+
+Whenever~$X,U$ are independent, $\PP(\|U\|\le b_0)\ge c>0$ and~$\dist(X+U,Z)\le e_*$, \eqref{eq:rowramp} bounds the mean change of either ordinary ramp at~$X$ between fixed shifts at distance~$r$ by~$C_{\alpha,c}(1+e_*/h)(r\wedge1)$ for~$h>0$, $h\ge b_0$.
+
+For the smoothing argument put~$\Phi_A(Y)=(\max_f(\ell_fY-t_f))_+$. Let~$Y$ be the sum of finitely many independent rows and the points of an independent Poisson process. Suppose their combined intensity is~$\omega\le C\nu$, with~$\omega\ge c\nu$ above radius one and each row having probability at most~$1/2$ above radius two. By symmetry of~$\nu$ and Lemma~\ref{lem:achit},
+\begin{equation}
+ \E(1+\Phi_A(Y))^{-\alpha}\le C/m_A .
+ \label{ah:eq:negmoment}
+\end{equation}
+For~$v\ge0$, $\Phi_A(Y)\le v$ implies~$V_A(Y)\le v$. Integrate~\eqref{eq:achit} against~$\alpha(1+v)^{-1-\alpha}dv$. With~$x=(1+v)^{-\alpha}$ the exponential contributes~$\int_0^1 e^{-c m_A x}\,dx\lesssim1/m_A$. For a Poisson process of intensity~$(t/2)\nu$ restricted to radii above~$2R<1$, $0<t\le1$, \eqref{eq:acthit} gives~$C_v/(t m_A)$ at fixed level~$v$.
+
+\subsubsection{Replacing points in order of increasing radius}
+Take~$J_R'=\{z:R<\|z\|\le2R\}$ except in the last step of Section~\ref{ah:sec:path}, where~$J_R'=\{z:\|z\|>R\}$. On this band let~$\beta_i=\beta_{i,0}+s\,\xi_i|_{J_R'}$, where~$\beta_{i,0}$ contains the earlier bands and~$s\in[0,1]$ denotes time. Sum independent~$\operatorname{Ber}(\beta_i)$ rows and an independent Poisson process of intensity~$\nu-\sum_i\beta_i$ to get~$S$. Omit only row~$i$ in~$S^{-i}$. For every bounded measurable~$f$ we have, with one-sided derivatives in~$s$ at the endpoints,
+\begin{equation}\label{ah:eq:der}
+ \frac{d}{ds}\E f(S)
+ =-\sum_i\int_{J_R'}\int\E\Delta_y\Delta_z f(S^{-i})\,\beta_i(dy)\xi_i(dz).
+\end{equation}
+Apply the affine differentiation formula following~\eqref{eq:ir-derivative}. Here~$\dot\beta_i=\xi_i|_{J_R'}$ and the derivative of the Poisson intensity is~$-\sum_i\dot\beta_i$. Only finite mass varies. The row derivative inserts~$z$ at~$S^{-i}$, which retains the whole Poisson process, and the Poisson derivative subtracts the same increment at~$S$. Conditioning on row~$i$ gives
+\begin{equation*}
+ \E[\Delta_z f(S)-\Delta_z f(S^{-i})]
+ =\int\E\Delta_y\Delta_z f(S^{-i})\,\beta_i(dy)\,.
+\end{equation*}
+Thus even at~$s=0$ we integrate in~$y$ against~$\beta_{i,0}$ from the earlier bands. A factor~$s$ multiplies only the contribution with both jumps in the current band. If~$\beta_i(\R^d)\le1/4$, then~$\mathcal L(S^{-i})\le(4/3)\mathcal L(S)$. While all replaced radii are at most~$2R$, the Poisson process above~$2R$ remains independent with its full intensity. On the unbounded band the intensity there is~$(1-s)\nu$, so we use~\eqref{eq:projected-pairs}.
+

@@ -1,0 +1,498 @@
+\section{Smoothing a truncated stable law}\label{sec:part-8}
+
+Consider two jumps in~\eqref{ah:eq:der} with radii in~$(r,2r]$ and~$(R,2R]$, $r\le R$. For~$1/2\le\alpha<1$ we need an estimate that uses both increments. We average the mixed difference over independent Poisson points above~$2R$ before taking its absolute value.
+
+When the projected mass is small, the convex term in~\eqref{ah:eq:DC} gains a factor~$r/R$. Its two symmetric differences use steps of order~$R$. We keep the sum~$X_0$ of the points with~$2R<\|z\|\le8R$ as their common base point. This will allow us to add vectors before taking a norm. The cutoff weight may depend on~$X_0$, so we need a convex function independent of that weight. We estimate the quadratic and exponential errors separately. For large projected mass we split the process into two independent halves to prove~\eqref{ah:eq:K} uniformly over translated rectangles. On the replacement path we then average over the independent remainder using~\eqref{ah:eq:negmoment} to obtain~\eqref{ah:eq:step} with the mass before translation in the denominator.
+
+\subsection{Local convexity for a truncated Poisson process}\label{ah:sec:smooth}
+
+\subsubsection{Conditional second derivatives}\label{ah:sec:globangle}
+
+Fixing directions and scales leaves finitely many affine constraints~$L_j\le0$ on the rescaled radii~$s_l$,
+\begin{equation*}
+ L_j(w,s)=w_j+a_j\cdot s,\qquad a_j\in\R^N,\qquad N\ge1,\quad \|a_j\|_\infty\ge\tau>0\,.
+\end{equation*}
+On~$I=[1,2]$ or~$[1,4]$ let the independent~$s_l$ have densities~$f_l$ with uniformly bounded~$C^1$ norms and zero endpoint values. Write~$p(s)=\prod_{l=1}^N f_l(s_l)$. For a Lipschitz weight~$0\le\chi(s)\le1$ independent of~$w$, put
+\begin{equation*}
+ F(w)=\int_{I^N}\chi(s)p(s)\prod_j\ind_{\{L_j\le0\}}\,ds,\qquad b_j=\frac{a_j}{|a_j|_2^2}\,.
+\end{equation*}
+We vary the offsets~$w_j$ separately and take distributional derivatives in the full offset space before restricting to the two jump directions. The map~$(w,s)\mapsto(L,s)$ has Jacobian one. In~$Q_{jk}$ and~$Q_{jk}^\chi$ we always take~$j\ne k$. The two Dirac factors therefore act in separate coordinates, even when~$a_j$ and~$a_k$ are parallel. Suppress~$dw$ and write
+\begin{equation*}
+\begin{aligned}
+ dQ_j&=p(s)\,\delta_0(L_j)\prod_{i\ne j}\ind_{\{L_i\le0\}}\,ds\,,\\
+ Q_{jk}&=\int p(s)\,\delta_0(L_j)\delta_0(L_k)
+                   \prod_{i\notin\{j,k\}}\ind_{\{L_i\le0\}}\,ds\,.
+\end{aligned}
+\end{equation*}
+Insert~$\chi$ in the second integral to define~$Q_{jk}^\chi$. To control singular second derivatives we construct a convex~$\Psi_0$ independent of~$\chi$, with~$\operatorname{Lip}_\infty\Psi_0\le CN^{3/2}/\tau$, such that as measures for every~$h$,
+\begin{equation}
+ |\partial_h^2 F|
+ \le \partial_h^2 \Psi_0
+ +\frac{C N^3}{\tau^2}\|h\|_\infty^2\,dw
+ +\|h\|_\infty^2\sum_j\int |b_j\cdot\nabla_s\chi|\,dQ_j .
+ \label{ah:eq:globangle-conditional}
+\end{equation}
+The constants are uniform in the slopes and the number of faces. Take~$\Psi_0=0$ for an empty family.
+
+Test in~$w$ against a smooth function of compact support. In the coordinates~$(L,s)$ we can work in a large box with active faces~$L_j=0$.
+For smooth weights one may then apply the Stokes and face differentiation formulas of Karshon, Sternberg and Weitsman~\cite[Propositions~6.1 and~6.2]{KSW}.
+With~$A$ the matrix of rows~$a_k$, differentiation along~$(Ab_j,b_j)$ leaves~$w=L-As$ fixed.
+Since the densities vanish at the endpoints, the zero extension of~$\chi p$ belongs to~$W^{1,1}(\R^N)$.
+Smooth approximation in this norm suffices, as each boundary integral after testing is continuous in the~$L^1(ds)$ norm of the factor multiplying the Dirac masses and indicators.
+For the indicator identities with independent inward normals~$(-a_j,-e_j)$ in~$(s,w)$ and the Gaussian recurrence in general position, compare Koyama~\cite[Proposition~12, (11), (13), and Theorem~16, (34)--(35)]{Koyama}.
+We give the calculation to track the coefficients of each pair of faces.
+Differentiating two distinct constraints gives the coefficient~$2h_jh_k$. For two derivatives on the same constraint, integrate~$-h_j^2\delta'_0(L_j)$ by parts using~$\delta'_0(L_j)=b_j\cdot\nabla_s\delta_0(L_j)$. A derivative falling on constraint~$k$ then contributes~$-(b_j\cdot a_k)h_j^2$. The densities vanish at the endpoints, so
+\begin{align}
+ \partial_h^2 F
+ &=\sum_j h_j^2\int b_j\cdot\nabla_s(\chi p)\,
+       \delta_0(L_j)\prod_{i\ne j}\ind_{\{L_i\le0\}}\,ds
+       \notag\\
+ &\quad+\sum_{j<k}
+ \left[2h_jh_k-(b_j\cdot a_k)h_j^2-(b_k\cdot a_j)h_k^2\right]Q_{jk}^{\chi}.
+ \label{ah:eq:globangle-hess}
+\end{align}
+The derivative on~$\chi$ gives the last term of~\eqref{ah:eq:globangle-conditional} and vanishes for unit weight. To bound the density derivatives, assign each face to~$l$ maximizing~$|a_{jl}|$. Given~$s_{-l}$ the feasible interval has at most two exposed endpoints for almost every offset. Roots outside~$I$ contribute zero. At an interior root the Jacobian is~$|a_{jl}|^{-1}\le1/\tau$. For the derivative on~$f_q$ use~$\|f'_l\|_\infty$ if~$q=l$ and~$\|f_l\|_\infty\int_I|f'_q|$ otherwise. Both are bounded since~$|I|\le3$. With~$|b_{jq}|\le1/\tau$ the sum over~$l,q$ is at most~$CN^2\tau^{-2}\|h\|_\infty^2\,dw$.
+
+\paragraph{Intersections.}
+Let~$A_j=|a_j|_2$, $\rho=A_k/A_j$, $\theta=\angle(a_j,a_k)$ and~$\epsilon=\operatorname{sgn}(\cos\theta)$, choosing either sign at zero. In~\eqref{ah:eq:globangle-hess} we have
+\begin{equation}\label{eq:angle-decomposition}
+\begin{aligned}
+ &2h_jh_k-(b_j\cdot a_k)h_j^2-(b_k\cdot a_j)h_k^2\\
+ &\quad=-\epsilon(\sqrt\rho\,h_j-\epsilon h_k/\sqrt\rho)^2
+       +\epsilon(1-|\cos\theta|)(\rho h_j^2+\rho^{-1}h_k^2),
+\end{aligned}
+\end{equation}
+where~$1-|\cos\theta|=\sin^2\theta/(1+|\cos\theta|)$. For~$\sin\theta\ge1/(4\sqrt N)$ the entire coefficient is bounded in modulus by~$CN(\rho+\rho^{-1})\sin^2\theta\,\|h\|_\infty^2$.
+
+Otherwise take~$l$ assigned to~$j$. The inequalities
+\begin{equation*}
+ |a_k-\epsilon\rho a_j|_2\le\sqrt2 A_k\sin\theta,\qquad |a_{jl}|\ge A_j/\sqrt N
+\end{equation*}
+imply~$|a_{kl}|\ge\rho|a_{jl}|/2\ge A_k/(2\sqrt N)$ and~$\operatorname{sgn}(a_{kl}/a_{jl})=\epsilon$. To compare root velocities, add and subtract~$\sqrt\rho\,a_{jl}h_k/a_{kl}$ inside the square in~\eqref{eq:angle-decomposition}. Since
+\begin{equation*}
+ \rho a_{jl}^2\le2|a_{jl}a_{kl}|,\qquad
+ \rho^{-1}\frac{|a_{kl}-\epsilon\rho a_{jl}|^2}{|a_{kl}|^2}\le 8N\rho^{-1}\sin^2\theta\,,
+\end{equation*}
+the absolute coefficient is at most
+\begin{equation}
+ C |a_{jl}a_{kl}|(h_j/a_{jl}-h_k/a_{kl})^2
+ + C N(\rho+\rho^{-1})\sin^2\theta\,\|h\|_\infty^2.
+ \label{ah:eq:globangle-split}
+\end{equation}
+Only the nearly parallel pairs need the first term.
+
+\paragraph{Angular contribution.}
+For~$l<q$ put~$a_{j,lq}=(a_{jl},a_{jq})$ and~$D_{jk,lq}=a_{jl}a_{kq}-a_{jq}a_{kl}$. By Cauchy--Binet,
+\begin{equation*}
+ (\rho+\rho^{-1})\sin^2\theta
+ =\frac{A_j^{-2}+A_k^{-2}}{A_j A_k}\sum_{l<q}D_{jk,lq}^2
+ \le \frac2{\tau^2}
+ \sum_{l<q}\frac{D_{jk,lq}^2}{|a_{j,lq}|_2\,|a_{k,lq}|_2}.
+\end{equation*}
+Interpret a term with zero determinant as zero before slicing. In particular parallel normals make no angular contribution, even when~$Q_{jk}$ is singular. For~$D_{jk,lq}\ne0$ the two Dirac factors in the~$(s_l,s_q)$ plane give~$1/|D_{jk,lq}|$. Bounding~$f_l,f_q$ by their suprema leaves the vertex weight
+\begin{equation*}
+ C\,\frac{|D_{jk,lq}|}{|a_{j,lq}|_2\,|a_{k,lq}|_2}\,.
+\end{equation*}
+The quotient is the sine of the exterior angle. For almost every offset the feasible vertices are distinct with total exterior angle at most~$2\pi$, clipping with a large square if necessary. Integrating out the other variables and summing over~$l<q$ gives
+\begin{equation*}
+ \sum_{j<k}(\rho+\rho^{-1})\sin^2\theta\,Q_{jk}\le CN^2\tau^{-2}\,dw\,.
+\end{equation*}
+Since~$Q_{jk}^\chi\le Q_{jk}$ this controls the angular term in~\eqref{ah:eq:globangle-split}.
+
+\paragraph{Nearly parallel normals.}
+Fix~$s_{-l}$. For~$|a_{jl}|\ge\tau_0=\tau/(2\sqrt N)$ the constraints give~$A_{l,-}\le s_l\le-A_{l,+}$, where
+\begin{equation*}
+ q_j=\frac{w_j+a_{j,-l}\cdot s_{-l}}{|a_{jl}|},\qquad
+ A_{l,\pm}(w,s_{-l})=\max_{j:\,\pm a_{jl}\ge\tau_0}q_j\,.
+\end{equation*}
+To cover both changes of defining face and meetings of the endpoints, set
+\begin{equation*}
+ \Psi_0=C\sum_{l=1}^N\E_{-l}
+         [A_{l,+}+A_{l,-}+(A_{l,+}+A_{l,-})_+]\,.
+\end{equation*}
+Omit absent maxima and include the positive part only when both families are present. Each maximum is convex and~$\tau_0^{-1}$-Lipschitz in the maximum norm, giving the asserted bound for~$\Psi_0$.
+
+For pairs assigned to~$l$ in~\eqref{ah:eq:globangle-split}, integration in~$s_l$ cancels~$|a_{jl}a_{kl}|$, leaving~$\delta_0(q_j-q_k)$ for equal signs and~$\delta_0(q_j+q_k)$ for opposite signs. The square is the squared directional derivative of the corresponding argument. On feasible intersections the Dirac mass times this square is bounded by
+\begin{equation*}
+ \begin{cases}
+ \partial_h^2 A_{l,\pm},&a_{jl}a_{kl}>0,\ q_j=q_k=A_{l,\pm},\\
+ \partial_h^2(A_{l,+}+A_{l,-})_+,&a_{jl}a_{kl}<0,\ q_j+q_k=A_{l,+}+A_{l,-}=0.
+ \end{cases}
+\end{equation*}
+Indeed, near an interface of two affine functions their maximum is one of them plus the positive part of their difference. The second derivative of this positive part puts the square of the directional derivative of the difference against the Dirac mass at zero. We retain the displayed maximum conditions when dropping the other constraints. Distinct tie hyperplanes meet in codimension at least two in the full offset space, so their contributions can be summed without multiplicity. Bounding~$\chi$ by one and~$f_l$ by its supremum and averaging in~$s_{-l}$ proves~\eqref{ah:eq:globangle-conditional}.
+
+\subsubsection{Radial smoothing and exceptional faces}\label{ah:sec:gn}
+
+Let~$\Pi$ be Poisson with intensity~$t\nu|_{\{\|z\|>2R\}}$, $0<t\le1$, of total mass~$tb_\alpha\Lambda(2R)^{-\alpha}<\infty$. For each finite face~$\ell_j z\le t_j$ of~$A$ we now use~$w_j$ for the fixed weight~$(1+(t_j)_+)^{-1}$. Put
+\begin{equation*}
+ b_j=w_j\ell_j,\qquad d_j=w_jt_j,\qquad V_j(X)=b_j(X)-d_j,\qquad
+ V_A(X)=\max_j V_j(X),\qquad X=\sum_{z\in\Pi}z\,.
+\end{equation*}
+Call faces with~$t_j\le1$ near and the others far. Assume
+\begin{equation*}
+ r_A(z)=\max_j|b_j(z)|,\qquad m=m_A=1+\nu\{r_A>1\}\le D/t,\qquad D\ge2\,.
+\end{equation*}
+In the nonzero projection~$(b_j(z))_j=\rho\theta$, $\rho=r_A(z)$, $\|\theta\|=1$, the untruncated unit-time intensity is~$\alpha\rho^{-1-\alpha}\,d\rho\,\sigma(d\theta)$ with~$\sigma$ now symmetric of mass~$m-1$. For~$\rho>2R$ the original cutoff holds since~$\rho\le\|z\|$.
+
+Fix~$p_0>2/\alpha$ and a strip multiplier~$A_*\ge100$. Take
+\begin{equation}\label{ah:eq:gn-par}
+ T\ge1,\qquad v=c_0(t/T)^{p_0},\qquad
+ \tau=c_1t^{1/\alpha},\qquad R\le c_A\tau v .
+\end{equation}
+The constants in~\eqref{ah:eq:gn-par} are local to the smoothing estimate. Choose~$c_0,c_1$ small depending on~$D,\alpha,p_0$ and~$c_A$ small also depending on~$A_*$, so that~$\tau\le1/2$, $4\tau v\le1/6$, $8R<v$ and~$4A_*R<\tau v$. The constants in the smoothing estimates may depend on~$p_0$, $A_*$ and any fixed moment order~$k$. In bounds of the form~$C_D(T/t)^N$, $N$ now denotes a deterministic exponent independent of~$D$. We write~$N_s$ for the number of selected points.
+
+\paragraph{Dyadic layers.}
+Let~$q$ be smooth, zero on~$[0,1]$, one on~$[2,\infty)$ and strictly increasing between. Select with probability~$q(\rho/v)$, splitting into independent layers by
+\begin{equation*}
+ q(\rho/v)=\sum_{a\ge0}
+ \left[q\left(\frac{\rho}{2^av}\right)-q\left(\frac{\rho}{2^{a+1}v}\right)\right].
+\end{equation*}
+In the layer of scale~$w=2^av$ the density of~$s=\rho/w$ on~$[1,4]$ is proportional to~$s^{-1-\alpha}[q(s)-q(s/2)]$. From the layer at~$v$ split off a Poisson process of intensity
+\begin{equation}\label{ah:eq:gn-layer}
+ \epsilon_0 t v^{-\alpha} f(s)\,ds\,\sigma(d\theta)
+\end{equation}
+with~$f$ a smooth probability density compactly supported in~$(1,2)$, extended by zero to~$[1,4]$. Take~$\epsilon_0>0$ small so the residual density is nonnegative with positive normalizing constant. Given the counts, layer labels including the split, and directions, the radial variables~$s_l$ in random order within each layer are independent with uniformly bounded~$C^1$ densities vanishing at both endpoints.
+
+Let~$N_s$ count all selected points, including those selected in~$(v,2v]$ and counting the points of~\eqref{ah:eq:gn-layer} once. All points with~$\rho>2v$ are selected. For layer scales~$w(l)$ and independent residual projected sum~$B$,
+\begin{equation*}
+ \E N_s\le Dv^{-\alpha},\qquad V_j(X)=B_j-d_j+v\sum_{l=1}^{N_s}a_{jl}s_l,\qquad
+ a_{jl}=(w(l)/v)\theta_{lj}\,.
+\end{equation*}
+A face is good if~$\max_l|a_{jl}|\ge\tau$ and exceptional otherwise, with empty maximum zero. For a fixed subfamily~$I$ put
+\begin{equation*}
+ \mathcal B_{A_*}(I)=\{\max_{j\in I} V_j(X)\le A_*R,\quad
+ \max_{j\in I\,:\,\|a_j\|<\tau}V_j(X)\ge-A_*R\}\,.
+\end{equation*}
+An empty maximum here is~$-\infty$, so the event requires an exceptional witness. For every fixed~$k\ge0$ we claim
+\begin{equation}\label{ah:eq:gn-bad}
+ \E\!\left[(1+N_s)^k\ind_{\mathcal B_{A_*}(I)}\right]
+ \le C_D(T/t)^N R e^{-c_DT}.
+\end{equation}
+Keeping weights and face classes fixed, we allow arbitrary deterministic replacements of~$d_j$ provided the new far thresholds are at least~$1/3$.
+
+\paragraph{Near faces.}
+On each near face~$w_j\ge1/2$. The marginal normalization gives
+\begin{equation*}
+ \int|\theta_j|^\alpha\,d\sigma=b_\alpha w_j^\alpha\ge b_\alpha 2^{-\alpha},\qquad
+ (8\tau)^\alpha\sigma(\mathbb S_\infty)\le(8c_1)^\alpha D\,.
+\end{equation*}
+For small~$c_1$ symmetry gives~$\sigma\{\theta_j>8\tau\}\ge c_\alpha>0$. We need a count bound on the winning face, which depends on the points themselves. We first give the comparison for a finite nonempty set of coordinates.
+
+For a finite Poisson process of vectors~$a$ put~$W=\sum a$, $C_i=\sum\min(a_i,b)$ and~$N_j=\#\{a:a_j>b\}$ with~$b>0$. Let~$J$ be the first maximizer of~$x+W$ in a fixed order, for an independent shift~$x$. If~$0\le\mu\le\min_j\E N_j$ and~$k_0=\lfloor\mu/2\rfloor$, then for any interval~$U$,
+\begin{equation}\label{ah:eq:gn-cap}
+ \PP\{N_J=0,\ \max_i(x_i+W_i)\in U\}
+ \le C e^{-c\mu}\PP\{\max_i(x_i+C_i)\in U+bk_0\}.
+\end{equation}
+Deleting points with~$a_j>b$ leaves~$W^{(j)}$ independent of~$N_j$, equal to~$W$ on~$N_j=0$. Each deleted point contributes~$b$ to~$C_j$ and at most~$b$ to~$C_i$, so
+\begin{equation*}
+ C_i-C_j\le W_i^{(j)}-W_j^{(j)},\qquad C_j=W_j^{(j)}+bN_j\,.
+\end{equation*}
+Fix~$x,W^{(j)}$ for which~$j$ is the first maximizer of~$x+W^{(j)}$ and its score lies in~$U$. The inequalities above keep~$j$ first for~$x+C$, preserving strict inequalities against earlier indices. Replacing~$N_j=0$ by~$N_j=k_0$ shifts its score into~$U+bk_0$. By independence the ratio of the probability of count zero to that of count~$k_0$ is one for~$0\le\mu<2$, including zero mean. For~$\mu\ge2$ the ratio is~$k_0!/(\E N_j)^{k_0}\le2^{-k_0}$ since~$k_0\le\E N_j/2$. In both cases it is at most~$2e^{-(\log 2)\mu/2}$. Sum over~$j$. The events on the right are disjoint by the first maximizer rule.
+
+If~$I$ has no near faces, the near event is empty. Otherwise restrict to these faces and transform each component of every point of~\eqref{ah:eq:gn-layer} by
+\begin{equation*}
+ u\longmapsto u-4A_*R\min\{1,(u-2\tau v)_+/(2\tau v)\}\,.
+\end{equation*}
+This map is increasing by~\eqref{ah:eq:gn-par} and leaves exceptional faces unchanged. If a near face witnesses~$\mathcal B_{A_*}(I)$, the transformed near maximum lies in~$[-A_*R,A_*R]$. A component still above~$4\tau v$ has lost~$4A_*R$, so its face has score at most~$-3A_*R$ and cannot win. A point of~\eqref{ah:eq:gn-layer} with~$\theta_j>8\tau$ has original component above~$8\tau v$ and loses at most~$4A_*R<\tau v$. Thus the transformed count above~$4\tau v$ has mean at least~$ctv^{-\alpha}$ on every near face. Apply~\eqref{ah:eq:gn-cap} with this positive lower bound and cap~$4\tau v$, including the other layers in the independent shift. This gives a factor~$Ce^{-ctv^{-\alpha}}$ times a probability for an interval of length~$2A_*R$.
+
+For the factor~$R$ take independent layers as in~\eqref{ah:eq:gn-layer} from the unselected process at~$w=v/2,v/4,\ldots$ above~$2R$. Their supports~$(w,2w)$ are disjoint and below~$v$. Let~$p(w)$ be the supremal probability that the near maximum falls in an interval of length~$2A_*R$ using just the layers at~$w,w/2,\ldots$ above~$2R$ plus an independent shift. Vary both the interval and the independent shift. Set~$p(w)=1$ for~$w\le2R$. The capped sum and all other points outside these layers form an admissible shift at~$v/2$.
+
+For each point at scale~$w$ condition on all but its radial parameter. If the winner has~$|\theta_j|\ge\tau$ there, one of the envelopes for~$\theta_j\ge\tau$ and~$\theta_j\le-\tau$ attains the maximum. Each is monotone with absolute speed at least~$w\tau$, giving total eligible length~$\le4A_*R/(w\tau)$. Sum using the bounded density and mean count~$\le C_Dw^{-\alpha}$. If no such point exists, the winner has no component above~$2\tau w$ in this layer. Again~$\theta_j>8\tau$ supplies the lower bound~$\mu=ctw^{-\alpha}$ for every face. Apply~\eqref{ah:eq:gn-cap} at this cap with all other layers in the shift. The capped layer joins the shift independently of smaller layers, giving
+\begin{equation*}
+ p(w)\le C_D Rw^{-1-\alpha}/\tau+Ce^{-ctw^{-\alpha}}p(w/2)\,.
+\end{equation*}
+Since~$tv^{-\alpha}\ge c_0^{-\alpha}T$, choose~$c_0$ small so that the multiplier times~$2^{1+\alpha}$ is at most~$1/2$. Thus each successive contribution from the first term is at most half the preceding bound. The last layer has~$2R<w\le4R$, leaving a remainder~$Ce^{-ctR^{-\alpha}}\le C_\alpha Rt^{-1/\alpha}$. Thus~$p(v/2)\le C_D(T/t)^N R$. The first cap supplies~$e^{-c_DT}$, proving the near bound for~$k=0$.
+
+For general~$k$ keep only the near constraints and a near exceptional witness. Bound~$(1+N_s)^k$ by a positive combination of falling factorials through order~$\lceil k\rceil$. In the iterated identity~\eqref{eq:acmecke}, removal of the inserted points preserves exceptionality of the witness and shifts the near thresholds arbitrarily. Apply the unweighted bound, paying at most~$Dv^{-\alpha}$ per insertion.
+
+\paragraph{Far faces.}
+Set~$L_v=\sum_{z\in\Pi}\min(v,r_A(z))$, so~$N_s\le L_v/v$. At an exceptional face each selected point contributes at most~$\min(4\tau v,\rho)$ in absolute value, and each unselected point contributes at most~$\min(2v,\rho)$. Since~$\tau\le1/2$, a far witness requires~$1/3-A_*R\le2L_v$. Hence~$L_v\ge c$ and
+\begin{equation*}
+ (1+N_s)^k\ind_{\{L_v\ge c\}}\le C_k e^{-c/(2v)}e^{L_v/v},\qquad
+ \log\E e^{L_v/v}\le C_\alpha Dv^{-\alpha}\,.
+\end{equation*}
+For the second bound integrate~$g(\rho)-1$ against the intensity, where~$g(\rho)=e^{\min(1,\rho/v)}$, using~$\alpha<1$ at zero.
+
+The exponential factor controls the cost of a far witness. To recover the factor~$R$, keep only the condition that the far maximum in~$I$ lies in~$[-A_*R,A_*R]$. Under~$\PP_g$ with density~$e^{L_v/v}/\E e^{L_v/v}$ the intensity is multiplied by~$g$, with no conditioning on exceptionality. Under this law reveal points in order of increasing projected radius and stop at
+\begin{equation*}
+ \zeta=\inf\{q>0:D(q)+q\ge1/16\},\qquad D(q)=\sum_{r_A(z)\le q}r_A(z)\,.
+\end{equation*}
+Since~$g\le e$, the Poisson exponential formula gives for small~$q$,
+\begin{equation*}
+ \log\E_g e^{D(q)/q}\le C_\alpha Dq^{-\alpha},\qquad
+ \PP_g(\zeta\le q)\le\exp\{1-1/(16q)+C_\alpha Dq^{-\alpha}\}\le e^{-c/q}\,.
+\end{equation*}
+Thus~$\E_g\zeta^{-\alpha}\le C_D$ and~$\PP_g(\zeta\le8R)\le C_D R$. Positive projected radii have no ties, so~$D(\zeta)\le D(\zeta-)+\zeta\le1/16$.
+
+Conditional on the stopped process, the remaining points are Poisson with the tilted intensity restricted to~$\rho>\zeta$. Indeed, round~$\zeta$ upwards on dyadic grids. At each grid value the stopping event depends only on the points revealed so far, so independent increments give the conditional Laplace functional above that value. Test against bounded functions of the stopped process and pass to the limit by finiteness. A point at~$\zeta$ stays in the stopped part.
+
+On~$\zeta>8R$ subtract the stopped sum from the projected far thresholds, leaving~$c_j\ge1/3-1/16>1/4$. For~$a_\pm=1\pm4A_*R$ we have~$a_-c_j<c_j-A_*R<c_j+A_*R<a_+c_j$. Thus the strip lies between the two dilated rectangles. Divide the remaining sum by~$a_\pm$ as in the deterministic dilation comparison in the proof of~\eqref{eq:acpolyrel}. Since~$\rho>\zeta>8R$ before dilation, the conditional intensity factors are
+\begin{equation*}
+ t a_\pm^{-\alpha}g(a_\pm\rho)\ind_{\{\rho>\zeta/a_\pm\}}
+\end{equation*}
+relative to the untruncated unit-time projection. On the common support they differ by~$O(tR)$ since the derivative of~$g$ with respect to~$\log\rho$ is bounded by~$e$ on either side of~$v$. Between the cutoffs the reference mass is~$(m-1)\zeta^{-\alpha}(a_+^\alpha-a_-^\alpha)$. Coupling the common intensity bounds the conditional probability by~$Ct(m-1)R\zeta^{-\alpha}$. Averaging gives~$C_D R$ under the tilt. Returning to the original law proves~\eqref{ah:eq:gn-bad} since~$e^{-c/(2v)+C_\alpha Dv^{-\alpha}}\le C_D e^{-c_DT}$.
+
+\paragraph{Derivative of the cutoff.}
+Return to the original~$d_j$ and put~$I_l=\{j:|a_{jl}|\le\tau\}$. Given the layer, direction and radius of point~$l$ in~\eqref{eq:acmecke}, $I_l$ is fixed and the threshold shift there is at most~$4\tau v\le1/6$. Far thresholds remain at least~$1/3$. Removal only enlarges the exceptional set, so~\eqref{ah:eq:gn-bad} gives
+\begin{equation}\label{ah:eq:gn-removed}
+ \E\sum_{l=1}^{N_s}
+       (1+N_s)^k\ind_{\mathcal B_{A_*}(I_l)}
+ \le C_D(T/t)^N R e^{-c_DT}.
+\end{equation}
+Let~$\chi$ decrease linearly from one to zero as the maximum exceptional violation~$V_{\rm bad}$ goes from~$-16R$ to~$16R$, constant outside and one for no exceptional faces. Put~$\epsilon_R=R/v$. For each good face~$j$, $u_j=a_j/|a_j|_2^2$ satisfies~$|u_j|_2\le1/\tau$. Since exceptional slopes have components below~$\tau$ in modulus, $|u_j\cdot\nabla_s\chi|\le C\sqrt{N_s}/\epsilon_R$.
+
+Given the counts, labels, directions and background, keep~$\chi$ fixed and put, for~$\|\xi\|_\infty\le12R$,
+\begin{equation*}
+ L_j=(B_j-d_j+\xi_j)/v+a_j\cdot s,\qquad
+ dQ_j=\left(\prod_l f_l(s_l)\right)\delta_0(L_j)
+ \prod_{\substack{i\ne j\\i\ {\rm good}}}\ind_{\{L_i\le0\}}\,ds\,.
+\end{equation*}
+As measures in~$\xi$, suppressing~$d\xi$ on both sides, we have
+\begin{equation}\label{ah:eq:gn-chi}
+ v^{-2}\E\sum_{j\ {\rm good}}\int
+     |u_j\cdot\nabla_s\chi|\,dQ_j
+ \le C_D(T/t)^N\left(1+R^{-1}e^{-c_DT}\right).
+\end{equation}
+Assign each good face to an index~$l$ maximizing~$|a_{jl}|$. Given~$s_{-l}$ there are at most two exposed roots for almost every offset, with Jacobian at most~$1/\tau$. At a contributing root~$s_l^*$ all good violations are at most~$12R$ before adding~$\xi$, and~$|V_{\rm bad}|\le16R$. Within~$\epsilon_R$ of the root, violations on~$I_l$ change by at most~$\tau R$. Since~$I_l$ contains all exceptional faces, $\mathcal B_{A_*}(I_l)$ holds throughout this interval on the support of~$f_l$. Its zero extension is Lipschitz, so
+\begin{equation*}
+ f_l(s_l^*)\le\frac{1}{2\epsilon_R}
+    \int_{s_l^*-\epsilon_R}^{s_l^*+\epsilon_R} f_l(s)\,ds+C\epsilon_R .
+\end{equation*}
+The error cancels~$\epsilon_R^{-1}$ from the derivative, while the average restores integration in~$s_l$. Before multiplication by~$v^{-2}$ we obtain
+\begin{equation*}
+ \frac C\tau\,
+ \E\!\left[(1+N_s)^2+
+ \epsilon_R^{-2}\sum_{l=1}^{N_s}(1+N_s)
+       \ind_{\mathcal B_{A_*}(I_l)}\right].
+\end{equation*}
+Use the Poisson moments of~$N_s$ and~\eqref{ah:eq:gn-removed} with~$k=1$. Since~$v^{-2}\epsilon_R^{-2}R=R^{-1}$, this proves~\eqref{ah:eq:gn-chi}.
+
+\subsubsection{A convex majorant retaining the next annulus}
+
+Write~$Pz=(w_j\ell_j z)_j$, $d_A=(w_jt_j)_j$, $\Pi_0=\Pi|_{\{2R<\|z\|\le8R\}}$ and~$X_0=\sum_{z\in\Pi_0}z$. We no longer distinguish the auxiliary layers below~$v$ used in the near-face estimate. Only the~$N_s$ selected points enter the slopes and each has~$\|z\|\ge\rho>v>8R$. Thus~$B=B'+PX_0$ with~$B'$ and the selected layer data jointly independent of~$\Pi_0$.
+
+Under~\eqref{ah:eq:gn-par} and~$m_A\le D/t$ we have
+\begin{equation}
+ \PP\{|V_A(X)|\le 4R\}\le C_D (T/t)^N R .
+ \label{ah:eq:small-shell}
+\end{equation}
+With the same cutoff~$2R$, the following refinement of~\eqref{ah:eq:small-shell} holds for~$0\le l\le4R$.
+\begin{equation}\label{ah:eq:variable-shell}
+ \PP\{|V_A(X)|\le l\}\le C_D(T/t)^N\big(l+R e^{-c_DT}\big).
+\end{equation}
+Use~\eqref{ah:eq:gn-bad} at the original width for an exceptional maximizer. For each candidate variable fix the counts, labels, directions, background and all other radii. The two upper envelopes over faces of slope at least~$\tau v$ and at most~$-\tau v$, respectively, traverse~$[-l,l]$ in total length~$\le4l/(\tau v)$. Every good maximizer is covered for some variable. Bounded densities give~$Cl\,\E N_s/(\tau v)$ after summation.
+
+Still assuming~\eqref{ah:eq:gn-par} and~$m_A\le D/t$, we keep~$X_0$ as the common base point of the two convex differences. Fix the target law and the smoothing construction. For each admissible choice of~$A,t,R,T$ there is a convex function~$F$ independent of~$\chi$, with~$\operatorname{Lip}_\infty F\le C_D(T/t)^N$, such that for all~$0<r\le R$, $\|y\|\le2r$ and~$\|z\|\le2R$,
+\begin{align}
+ |\E\Delta_y\Delta_z\ind_A(X)|
+ &\le C\frac rR\E\left[\delta_{2z}^2F(X_0)+\delta_{4Ry/r}^2F(X_0)\right]\notag\\
+ &\quad+C_D(T/t)^N\left[
+ \frac rR r_A(z)^2+\frac Rr r_A(y)^2+R e^{-c_DT}\right].
+ \label{ah:eq:DC}
+\end{align}
+Freeze the exceptional cutoff at zero offset and compare
+\begin{equation*}
+ g(\xi)=\PP\{\max_j(PX-d_A+\xi)_j\le0\},\qquad
+ G_0(\xi)=\E\left[\chi\prod_{j\ {\rm good}}\ind_{\{(PX-d_A+\xi)_j\le0\}}\right].
+\end{equation*}
+At the four offsets~$0,Py,Pz,P(y+z)$ the mixed difference of~$g$ gives the expectation in~\eqref{ah:eq:DC}. For~$\|\xi\|<12R$ a discrepancy requires all unshifted violations to be at most~$16R$ and an exceptional one to be at least~$-16R$. Hence~$|g-G_0|\le C_D(T/t)^N Re^{-c_DT}$ by~\eqref{ah:eq:gn-bad}.
+
+Construct~$\Psi_0$ of Section~\ref{ah:sec:globangle} for the good constraints and put
+\begin{equation*}
+ \Psi(\xi)=\E[\Psi_0((B'-d_A+\xi)/v)-\Psi_0((B'-d_A)/v)]\,.
+\end{equation*}
+Subtracting first bounds the integrand by~$CN_s^{3/2}\|\xi\|/(v\tau)$ without a moment assumption on~$B'$. Although~$\chi$ may depend on~$X_0$, $\Psi_0$ uses only good slopes and radial densities. Thus~$\Psi$ is deterministic, convex and~$C_D(T/t)^N$-Lipschitz. Given~$X_0$, the slope data and~$B'$ have their original joint law. Thus the conditional average of the subtracted potential uses this same~$\Psi$ at~$PX_0+\xi$. Differentiation in~$\xi$ costs~$v^{-2}$ for two derivatives, and the subtracted constant drops out. Using~\eqref{ah:eq:globangle-conditional}, \eqref{ah:eq:gn-chi} and the moments of~$N_s$ gives
+\begin{equation*}
+ |\partial_h^2 G_0|\le\partial_h^2\E \Psi(PX_0+\xi)+
+ C_D(T/t)^N(1+R^{-1}e^{-c_DT})\|h\|^2\,d\xi .
+\end{equation*}
+Nonzero slopes on good faces give zero conditional probability of equality at each offset, hence continuity of~$G_0$. Put~$\xi=s_1 Py/r+s_2 Pz/R$. On~$|s_1|+|s_2|<6R$ we have~$\|\xi\|<12R$, and the functions
+\begin{equation*}
+ \E \Psi(PX_0+\xi)\ \pm G_0(\xi)+
+ C_D(T/t)^N(1+R^{-1}e^{-c_DT})
+ \left[\frac{r_A(y)^2}{r^2}s_1^2+\frac{r_A(z)^2}{R^2}s_2^2\right]
+\end{equation*}
+are convex. Mollify in the full offset space before restricting to the plane. The quadratic controls the squared speed~$\|aPy/r+bPz/R\|^2\le2a^2r_A(y)^2/r^2+2b^2r_A(z)^2/R^2$ in direction~$(a,b)$. Pass to the continuous limit. At axial steps of order~$R$, multiplying the quadratic differences by~$r/R$ gives the two radius factors in~\eqref{ah:eq:DC}.
+
+It remains to control a mixed difference on this plane by the two axial differences.
+
+\begin{lemma}[Mixed differences of a convex function]\label{lem:convex-plane-increments}
+There is an absolute constant~$C$ such that for all~$0<r\le R$ and every real convex function~$J$ on~$\{(s_1,s_2):|s_1|+|s_2|<6R\}$, with~$e_1'=(r,0)$ and~$e_2'=(0,R)$,
+\begin{equation}\label{eq:plane-difference}
+ |\Delta_{e_1'}\Delta_{e_2'}J(0)|\le C\frac rR\left[\delta_{2e_2'}^2J(0)+\delta_{4Re_1'/r}^2J(0)\right]\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put~$u=e_1'$, $v=e_2'$, $\theta=r/R$, $b=2/\theta$ and~$a=2bu$. We need only that~$J$ be convex on an open convex set containing~$0,\pm2v,\pm a$. Subtract a supporting affine function at zero to obtain~$D_0\ge0$ with~$D_0(0)=0$. The points~$v\pm bu$ are midpoints of~$2v$ and~$\pm a$. Since~$b\ge2$, comparing the secant slope of~$t\mapsto D_0(v+tu)$ on~$[0,1]$ with those on~$[-b,0]$ and~$[0,b]$ gives
+\begin{equation*}
+ -D_0(2v)-D_0(-a)\le 2b[D_0(v+u)-D_0(v)]\le D_0(2v)+D_0(a)\,.
+\end{equation*}
+Now~$0\le2bD_0(u)\le D_0(a)$, so subtracting~$2bD_0(u)$ gives~$2b|\Delta_u\Delta_v J(0)|\le D_0(2v)+D_0(-a)+D_0(a)$. This proves~\eqref{eq:plane-difference} since~$D_0(w)+D_0(-w)=\delta_w^2 J(0)$.
+\end{proof}
+
+Apply the lemma to each of the two convex functions above. The difference of their mixed differences is twice that of~$G_0$. Add the two bounds and divide by two, cancelling the axial differences of~$G_0$ on the right. The axial steps give~$2Pz$ and~$4RPy/r$, so take~$F=\Psi\circ P$. Since~$r_A(y)\le2r$ and~$r_A(z)\le2R$, the sum of the two quadratic radius factors is at most~$8rR$. Multiplying by~$R^{-1}e^{-c_DT}$ costs at most~$8R e^{-c_DT}$. Together with the error at the four offsets this proves~\eqref{ah:eq:DC}.
+
+\subsection{Uniform bounds over translated rectangles}\label{ah:sec:bootstrap}
+
+For each translate of~$A$ we recompute the weights and projected mass. We keep the measure of jump pairs fixed. The two axial differences in~\eqref{ah:eq:DC} will then give a single measure on the annulus of~$X_0$.
+
+Fix~$0<R<1/64$, $T\ge1$ and~$J_0>0$. Write~$I_s=\{s<\|v\|\le2s\}$. On pairs~$I_r\times I_R$ with~$r=2^{-j}R\ge R^{1+J_0}$ for integers~$j\ge0$, take a nonnegative measure~$\Gamma$ such that
+\begin{equation}
+ \Gamma(dy,dz)\le\sum_i\tau_i(dy)\tau_i(dz),
+ \label{ah:eq:dom}
+\end{equation}
+where~$\tau_i\le\nu_i$ and~$\tau_i\{\|u\|>l\}\le C\beta l^{-\alpha}$. Assume
+\begin{equation*}
+ g_\Gamma:=\Gamma(\R^{2d})\le C m_0\beta R^{-2\alpha-J_0},\qquad m_0\ge1\,.
+\end{equation*}
+Keep~$\Gamma,m_0$ fixed under translations. When applying~\eqref{ah:eq:step} to ramps, we choose~$m_0$ once for the original rectangle so that~$m_{A'}\asymp m_0$ for every nonempty level~$A'$ before translation. Define~$\gamma$ by
+\begin{equation}
+ \int\varphi\,d\gamma=
+ \sum_{r\le R}\iint_{I_r\times I_R}\frac rR
+ \sum_{\epsilon=\pm1}
+ [\varphi(2\epsilon z)+\varphi(4\epsilon Ry/r)]\,d\Gamma .
+ \label{ah:eq:gam}
+\end{equation}
+The images lie in~$(2R,4R]$ and~$(4R,8R]$ in radius. Use the row tail on the unused input and~$\sum_i\tau_i\le\nu$ on the other. Scaling the remaining point by~$c'$ multiplies the homogeneous measure by~$|c'|^\alpha$ for either sign. Hence the two densities relative to~$\nu$ at scale~$r$ are bounded by~$C(r/R)\beta r^{-\alpha}$ and~$C(r/R)(R/r)^\alpha\beta R^{-\alpha}$, respectively. Summing~$(r/R)^{1-\alpha}$ gives the even density~$w_R=d\gamma/d\nu\le C\beta R^{-\alpha}$. For a Poisson process~$\mathcal P_R$ of intensity~$\nu|_{\{2R<\|v\|\le8R\}}$ put
+\begin{equation}
+ J_R=\E\left\|\sum_{v\in\mathcal P_R}w_R(v)v\right\|.
+ \label{ah:eq:J}
+\end{equation}
+
+Let~$P_t$ be the law of the Poisson sum~$X$ above~$2R$ at time~$0<t\le1$. Set~$\epsilon=R e^{-c_DT}$ and~$s_y=\|y\|+\epsilon$, decreasing~$c_D$ if necessary. Define
+\begin{equation*}
+\begin{aligned}
+ K_1(t)&=\sup_{R^{1+J_0}\le\|y\|\le2R,A}s_y^{-1}|\E\Delta_y\ind_A(X)|,\\
+ K_2(t;A)&=\iint|\E\Delta_y\Delta_z\ind_A(X)|\,d\Gamma,\qquad K_2(t)=\sup_AK_2(t;A),\\
+ D_R&=J_R+m_0\beta R^{2-2\alpha}+g_\Gamma R e^{-c_DT}.
+\end{aligned}
+\end{equation*}
+For suitable~$D,c_D,N$ we claim
+\begin{equation}
+ K_1(t)\le C(T/t)^N,\qquad K_2(t)\le C(T/t)^N D_R .
+ \label{ah:eq:K}
+\end{equation}
+
+\subsubsection{Small projected mass}
+
+Assume~$m_A\le D/t$ and~\eqref{ah:eq:gn-par}. A change of the indicator requires~$|V_A(X)|\le r_A(y)\le\|y\|$. Taking~$l=\|y\|\le2R$ in~\eqref{ah:eq:variable-shell} bounds the first difference by~$C_D(T/t)^Ns_y$.
+
+Since~$\delta_v^2 F=\Delta_v F+\Delta_{-v} F$, pairing the signs in~\eqref{ah:eq:gam} converts the convex term of~\eqref{ah:eq:DC} into an integral against~$\gamma$. The same function~$F$ works for every pair. For a measurable choice of subgradient~$g_F$, the bound~$\Delta_v F(x)\le g_F(x+v)\cdot v$ and~\eqref{eq:acmecke} give
+\begin{align*}
+ \int\E\Delta_v F(X_0)\,\gamma(dv)
+ &\le \int\E[g_F(X_0+v)\cdot v]\,w_R(v)\,\nu(dv)\\
+ &=t^{-1}\E\left\langle g_F(X_0),\sum_{v\in\Pi_0}w_R(v)v\right\rangle
+ \le C_D(T/t)^{N+1}J_R\,.
+\end{align*}
+The factor~$t^{-1}$ comes from the intensity of~$\Pi_0$. The subgradient in the last expectation is common to all points. We bound its dual norm by~$\operatorname{Lip}_\infty F$ after summing the signed vectors. Since~$w_R$ is even, the independent increment up to time one has mean zero, so conditional Jensen bounds the expected norm by~\eqref{ah:eq:J}.
+
+For the quadratic terms integrate~$2u\nu\{r_A>u\}=2(m_A-1)u^{1-\alpha}$ up to~$2s$ to obtain~$\int_{I_s}r_A(v)^2\,\nu(dv)\le Cm_A s^{2-\alpha}$. Apply the row tail in~\eqref{ah:eq:dom} to the other point. This gives
+\begin{equation*}
+ \iint_{I_r\times I_R}\left(\frac rR r_A(z)^2+\frac Rr r_A(y)^2\right)d\Gamma
+ \lesssim m_A\beta r^{1-\alpha}R^{1-\alpha}\,.
+\end{equation*}
+Summation gives~$C_Dt^{-1}\beta R^{2-2\alpha}$, with a separate remainder~$C_D(T/t)^Ng_\Gamma\epsilon$ from~\eqref{ah:eq:DC}.
+
+If the scale condition in~\eqref{ah:eq:gn-par} fails then~$R^{-1}\le C_D(T/t)^{p_0+1/\alpha}$. Use~$K_1(t)\le R^{-1-J_0}$ and~$K_2(t)\le4g_\Gamma\lesssim R^{-2-J_0}D_R$ by the mass assumption. The exponent is still independent of~$D$.
+
+\subsubsection{Decay for distant rectangles}
+
+When~$tm_A$ is large, the first half of the process typically translates the target into a distant half-space. If~$A\subset\{\ell x\ge u_0\}$ for a signed coordinate~$\ell$ and~$u_0\ge2$, then for~$R^{1+J_0}\le\|y\|\le2R$,
+\begin{align}
+ |\E\Delta_y\ind_A(X)|&\le C u_0^{-\alpha}s_y[K_1(t)+1],\label{ah:eq:tilt1}\\
+ K_2(t;A)&\le C u_0^{-\alpha}
+ [K_2(t)+(\beta R^{2-2\alpha}+g_\Gamma\epsilon)(K_1(t)+1)].
+ \label{ah:eq:tilt2}
+\end{align}
+Convolution by a signed measure multiplies the bounds~$s_yK_1(t)$ and~$K_2(t)$ by at most its total variation since~$\Gamma$ is fixed. Remove the points with~$|\ell z|>u_0/8$, of intensity measure~$\vartheta$, leaving law~$P_t^0$. With~$L_\vartheta=\vartheta-\vartheta(\R^d)\delta_0$ and convolution exponential~$\exp_*$,
+\begin{equation*}
+ P_t-P_t^0=P_t*(\delta_0-\exp_*(-L_\vartheta)),\qquad
+ \|\delta_0-\exp_*(-L_\vartheta)\|_{\rm var}\lesssim u_0^{-\alpha}\,.
+\end{equation*}
+Indeed the norm is at most~$e^{2\vartheta(\R^d)}-1$ and~$\vartheta(\R^d)\lesssim u_0^{-\alpha}$ by the marginal tail.
+
+For~$s=2\alpha\log u_0/u_0$ the Poisson series gives~$e^{s\ell x}P_t^0(dx)=(P_t*E_s)(dx)$, where
+\begin{equation*}
+ E_s=\exp_*\left(-L_\vartheta+
+ (e^{s\ell z}-1)\ind_{\{|\ell z|\le u_0/8\}}\,
+ t\ind_{\{\|z\|>2R\}}\nu(dz)\right),\qquad \|E_s\|_{\rm var}\le C .
+\end{equation*}
+Indeed~$\int_{|\ell z|\le u_0/8}|e^{s\ell z}-1|\,t\nu(dz)\le Csu_0^{\alpha/4}u_0^{1-\alpha}\le C$. The tilt takes~$\mathcal D_y=\delta_y-\delta_0$ to~$e^{s\ell y}\mathcal D_y+(e^{s\ell y}-1)\delta_0$, with coefficients bounded in modulus by~$C$ and~$C|\ell y|$ for~$\|y\|\le2R$. To undo the tilt use
+\begin{equation*}
+ e^{-s\ell x}\ind_A(x)=\int_{u_0}^\infty se^{-sv}\ind_{A\cap\{\ell x\le v\}}(x)\,dv,\qquad
+ e^{-su_0}=u_0^{-2\alpha}\,.
+\end{equation*}
+Each nonempty intersection is a rectangle. Empty intersections contribute zero, so the suprema at time~$t$ apply after convolution by~$E_s$. In a single difference the extra term is~$O(\|y\|)$. In the product, the term with both differences costs~$CK_2(t)$ before the factor~$u_0^{-2\alpha}$. The terms with one or no differences are bounded after integration by~$C(K_1(t)+1)$ times
+\begin{equation*}
+ \iint (|\ell y|s_z+|\ell z|s_y)\,d\Gamma
+ \le C\beta R^{2-2\alpha}+C g_\Gamma\epsilon\,.
+\end{equation*}
+Indeed~$\int_{I_r}|\ell y|\,\nu(dy)\le Cr^{1-\alpha}$ and the other input contributes at most~$C\beta R^{1-\alpha}$ by the row tail. Both orders give the same geometric sum, and~$|\ell y||\ell z|\le|\ell y|s_z$. This proves~\eqref{ah:eq:tilt1} and~\eqref{ah:eq:tilt2}.
+
+\subsubsection{Halving the time}
+
+For~$m_A>D/t$ write~$P_t=P_{t/2}*P_{t/2}$ and condition on the first half~$Y$. Use the unweighted positive part~$\Phi_A(Y)=(\max_j(\ell_jY-t_j))_+$ from~\eqref{ah:eq:negmoment}. For fixed~$h_*\ge2$,
+\begin{equation*}
+ \PP\{\Phi_A(Y)\le h_*\}\le\PP\{V_A(Y)\le h_*\}\le C_{h_*}/(tm_A)\le C_{h_*}/D
+\end{equation*}
+by~\eqref{eq:acthit} at time~$t/2$, since~$2R<1$. On this event use~$K_i(t/2)$ directly. Otherwise some~$\ell_jY-t_j>h_*$, so every~$x\in A-Y$ satisfies~$-\ell_jx>h_*$. Apply~\eqref{ah:eq:tilt1} and~\eqref{ah:eq:tilt2} to the second half with~$u_0=h_*$. Since~$\beta R^{2-2\alpha}+g_\Gamma\epsilon\le D_R$, combining the two cases with the small mass bound gives, for~$\eta_*=C_{h_*}/D+Ch_*^{-\alpha}$,
+\begin{equation*}
+ \begin{aligned}
+ K_1(t)&\le C_D(T/t)^N+\eta_* K_1(t/2),\\
+ K_2(t)&\le C_D(T/t)^N D_R+\eta_* K_2(t/2)+CD_R[1+K_1(t/2)] .
+ \end{aligned}
+\end{equation*}
+We can choose~$N$ before~$D$. Indeed, for~$M=T/t$ we have~$v^{-1}\lesssim_D M^{p_0}$, $\tau^{-1}\lesssim_D M^{1/\alpha}$ and~$\E(1+N_s)^k\lesssim_{D,k}M^{p_0\alpha k}$. The near-face recurrence costs at most~$C_D v^{-1-\alpha}/\tau$ per unit width, and each insertion costs at most~$Dv^{-\alpha}$. The far-face estimate absorbs the moments in the exponential. Thus for the fixed moment orders above only the constants depend on~$D$ in these polynomial bounds.
+
+Choose~$N$ covering the preceding exponents, including the case when~\eqref{ah:eq:gn-par} fails, and~$2\alpha+J_0+3$. Next choose~$h_*$ large and then~$D$ large so that~$2^N\eta_*<1/2$. Iterate the first bound, substitute it into the second and iterate again. Both series have ratio~$2^N\eta_*$. At fixed~$R,\Gamma$ the remainders after~$j$ halvings are at most~$\eta_*^jR^{-1-J_0}$ and~$4\eta_*^jg_\Gamma$, proving~\eqref{ah:eq:K}.
+
+For any independent~$Y$ satisfying~\eqref{ah:eq:negmoment}, use~\eqref{ah:eq:tilt2} with~$u_0=\Phi_A(Y)$ when this is at least two and~\eqref{ah:eq:K} otherwise. In both cases~$K_2(1/2;A-Y)\le CT^ND_R(1+\Phi_A(Y))^{-\alpha}$. Thus
+\begin{equation}
+ \E K_2(1/2;A-Y)\le C T^N D_R/m_A .
+ \label{ah:eq:gain}
+\end{equation}
+
+\subsubsection{Application to the replacement path}\label{ah:sec:happly}
+
+In a step of~\eqref{ah:eq:der} on~$I_R$ assume~$R<1/64$, all replaced radii are at most~$2R$ and~$\beta_i(\R^d)\le1/4$. Split off half the Poisson intensity above~$2R$ as~$X\sim P_{1/2}$. The independent remainder~$Y=S-X$ has aggregate intensity between~$\nu/2$ and~$\nu$. With the row mass bound this gives~\eqref{ah:eq:negmoment}. Delete only Bernoulli row~$i$ from~$Y$ to get~$Y^{-i}$.
+
+Using only the time and the original rectangle, restrict each row's pair measure in~\eqref{ah:eq:der} to~$\Gamma_i$. Assume~$\Gamma=\sum_i\Gamma_i$ satisfies~\eqref{ah:eq:dom} and the accompanying mass and scale bounds. Fix a nonempty ramp level~$A'$ with~$m_{A'}\asymp m_0$. Keep the four indicator terms together when averaging in~$X$. Only then take the absolute value, as required by the definition of~$K_2$. Row~$i$ has probability at least~$3/4$ of being zero, so~$\mathcal L(Y^{-i})\le(4/3)\mathcal L(Y)$. Applying this to the resulting nonnegative integrand gives
+\begin{equation*}
+ \sum_i\iint\E_{Y^{-i}}\big|\E_X\Delta_y\Delta_z\ind_{A'}(X+Y^{-i})\big|\,d\Gamma_i
+ \le\frac43\E K_2(1/2;A'-Y)\,.
+\end{equation*}
+With~$\Gamma$ fixed, \eqref{ah:eq:gain} gives the mass of~$A'$ before translation in the denominator, so
+\begin{equation}\label{ah:eq:step}
+ \frac43\E K_2(1/2;A'-Y)
+ \lesssim T^N\left[\frac{J_R}{m_0}+
+ \beta R^{2-2\alpha}+\frac{g_\Gamma}{m_0}R e^{-c_DT}\right].
+\end{equation}
+We may average over the levels with~$\Gamma$ and~$m_0$ fixed if~$m_{A'}\asymp m_0$ uniformly over all nonempty levels. Empty levels contribute zero. Taking absolute values inside the expectation over~$X$ would instead bound the probability of individual crossings and would lose the convex estimate leading to~$J_R$.
+
+\paragraph{Poisson moment bounds.}
+For a nonnegative Poisson integral with jumps bounded by~$D'$ and coordinate means bounded by~$V'$, the expected maximum over~$d$ coordinates is at most
+\begin{equation}
+ C[V'+D'\log(ed)/\log(e+D'\log(ed)/V')].
+ \label{ah:eq:benn}
+\end{equation}
+Indeed, convexity bounds the coordinate log moment generating function by~$(V'/D')(e^{tD'}-1)$. Add~$\log(ed)$, divide by~$t$ and take~$tD'=\max\{1,\log(1+D'\log(ed)/V')\}$.
+
+Consider a Poisson integral with jumps~$B_l$. If~$\|B_l\|\le D$ and~$\E\sum_l|B_{l,j}|\le V$ for each~$j$, then the compensated sum~$S_B^\circ=\sum_l B_l-\E\sum_l B_l$ satisfies
+\begin{equation}\label{ah:eq:signed-benn}
+ \E\|S_B^\circ\|\lesssim
+ \sqrt{DV\log(ed)}+\frac{D\log(ed)}{\log(e+D\log(ed)/V)}\,.
+\end{equation}
+For either sign, convexity and compensation bound the coordinate log moment generating function at~$s/D$ by~$(V/D)(e^s-1-s)$ for~$s\ge0$. The log-sum bound over the~$2d$ signed coordinates gives
+\begin{equation*}
+ \E\|S_B^\circ\|\le\frac{D\log(2d)+V(e^s-1-s)}s,\qquad
+ s=\begin{cases}\sqrt{D\log(ed)/V},&D\log(ed)\le V,\\ \log(1+D\log(ed)/V),&D\log(ed)>V.\end{cases}
+\end{equation*}
+Use~$e^s-1-s\le Cs^2$ in the first case. In both estimates a zero bound on the jumps or on their absolute integrals gives zero directly.
+
+For independent single-point rows and Poisson points, suppose each nonnegative contribution is at most~$Cv$ and the sum of the means in each coordinate is at most~$Cv^{1-\alpha}$. Outside an event of probability at most~$C\eta$ the maximum of the coordinate sums is bounded by
+\begin{equation}\label{ah:eq:globsmall-chord}
+ C\{\psi(v)+v\log(1/\eta)\},\qquad 0<\eta<1/2 .
+\end{equation}
+Indeed, using~$\log(1+x)\le x$ for each row and convexity for both types of points bounds the coordinate log moment generating function by~$Cv^{-\alpha}(e^{Ctv}-1)$. The case~$v=0$ is immediate. For~$v>0$ take~$Ctv=\max\{1,\log(1+v^\alpha\log(ed))\}$. A union bound adds~$\log(d/\eta)$ to the exponent. Dividing by~$t$ gives~\eqref{ah:eq:globsmall-chord} with~$\psi$ from~\eqref{eq:mainraw}.
+

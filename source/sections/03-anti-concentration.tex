@@ -1,0 +1,318 @@
+\section{Proof of Theorem~\ref{th:ac}}\label{sec:acproof}
+
+For a finitely supported spectrum we can write~$Z\stackrel d=B\bm W$ with independent stable inputs. A point outside the inverse image of a rectangle may violate several constraints. To count it at most once, we map each open facet, together with an interval of radii, into the space of quantile levels of~$\bm W$. Undoing a one-sided truncation puts the resulting point outside the polyhedron. Strict monotonicity of the truncated quantiles separates the images of the facets. Their volumes give the exit probability bound in~\eqref{eq:absshell} after integration over levels and passage to the spectral limit.
+
+For~\eqref{eq:relshell} we split the jumps into three independent blocks. In the first two blocks consider the largest positive value of~$\max_f w_f\ell_f z$ over jumps~$z$. If this value is large, then on the strip event~$|V_A(Z)|\le h$ the other jumps must offset the maximizing jump in a coordinate it selects. Averaging the cost of this cancellation will give the factor~$1/m_A$. If the third block supplies both the cancellation and a face in the strip, the two events can be dependent. We separate one jump from the third block and recover~$h$ from either the remaining sum or the range of radii of that jump.
+
+\subsection{Truncated stable quantiles}\label{sec:acscalar}
+
+Let~$W$ have characteristic function~$e^{-|t|^\alpha}$, distribution function~$F$ and density~$f$. For~$0<u<1$ the quantile at~$u$ of~$W$ given~$\beta W\le1$ is
+\begin{equation*}
+ q_\beta(u)=
+ \begin{cases}
+  F^{-1}(uF(1/\beta)),&\beta>0,\\
+  F^{-1}(u),&\beta=0,\\
+  -F^{-1}((1-u)F(1/|\beta|)),&\beta<0\,.
+ \end{cases}
+\end{equation*}
+The last line follows by reflection. For fixed~$u$ both branches decrease strictly with~$\beta$ and meet at~$q_0(u)$ by symmetry. The strict increase of~$F$ follows from the density bounds below. To estimate the normal speed on a facet we use
+\begin{equation}\label{eq:acdensity}
+ f(y)\asymp_\alpha(1+|y|)^{-1-\alpha},\qquad
+ 1-F(r)\gtrsim_\alpha r^{-\alpha}\quad(r\ge1),\qquad
+ \frac{F(y)}{f(y)}\gtrsim_\alpha (1+y_+)^{1+\alpha}\,.
+\end{equation}
+
+Insert the Laplace representation of~$r^{-1-\alpha}$ and apply Tonelli's theorem. The inner integral is~$\int_0^\infty e^{-ur}(1-\cos r)\,dr=1/[u(1+u^2)]$ for~$u>0$. The beta integral then gives
+\begin{equation*}
+ \alpha\int_0^\infty\frac{1-\cos r}{r^{1+\alpha}}\,dr
+ =\frac{1}{\Gamma(\alpha)}\int_0^\infty\frac{u^{\alpha-1}}{1+u^2}\,du
+ =b_\alpha^{-1}\,.
+\end{equation*}
+Thus~$W$ has L\'evy measure~$\mu(dz)=(\alpha b_\alpha/2)|z|^{-1-\alpha}dz$. Separate the jumps at radius one by the L\'evy--It\^o decomposition~\cite[Theorem~9.12]{Schilling}. Since~$\mu\{|z|>1\}=b_\alpha$, the compensated sum of small jumps has characteristic function
+\begin{equation*}
+ 0<\phi(t)=\exp\left\{-\int_{|z|\le1}(1-\cos(tz))\,\mu(dz)\right\}\le e^{2b_\alpha-|t|^\alpha}\,.
+\end{equation*}
+Since~$\int_{|z|\le1}z^2\,\mu(dz)=\alpha b_\alpha/(2-\alpha)$, differentiation gives~$|(\log\phi)'(t)|\lesssim_\alpha |t|$ and bounded derivatives of~$\log\phi$ of every order~$k\ge2$. Each derivative of~$\phi$ is therefore bounded by a polynomial times~$\phi$. Fourier inversion gives a continuous density~$g$ with~$g(0)>0$ since~$\phi>0$. Integration by parts gives~$g(y)\lesssim_{\alpha,k}(1+|y|)^{-k}$.
+
+Put~$D(y)=(1+|y|)^{-1-\alpha}$ and~$h_1=(d\mu/dz)\ind_{\{|z|>1\}}$. In~$D*D$ one argument has modulus at least~$|y|/2$, so integrability gives~$D*D\le C_\alpha D$. Both~$g$ and~$h_1$ are bounded by~$C_\alpha D$. Conditional on the Poisson count of large jumps, each has density~$h_1/b_\alpha$. Restoring them gives
+\begin{equation*}
+ f=e^{-b_\alpha}\sum_{k\ge0}\frac{g*h_1^{*k}}{k!}
+ \le D\sum_{k\ge0}\frac{C_\alpha^{k+1}}{k!}\lesssim_\alpha D,\qquad h_1^{*0}=\delta_0\,.
+\end{equation*}
+For~$|y|\ge2$, integrating near zero where~$g$ is bounded below by a positive constant gives~$(g*h_1)(y)\gtrsim_\alpha D(y)$. On~$[-2,2]$ the continuous function~$g*h_1*h_1$ has positive minimum since~$h_1*h_1>0$ everywhere. Integration gives the tail bound in~\eqref{eq:acdensity}. For~$y\ge0$ use~$F(y)\ge1/2$. For~$y<0$ symmetry and the density bounds give~$F(y)/f(y)\gtrsim_\alpha 1+|y|$.
+
+\subsection{A change of variables on the facets}\label{sec:acpoly}
+
+Let~$\bm W=(W_i)_{i\le m}$ consist of independent copies of~$W$ with joint density~$f_m(x)=\prod_i f(x_i)$. Consider a finite nonempty family of rows~$a$ normalized by~$\sum_i|a_i|^\alpha=1$. For real offsets~$c_a$ put
+\begin{equation*}
+ \Phi(x)=\max_a(\langle a,x\rangle-c_a),\qquad P_t=\{x:\Phi(x)\le t\}\,.
+\end{equation*}
+Keep the smallest offset for each distinct row. For~$t\in\R$ consider the relatively open facets
+\begin{equation*}
+ E_a(t)=\{x:\langle a,x\rangle-c_a=t>\langle b,x\rangle-c_b\ \text{for all }b\ne a\}\,.
+\end{equation*}
+We claim that the total weighted area satisfies
+\begin{equation}\label{eq:acarea}
+ \sum_a\int_{E_a(t)}\frac{f_m(x)}{\|a\|_2}\,d\mathcal H^{m-1}(x)
+ \le C_\alpha\PP\{\bm W\notin P_t\}\,.
+\end{equation}
+
+For~$r>0$ and~$u\in(0,1)^m$ set~$x_i^a(u,r)=q_{a_i/r}(u_i)$. Thus each input is truncated by its own inequality~$a_i W_i\le r$. At fixed~$r$ the inverse~$u=\Psi_a(x,r)$ on~$\{x:a_i x_i<r\ \text{for all }i\}$ consists of the conditional distribution functions. Their derivatives give a positive diagonal Jacobian matrix with
+\begin{equation*}
+ \det D_x\Psi_a=\frac{f_m(x)}{P_a(r)},\qquad
+ P_a(r)=\prod_{i:a_i\ne0}F(r/|a_i|)\,.
+\end{equation*}
+Here~$P_a(r)=\PP\{a_iW_i<r\ \text{for all }i\}$, with no truncation if~$a_i=0$. For~$x\in E_a(t)$ we keep the normal speed bounded away from zero by restricting~$r$ to
+\begin{equation*}
+ 2M_a(x)<r<4M_a(x),\qquad
+ M_a(x)=\max_{i:a_i\ne0}|a_i|\big[1+(\operatorname{sgn}(a_i)x_i)_+\big]\,.
+\end{equation*}
+This ensures~$a_i x_i<r$ for all~$i$. At~$u=\Psi_a(x,r)$ let~$w_i=F^{-1}(u_i)$. Strict monotonicity gives~$a_i(w_i-x_i)>0$ whenever~$a_i\ne0$, hence~$\langle a,w\rangle>c_a+t$.
+
+Suppose~$\Psi_a(x,r)=\Psi_b(y,r')=u$. Since~$x,y\in P_t$ and their respective constraints are tight, $\langle a,x-y\rangle\ge0$ and~$\langle b,x-y\rangle\le0$. The quantiles decrease, so
+\begin{equation*}
+ 0\le\langle a/r-b/r',x-y\rangle
+ =\sum_i(a_i/r-b_i/r')\big(q_{a_i/r}(u_i)-q_{b_i/r'}(u_i)\big)\le0\,.
+\end{equation*}
+Each term vanishes, so strict decrease gives~$a/r=b/r'$. The row normalization yields~$r^{-\alpha}=(r')^{-\alpha}$, hence~$r=r'$, $a=b$ and~$x=y$. For uniform~$u$ we have~$w\stackrel d=\bm W$, so the disjoint images have total volume at most~$\PP\{\bm W\notin P_t\}$.
+
+Let~$E$ have orthonormal columns spanning~$a^\perp$. At fixed~$u$ write~$\dot x=\partial_r x^a(u,r)$. Differentiating~$\Psi_a(x^a(u,r),r)=u$ gives~$\partial_r\Psi_a=-D_x\Psi_a\,\dot x$. Only the normal component of~$\dot x$ remains when we factor~$D_x\Psi_a$ out of the Jacobian for~$d\mathcal H^{m-1}\,dr$,
+\begin{equation*}
+ \left|\det(D_x\Psi_a E,\partial_r\Psi_a)\right|
+ =\frac{f_m(x)}{P_a(r)}\frac{|\langle a,\dot x\rangle|}{\|a\|_2}\,.
+\end{equation*}
+For~$a_i\ne0$ put~$y=\operatorname{sgn}(a_i)x_i$. The ratio~$F(y)/F(r/|a_i|)$ equals~$u_i$ for~$a_i>0$ and~$1-u_i$ for~$a_i<0$. Differentiation gives
+\begin{equation*}
+ a_i\dot x_i=\frac{F(y)f(r/|a_i|)}{f(y)F(r/|a_i|)}>0\,.
+\end{equation*}
+At an index attaining~$M_a(x)$ we have~$2(1+y_+)<r/|a_i|<4(1+y_+)$. In~\eqref{eq:acdensity} the growth of~$F(y)/f(y)$ offsets the decay of~$f(r/|a_i|)$, giving~$\langle a,\dot x\rangle\ge c_\alpha$.
+
+A short interval in~$r$ is compensated by the factor~$1/P_a(r)$. Since~$r>2\max_i|a_i|$,
+\begin{equation*}
+ P_a(r)\le\exp\left\{-\sum_{i:a_i\ne0}[1-F(r/|a_i|)]\right\}
+ \le\exp\left\{-c_\alpha r^{-\alpha}\sum_i|a_i|^\alpha\right\}
+ =e^{-c_\alpha r^{-\alpha}}\,.
+\end{equation*}
+Hence for fixed~$x$, evaluating~$\dot x$ at~$u=\Psi_a(x,r)$ for each~$r$, we have
+\begin{equation*}
+ \int_{2M_a(x)}^{4M_a(x)}\frac{\langle a,\dot x\rangle}{P_a(r)}\,dr
+ \ge c_\alpha M_a(x)\exp(c'_\alpha M_a(x)^{-\alpha})\ge c''_\alpha>0\,.
+\end{equation*}
+Indeed, $M\exp(c'_\alpha M^{-\alpha})$ tends to infinity at both ends of~$(0,\infty)$. Integrating the Jacobian first in~$r$ therefore bounds each image volume below by a constant times the corresponding facet integral in~\eqref{eq:acarea}. Summing and using disjointness proves that estimate. The change of variables uses the open domain in the facet coordinates and~$r$, with bounded exhaustion for unbounded domains and counting measure on the facets for~$m=1$.
+
+Ties between distinct rows lie in finitely many hyperplanes of zero ambient volume, even if an entire level consists of ties. Where~$a$ is the unique maximizer, a displacement~$ds$ along~$a/\|a\|_2$ changes the level by~$dv=\|a\|_2\,ds$. Integrating over these regions and using~\eqref{eq:acarea} and~$P_t\subseteq P_v$ for~$v\ge t$ gives, for~$h>0$,
+\begin{align}
+ \PP\{t<\Phi(\bm W)\le t+h\}
+ &=\int_t^{t+h}\sum_a\int_{E_a(v)}
+    \frac{f_m(x)}{\|a\|_2}\,d\mathcal H^{m-1}(x)\,dv\notag\\
+ &\le C_\alpha h\,\PP\{\Phi(\bm W)>t\}\,.\label{eq:acproduct}
+\end{align}
+
+\subsection{Passage to an arbitrary spectral measure}
+
+Symmetry, the normalization in Section~\ref{sec:acscalar} and~\eqref{eq:mainlevy} give
+\begin{equation*}
+ \E e^{i\langle t,Z\rangle}
+ =\exp\left\{-b_\alpha^{-1}\int|\langle t,\theta\rangle|^\alpha\,\sigma(d\theta)\right\}\,.
+\end{equation*}
+For~$\sigma=\sum_{i=1}^m v_i\delta_{\theta_i}$ put~$B_{\cdot i}=(v_i/b_\alpha)^{1/\alpha}\theta_i$. Independence gives~$Z\stackrel d=B\bm W$, and the marginal normalization in~\eqref{eq:mainlevy} gives~$\sum_i|B_{ji}|^\alpha=1$ for each~$j$, whatever the rank of~$B$. For~$A\ne\R^d$ take the rows~$\ell_f B$ and offsets~$t_f-\ell_f x$ in~\eqref{eq:acproduct}. Then~$\Phi(\bm W)=\max_f(\ell_f(B\bm W+x)-t_f)$. At~$t=0$ the strip and exit events are precisely those in~\eqref{eq:absshell} for~$B\bm W$.
+
+Fix~$d$. Approximate~$\sigma$ weakly on the compact sphere~$\mathbb S_\infty$ by finitely supported measures, symmetrizing each to obtain~$\sigma_k$. Let~$Z^{(k)}$ have the corresponding law. The integrands in the characteristic exponent are continuous and bounded on the sphere for each fixed~$t$, so~$Z^{(k)}\Rightarrow Z$. The marginal scales satisfy
+\begin{equation*}
+ s_{kj}^\alpha=b_\alpha^{-1}\int|\theta_j|^\alpha\,d\sigma_k\longrightarrow1,\qquad
+ (Z_j^{(k)}/s_{kj})_{j\le d}\Rightarrow Z\,.
+\end{equation*}
+For all large~$k$ every scale is positive. Divide row~$j$ of the matrix for~$\sigma_k$ by~$s_{kj}$ and apply~\eqref{eq:acproduct}, keeping the offsets~$t_f-\ell_f x$ unchanged. The boundaries of~$A-x$ and~$A^h-x$ are null even for singular~$Z$ and singleton intervals. Each boundary lies in finitely many coordinate hyperplanes, and each marginal has density~$f$. Both probabilities therefore converge, proving~\eqref{eq:absshell}. For~$A=\R^d$ both sides vanish.
+
+We also need a bound that allows inconsistent constraints. For any nonempty finite family of signed coordinates with arbitrary real offsets, take~$t=-h$ and width~$2h$ in~\eqref{eq:acproduct} for~$h>0$. The same limit applies even if the lower sublevel set is empty. Equality at~$-h$ requires~$\ell_f Z=t_f-h$ for some~$f$, a null event also for~$h=0$. Including that endpoint and bounding the exit probability by one gives
+\begin{equation}\label{eq:actwosided}
+ \PP\{|\max_f(\ell_f Z-t_f)|\le h\}\le 2C_\alpha h\qquad(h\ge0)\,.
+\end{equation}
+
+For~$0<\alpha<1$ translation may change the weights in~\eqref{eq:relshell}. If~$r_A(x)\le q<1$, the positive part is 1-Lipschitz, so
+\begin{equation*}
+ \frac{1-q}{w_f}\le1+(t_f-\ell_f x)_+\le\frac{1+q}{w_f}\,.
+\end{equation*}
+The weight of each face of~$A-x$ is thus between~$w_f/(1+q)$ and~$w_f/(1-q)$. The same comparison holds for the two functions~$r_{A-x}$ and~$r_A$, so~$m_{A-x}\asymp_{\alpha,q}m_A$ by homogeneity. On~$|V_A(z+x)|\le h$ all new deviations at~$z$ are at most~$h/(1-q)$ and one is at least~$-h/(1-q)$. Once proved, \eqref{eq:relshell} therefore applies to~$A-x$ at width~$h/(1-q)$ if~$0<h/(1-q)\le1/8$.
+
+\subsection{A bound for the probability of hitting a rectangle}\label{sec:achit}
+
+For the rest of this section take~$0<\alpha<1$ and~$A\ne\R^d$. Since~$\int_{\|z\|\le1}\|z\|\,\nu(dz)<\infty$, Poisson points of intensity~$\nu$ sum absolutely~\cite[Proposition~12.1]{LP}. Symmetry cancels the small-jump drift, so their sum has law~$Z$. We realize each Poisson process as a countable sum of random point masses, allowing repetitions and finite or empty sums. Let~$\Pi$ be Poisson with~$\sigma$-finite intensity~$\mu$ on a standard Borel space~$\mathcal X$, possibly with marks. For nonnegative measurable~$G$ the Mecke identity~\cite[Corollary~3.7 and Theorems~4.1, 4.4 and~4.5]{LP} reads
+\begin{equation}\label{eq:acmecke}
+ \E\sum_{z\in\Pi}G(z,\Pi-\delta_z)
+ =\int\E G(z,\Pi)\,\mu(dz)\,.
+\end{equation}
+For finite~$\mu$, the case of zero mass is immediate. Otherwise conditioning on the count~\cite[Proposition~3.8]{LP} gives the left side as
+\begin{equation*}
+ e^{-\mu(\mathcal X)}\sum_{k\ge1}\frac{1}{(k-1)!}
+ \int G\Big(z_1,\sum_{i=2}^k\delta_{z_i}\Big)\prod_{i=1}^k\mu(dz_i)\,.
+\end{equation*}
+Summing over~$k-1$ gives the right side. For general~$\mu$, restrict only the selected point to sets of finite measure, condition on the independent outside process~\cite[Theorem~5.2]{LP} and exhaust~$\mathcal X$ by monotone convergence. Iteration counts ordered tuples of distinct point instances even if projections coincide. Identity~\eqref{eq:acmecke} holds for every~$\alpha$ and, by splitting signs, for absolutely integrable tests. For marks drawn independently given the points, each from a kernel at its location, use the joint intensity. In particular, assigning a label from a countable set to each point in this way splits the process into independent Poisson processes~\cite[Theorems~5.6 and~5.8]{LP}.
+
+When a point has a large positive score, hitting the rectangle requires cancellation in a coordinate selected by that point. We estimate this probability at the highest score. For the weighted strip we need only Poisson points. Later we also use independent summands~$X_i$, called rows.
+
+\begin{lemma}\label{lem:achit}
+Fix~$0<\alpha<1$, a rectangle~$A\in\mathcal R_d$ with~$A\ne\R^d$ and constants~$c_0,C_0>0$. Let a Poisson process~$\Pi$ of intensity~$\mu$ and finitely many rows~$X_1,\ldots,X_N$ be mutually independent. For~$N=0$ omit the row condition. Suppose
+\begin{equation*}
+ Y=\sum_{z\in\Pi}z+\sum_i X_i,\qquad
+ \omega=\mu+\sum_i\mathcal L(X_i)|_{\R^d\setminus\{0\}}\le C_0\nu,\qquad
+ \PP(\|X_i\|>2)\le1/2\quad(1\le i\le N)\,.
+\end{equation*}
+Put~$S(z)=\max_f w_f\ell_f z$. If~$m_A\ge2$, assume~$\omega\{S>s\}\ge c_0(m_A-1)s^{-\alpha}$ for~$s\ge2$. Then for~$v\ge0$ and deterministic~$y$,
+\begin{equation}\label{eq:achit}
+ \PP\{V_A(Y+y)\le v\}
+ \le C/m_A+C\exp\{-c m_A/(1+v+r_A(y))^\alpha\}\,,
+\end{equation}
+where~$c,C>0$ depend only on~$\alpha,c_0,C_0$.
+\end{lemma}
+
+\begin{proof}
+For~$m_A<2$ the first term suffices. Otherwise put~$M_+=0\vee\sup_{z\in\Pi}S(z)\vee\max_i S(X_i)$, omitting empty terms. By independence, for~$s\ge2$,
+\begin{equation*}
+ \PP(M_+\le s)=e^{-\mu\{S>s\}}\prod_i[1-\PP(S(X_i)>s)]
+ \le e^{-\omega\{S>s\}}\le e^{-c_0(m_A-1)s^{-\alpha}}\,.
+\end{equation*}
+On~$M_+>2$ the maximizing point is unique almost surely. The expected count above two is finite, and each positive score level meets each ray at most once, so has zero~$\nu$-measure. Break ties between faces by a fixed ordering.
+
+For a candidate~$z$ of score~$s=S(z)>2$ from row~$i$, integrate against~$\mathcal L(X_i)(dz)$ and omit that row. For a Poisson candidate use~\eqref{eq:acmecke} with measure~$\mu(dz)$, leaving the original Poisson law and all rows. Write~$J$ for the remaining row indices. The probability of no higher score is~$e^{-\mu\{S>s\}}\prod_{i\in J}\PP(S(X_i)\le s)$.
+
+For each candidate, test the remaining configuration on the event of no higher score. The Poisson restrictions to~$\{S>s\}$ and its complement are independent, and the row restrictions factor over~$J$. Dividing by this probability leaves a product law. Thus for almost every maximizing point and source the remaining Poisson intensity and row laws are
+\begin{equation*}
+ \ind_{\{S\le s\}}\mu,\qquad
+ \frac{\ind_{\{S\le s\}}\mathcal L(X_i)}{\PP(S(X_i)\le s)}\le2\mathcal L(X_i)\,.
+\end{equation*}
+Here~$i\in J$, and the empty product is one. Since~$S(z)\le\|z\|$, each denominator is at least~$\PP(\|X_i\|\le2)\ge1/2$. The conditional mean measure of all remaining nonzero points is therefore at most~$2C_0\nu$.
+
+Let~$f$ be the selected face on coordinate~$j$ and~$Y'$ the remaining sum. For~$s>2(1+v+r_A(y))$ the constraint~$V_A(Y+y)\le v$ implies
+\begin{equation*}
+ |Y'_j|\ge-w_f\ell_f Y'\ge s-w_ft_f-v-r_A(y)\ge s/2\,.
+\end{equation*}
+Bound the probability of a point with~$|z_j|>s/4$ by the expected number of such points. For the other points use Markov's inequality on the sum of~$|z_j|$. By~\eqref{eq:mainlevy}, the image of~$\nu$ under~$z\mapsto|z_j|$, restricted to~$(0,\infty)$, has density~$\alpha b_\alpha u^{-1-\alpha}$. Since~$\alpha<1$, the conditional probability of~$|Y'_j|\ge s/2$ is at most
+\begin{equation*}
+ C\left(\nu\{|z_j|>s/4\}
+       +s^{-1}\int_{|z_j|\le s/4}|z_j|\,\nu(dz)\right)\le Cs^{-\alpha}\,.
+\end{equation*}
+Averaging this bound gives the first term of~\eqref{eq:achit}, since
+\begin{equation*}
+ \int_{\{M_+>2\}} M_+^{-\alpha}\,d\PP
+ \le\int_0^{2^{-\alpha}}\PP(M_+\le t^{-1/\alpha})\,dt
+ \le\int_0^{2^{-\alpha}}e^{-c_0(m_A-1)t}\,dt\lesssim m_A^{-1}\,.
+\end{equation*}
+The last integral is at most~$1/[c_0(m_A-1)]\le2/(c_0m_A)$. For~$M_+\le2(1+v+r_A(y))$ use the bound on the distribution of~$M_+$ with~$m_A-1\ge m_A/2$. This gives the exponential term.
+\end{proof}
+
+Under the independence, domination and row assumptions of Lemma~\ref{lem:achit}, suppose~$\omega\ge t\nu$ on~$\{\|z\|>2\}$ for~$0<t\le1$. Since~$r_A(z)=\max\{S(z),S(-z)\}$, symmetry gives
+\begin{equation*}
+ \omega\{S>s\}\ge t\nu\{S>s\}\ge t(m_A-1)s^{-\alpha}/2\qquad(s\ge2)\,.
+\end{equation*}
+For~$m_A\ge2$ take~$c_0=t/2$ in the proof to keep track of~$t$. The last integral is at most~$2/[t(m_A-1)]$, and~$\PP(M_+\le2(1+v))\le2[2(1+v)]^\alpha/[t(m_A-1)]$. Using the bound one for~$m_A<2$ gives
+\begin{equation}\label{eq:acthit}
+ \PP\{V_A(Y)\le v\}\lesssim_{\alpha,C_0,v}(tm_A)^{-1}\qquad(v\ge0)\,.
+\end{equation}
+This includes~$Y=t^{1/\alpha}Z$, the sum of a Poisson process of intensity~$t\nu$.
+
+We record the conditional estimate needed below. Two independent blocks of intensity~$\nu/3$ together have intensity~$2\nu/3$. Given their maximizing point of score~$s>4$, the remaining process has intensity~$(2/3)\ind_{\{S\le s\}}\nu$. For the coordinate~$j$ selected by the point, add the expected number of remaining jumps with~$|z_j|>s/8$ to~$(4/s)$ times the expected sum of~$|z_j|$ over those with~$|z_j|\le s/8$. As in the proof of Lemma~\ref{lem:achit}, the~$j$th coordinate of the remaining sum exceeds~$s/4$ in absolute value with conditional probability at most~$C_\alpha s^{-\alpha}$.
+
+\subsection{The weighted strip}\label{sec:acrelative}
+
+Write~$m=m_A$ and~$\gamma=1/(1-\alpha)$. With a deterministic cutoff we first prove
+\begin{equation}\label{eq:acpolyrel}
+ \PP\{|V_A(Z)|\le h\}\lesssim_\alpha h m^{1/(1-\alpha)},\qquad 0<h\le1/32\,.
+\end{equation}
+For large~$m$ cancellation will give a factor~$1/m$ times a strip bound still to be determined. We use~\eqref{eq:acpolyrel} for the bounded values of~$m$ where this factor does not suffice for absorption. For a fixed law of~$Z$ put
+\begin{equation*}
+ L_k=32\vee\sup_{A\ne\R^d,\,h>0}\frac{\PP\{|V_A(Z)|\le h\}}{h m_A^k}\qquad(k\ge0)\,,
+\end{equation*}
+where~$A$ ranges over rectangles with a finite face. Widths above~$1/32$ contribute at most~$32$.
+
+Take~$0<h\le1/32$. Call a face near if~$t_f\le1$ and far otherwise. On~$|V_A(x)|\le h$ a face is active if~$w_f(\ell_f x-t_f)\ge-h$. At least one face is active. Omit empty families.
+
+Near faces have~$w_f\ge1/2$. If one is active, the maximum of~$\ell_f Z-t_f$ over near faces lies in~$[-2h,2h]$, an event of probability~$O_\alpha(h)$ by~\eqref{eq:actwosided}. An active far face requires~$|\ell_f Z-t_f|\le h(1+t_f)\le2ht_f$. This interval lies above~$t_f/2$, so by~\eqref{eq:acdensity} its probability is at most~$C_\alpha ht_f(1+t_f/2)^{-1-\alpha}$. Summing over at most~$2d$ faces proves~$L_k<\infty$ for the fixed law. We use this dimension-dependent bound only to justify absorption.
+
+Let~$Y\stackrel d=Z/b$ with~$b\in\{1,3^{1/\alpha}\}$. If~$I$ is a subfamily of far faces with~$t'_f\ge\kappa_0t_f$ for some~$\kappa_0>0$, then with the original weights and any~$h>0$ we have
+\begin{equation}\label{eq:shifted-strip}
+ \PP\left\{\left|\max_{f\in I}w_f(\ell_f Y-t'_f)\right|\le h\right\}
+ \lesssim_{\alpha,k,\kappa_0}L_khm^k\,.
+\end{equation}
+The thresholds~$bt'_f$ define a rectangle containing zero. Its weights~$w'_f=(1+bt'_f)^{-1}$ satisfy
+\begin{equation*}
+ w'_f(\ell_f bY-bt'_f)=\frac{bw'_f}{w_f}\,w_f(\ell_f Y-t'_f),\qquad
+ 0<\frac{bw'_f}{w_f}=\frac{b(1+t_f)}{1+bt'_f}\le\frac{2}{\kappa_0}\,.
+\end{equation*}
+On the event in~\eqref{eq:shifted-strip} all new deviations are at most~$2h/\kappa_0$ and one is at least~$-2h/\kappa_0$. Since~$b\ge1$, the new weighted maximum of the absolute coordinates is at most~$(2/\kappa_0)r_A$ pointwise. Homogeneity bounds the new mass by~$1+(2/\kappa_0)^\alpha(m-1)$. Apply the definition of~$L_k$ to~$bY\stackrel d=Z$ at the new width.
+
+To prove~\eqref{eq:acpolyrel}, let~$\Pi$ of intensity~$\nu$ generate~$Z$. Set~$v=\varepsilon m^{-\gamma}$, $0<\varepsilon\le1/8$, so~$mv^{1-\alpha}=\varepsilon^{1-\alpha}$. Condition on the points with~$r_A(z)\le v$. Write~$U$ for their sum and~$D=\sum_{r_A(z)\le v}r_A(z)$. Then~$r_A(U)\le D$, and~$Z-U$ is the independent sum over~$\{r_A>v\}$. For~$D\le1/8$ put
+\begin{equation*}
+ P=\{x:w_f\ell_f x\le c_f\text{ for all far }f\},\qquad
+ c_f=w_f(t_f-\ell_f U)\ge1/2-D\ge3/8\,.
+\end{equation*}
+For~$a_\pm=1\pm4h$ we have~$a_-c_f<c_f-h<c_f+h<a_+c_f$. Hence far activity forces~$Z-U\in a_+P\setminus a_-P$, using the lower constraint on just one active face.
+
+Since~$P$ is convex and contains zero, the conditional shell probability is the difference of the probabilities that~$(Z-U)/a_\pm\in P$. By independence, homogeneity and the mapping theorem~\cite[Theorem~5.1]{LP}, the scaled processes have intensities~$a_\pm^{-\alpha}\ind_{\{r_A>v/a_\pm\}}\nu$. To couple them afresh, use one Poisson process for the common part of the two intensities and add independent Poisson processes for the remainders~\cite[Theorem~3.3]{LP}. The factors differ by~$O_\alpha(h)$ on the common support and the band between cutoffs has~$\nu$-mass~$(m-1)v^{-\alpha}(a_+^\alpha-a_-^\alpha)$. Thus the probability of an unmatched point is at most~$C_\alpha h(m-1)v^{-\alpha}$.
+
+On~$D>1/8$ a bound on~$D$ alone would lose~$h$. Keep the event~$F_h(Z)$ that a far face is active in the strip and apply~\eqref{eq:acmecke} to the full, unconditioned process. Restoring the selected point in the test gives
+\begin{equation*}
+ \PP(F_h(Z),D>1/8)\le8\E[D\ind_{F_h(Z)}]
+ =8\int_{r_A(z)\le v}r_A(z)\,\PP(F_h(Z+z))\,\nu(dz)\,.
+\end{equation*}
+For~$r_A(z)\le v$ every far face satisfies~$t_f-\ell_f z\ge(1-2v)t_f\ge t_f/2$. Dropping near constraints and using~\eqref{eq:shifted-strip} with~$b=1$, $k=\gamma$, $\kappa_0=1/2$ bounds the last expression by
+\begin{equation*}
+ C_\alpha L_\gamma h m^\gamma\int_{r_A\le v}r_A\,d\nu
+ =C_\alpha L_\gamma h m^\gamma\frac{\alpha(m-1)v^{1-\alpha}}{1-\alpha}\,.
+\end{equation*}
+Indeed, $\nu\{r_A>u\}=(m-1)u^{-\alpha}$ for~$u>0$, and points with~$r_A=0$ contribute nothing to this integral. Divide the near and far bounds by~$hm^\gamma$. The unmatched points cost at most~$C_\alpha\varepsilon^{-\alpha}$ since~$mv^{-\alpha}=\varepsilon^{-\alpha}m^\gamma$. The integral costs at most~$C_\alpha\varepsilon^{1-\alpha}L_\gamma$. Taking the supremum, including the wider strips, gives
+\begin{equation*}
+ L_\gamma\le C_\alpha(1+\varepsilon^{-\alpha})+C_\alpha\varepsilon^{1-\alpha}L_\gamma\,.
+\end{equation*}
+Choose~$\varepsilon$ so that~$C_\alpha\varepsilon^{1-\alpha}\le1/2$. Finiteness of~$L_\gamma$ lets us absorb the last term, proving~\eqref{eq:acpolyrel}.
+
+\subsection{Cancellation at a maximizing point}
+
+Let~$m\ge2$ and~$0<h\le1/32$. Split~$\Pi$ into three independent blocks of intensity~$\nu/3$. For each choice of one block write~$Y$ for its sum and~$T$ for the sum of the other two. Let~$\mathcal B_T(Y)$ be the part of~$|V_A(T+Y)|\le h$ where a near face is active or some active far face satisfies~$\ell_f Y\ge t_f/4$. These three events cover the strip. Indeed, on an active far face~$\ell_f Z\ge(1-2h)t_f>3t_f/4$, so at least one block contributes more than~$t_f/4$.
+
+Fix~$T$. We claim that~$\PP(\mathcal B_T(Y))\le C_{\alpha,k}L_khm^k$ even with~$t_f/4$ relaxed to~$t_f/8$. For near faces apply~\eqref{eq:actwosided} to~$bY\stackrel d=Z$, $b=3^{1/\alpha}$, with offsets~$b(t_f-\ell_f T)$ and width~$2bh$. Before observing~$Y$, take all far faces with~$t'_f=t_f-\ell_f T\ge t_f/16$. Even at the relaxed threshold a far witness belongs to this family since~$t'_f\ge t_f/8-h/w_f\ge t_f/16$. All deviations in this family are at most~$h$, and the witness gives a lower bound of~$-h$ for their maximum. This proves the claim by~\eqref{eq:shifted-strip} with~$\kappa_0=1/16$.
+
+The maximum positive score~$M$ in the two blocks of~$T$ satisfies, by symmetry and homogeneity,
+\begin{equation*}
+ \PP(M\le u)=e^{-c_Au^{-\alpha}}\quad(u>0),\qquad
+ c_A=\tfrac23\nu\{S>1\}\ge(m-1)/3,\qquad
+ \E M^{-\alpha}=1/c_A\,.
+\end{equation*}
+In particular~$M^{-\alpha}$ is exponential with rate~$c_A$, and~$\PP(M\le4)\le4^\alpha/c_A$. On~$M>4$ remove the maximizing point from~$T$, leaving~$T'$. The point's first maximizing face fixes the coordinate~$j$ and need not be active in~$\mathcal B_T(Y)$. The upper constraint on this face and~$w_ft_f\le1$ imply~$|T'_j|+|Y_j|\ge M-1-h>M/2$.
+
+Given the point, use the conditional coordinate estimate following~\eqref{eq:acthit} in Section~\ref{sec:achit} with~$s=M$. Splitting at~$M/8$ gives probability at most~$C_\alpha M^{-\alpha}$ for~$|T'_j|>M/4$. On this event with~$M>4$, or on~$M\le4$, fix both blocks of~$T$ and apply the strip bound to the independent~$Y$. Averaging bounds the contribution by
+\begin{equation*}
+ C_{\alpha,k}L_khm^k\big[\PP(M\le4)+\E M^{-\alpha}\big]\lesssim_{\alpha,k}L_khm^{k-1}\,.
+\end{equation*}
+
+For~$M>4$ it remains to bound the joint probability of~$\mathcal B_T(Y)$ and~$|Y_j|>M/4$. Fix both blocks of~$T$, hence also~$M$ and~$j$. By absolute convergence, summing over the points generating~$Y$ gives
+\begin{equation*}
+ \ind_{\{|Y_j|>M/4\}}\le4\sum_z g(z),\qquad g(z)=1\wedge(|z_j|/M),\qquad
+ \int g\,d\nu=\int_0^1\nu\{|z_j|>uM\}\,du=\frac{b_\alpha M^{-\alpha}}{1-\alpha}\,.
+\end{equation*}
+The first inequality follows by subadditivity of~$x\mapsto1\wedge x$ on~$[0,\infty)$. Let~$Y'$ be a fresh copy of~$Y$. Applying~\eqref{eq:acmecke} to the third block of intensity~$\nu/3$ bounds the conditional probability by
+\begin{equation*}
+ \frac43\int g(z)\,\PP\{\mathcal B_T(Y'+z)\}\,\nu(dz)\,.
+\end{equation*}
+Move~$z$ to the shift, preserving the total~$T+Y'+z$. If a near face is active or an active far face satisfies~$\ell_f Y'\ge t_f/8$, the relaxed event for~$Y'$ holds with shift~$T+z$. For each fixed~$z$ its probability is bounded uniformly in this shift. Integrating against~$g\,d\nu$ gives at most~$C_{\alpha,k}L_khm^kM^{-\alpha}$.
+
+Otherwise an active far face has~$\ell_f(Y'+z)\ge t_f/4$ and~$\ell_f Y'<t_f/8$, hence~$\ell_f z\ge t_f/8$. Fix~$Y'$ and the direction~$\theta$ in~$z=r\theta$. For two eligible radii~$r<r'$ take such a face at~$r$. At~$r'$ we use only its upper constraint. Since~$rw_f\ell_f\theta\ge t_f/[8(1+t_f)]\ge1/16$,
+\begin{equation*}
+ \frac{r'-r}{16r}\le(r'-r)w_f\ell_f\theta\le2h\,.
+\end{equation*}
+Thus the eligible radii have logarithmic diameter at most~$\log(1+32h)$ even if disconnected or if different faces are active at different radii. Since~$1\wedge x\le x^\alpha$ for~$x\ge0$, $g(r\theta)r^{-\alpha}\le(|\theta_j|/M)^\alpha$. By~\eqref{eq:mainlevy} integration in~$dr/r$ and then in~$\sigma(d\theta)$ bounds this part uniformly in~$Y'$ by
+\begin{equation*}
+ \frac{4\alpha}{3}\log(1+32h)M^{-\alpha}\int|\theta_j|^\alpha\,\sigma(d\theta)
+ \le C_\alpha h b_\alpha M^{-\alpha}\,.
+\end{equation*}
+Averaging both bounds using~$\E M^{-\alpha}\le3/(m-1)$ and summing the three choices gives
+\begin{equation*}
+ \PP\{|V_A(Z)|\le h\}\le C_{\alpha,k}L_khm^{k-1}\,.
+\end{equation*}
+
+Take~$k=0$ and~$m_0=\max\{2,2C_{\alpha,0}\}$. For~$m\ge m_0$ the ratio to~$h$ is at most~$L_0/2$. Below~$m_0$ use~\eqref{eq:acpolyrel}. Thus
+\begin{equation*}
+ L_0\le\max\{32,C_\alpha m_0^\gamma,L_0/2\}\,.
+\end{equation*}
+Since~$L_0<\infty$, we have~$L_k\le L_0\lesssim_\alpha1$ in~\eqref{eq:shifted-strip}. For~$0<h\le1/32$ the three-block bound~$C_{\alpha,0}L_0h/m$ gives~\eqref{eq:relshell} for~$m\ge2$. For~$m<2$ use~\eqref{eq:acpolyrel} and~$m^{1+\gamma}\le2^{1+\gamma}$. For~$1/32<h\le1/8$ use~\eqref{eq:acthit} with~$t=1$, $v=1/8$ and~$1\le32h$.\hfill$\square$
+

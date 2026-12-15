@@ -1,0 +1,740 @@
+\section{From large jumps to the original summands}\label{sec:part-16}
+
+The ramp used to test a rectangle costs a factor~$1/w$ at width~$w$. To cancel this factor in~\eqref{eq:cy4big}, we vary the radius of a point observed on the face where the sum crosses the boundary. The winning face can change with either input to the mixed difference. Rescaling the faces with radial slopes of the same sign turns the integral along a displacement into the variation of a convex function.
+
+Section~\ref{sec:cy4transfer} returns the small jumps to their rows and recovers the original summands. We use~$h$ for the uniform bound~\eqref{eq:cy4main} and the fixed cutoff~$b$ for the excess mass estimate~\eqref{eq:excess-many}. In the small excess case of~$d<H^2$ the final comparison of Section~\ref{sec:cyfinal} also uses~$h$ for recovery, with a separate threshold~$h_c$ for increments. When~$L\le10^{-3}\log(en)$, Section~\ref{sec:cy4tiny} instead keeps an independent Poisson sum available to smooth the endpoint comparisons.
+
+\subsection{Integrating along the radius of an observed point}\label{sec:cy4root}
+
+Use the assumptions of Section~\ref{sec:cy4large}. With~$\xi_i=\nu_i|_{\{\|y\|>h\}}$ take independent rows of laws~$\operatorname{Ber}(t\xi_i)$ and an independent Poisson process of intensity~$\nu-t\sum_i\xi_i$. Only the finite intensity above~$h$ varies, since~$\sum_i\xi_i=\nu|_{\{\|y\|>h\}}$. Include the offsets in~$T$ and keep the compensation fixed. Put
+\begin{equation*}
+ f_w(T)=\frac1w\int_0^w\ind_{\{\max_j T_j\le r\}}\,dr\,,\qquad w=F_*\,.
+\end{equation*}
+Take~$e_0=e_*/10$ with~$e_*$ from Section~\ref{sec:cy4mask} and choose~$w\ll c\ll e_0$. Omitting just the Bernoulli row~$i$ gives~$T_i^-$. By~\eqref{eq:ir-derivative},
+\begin{equation}\label{eq:cy4der}
+ \frac{d}{dt}\E f_w(T)
+ =-t\sum_i\iint\E\Delta_y\Delta_z f_w(T_i^-)\,\xi_i(dy)\xi_i(dz)\,.
+\end{equation}
+The derivatives at the endpoints are one-sided. For the absolute bound, symmetry allows~$\|z\|\le\|y\|$ with a factor of two. The deleted law is the full law conditioned on row~$i$ being empty, so it is dominated by~$(1-\pi)^{-1}$ times the full law. To restore an observation we keep the factor~$t$ in~\eqref{eq:cy4der}.
+
+\subsubsection{A weighted strip bound}\label{sec:cy4root-s}
+For the strip estimate keep the small width~$e_*$ of Section~\ref{sec:cy4mask}. No ramp width is prescribed. Use the original points, with their source labels, and keep the Poisson compensation fixed. Different rows may have different thinning parameters. A row whose law stays fixed is still sampled. A row with~$\rho_i=0$ is empty.
+
+\begin{lemma}[Weighted strip for a mixture of rows and points]\label{lem:cauchy-weighted-strip}
+In Section~\ref{sec:cy4count} take~$u_0=1$, $b_0=0$, sufficiently small~$\pi,I_1$ and row marks satisfying~\eqref{eq:cy4count-proxy} on the unnormalized joint measures. Use independent rows with nonzero parts~$\rho_i$ and an independent Poisson process of intensity~$\nu-\sum_i\rho_i$. Evaluate~$Q,\widehat N_{\delta_0}$ at width~$e_*$. For~$0<\delta_0<1$ and~$0<r<4c\ll e_*$, uniformly in the decomposition and deterministic offsets,
+\begin{equation}\label{eq:cy4shell}
+ \E\left[\ind_{\{|\max_j T_j|\le r\}}(1+Q+\widehat N_{\delta_0})\right]\le C_{\delta_0}r\,.
+\end{equation}
+\end{lemma}
+
+The constant uses only~$\delta_0$ and the fixed marginal, mark and parameter bounds. We may condition on an independent translation. Neither the dimension restriction of Section~\ref{sec:cy4large} nor smallness of~$H\log(ed)/n$ is needed.
+
+\begin{proof}
+Here~$Q$ measures candidate points under~$\nu$, whereas~$\widehat N_{\delta_0}$ counts observations. Fix an order of the faces and take the first maximizer~$j$ at every tie. On the strip~$T\le r\ind\le e_*D$ and~$T_j\ge-r\ge-e_*D_j$, so~$j\in J_{e_*}$. By~\eqref{eq:cy4count-neg} its largest absolute component~$V_j$ is positive almost surely. The finite square sum ensures that some point~$v$ attains it. Split according to~$\eta/2<V_j/D_j\le\eta$ for dyadic~$\eta\le1$ and sum over all eligible observations.
+
+For each Poisson observation use Mecke's identity. For an observation from row~$i$, integrate against~$\rho_i(dv)$ and dominate the remaining configuration by conditioning the full law on that row being empty. Keep the source labels until this step. The strip and its weights depend only on the points, so we can now add the intensities. This bounds the sum by~$(1-\pi)^{-1}$ times the integral against~$\nu(dv)$ with~$v$ inserted in an independent full configuration.
+
+The image of~$\nu$ under dilation by~$s$ is~$s\nu$. Thus for every nonnegative~$F$ we have
+\begin{equation*}
+ \int F(v)\,\nu(dv)=\frac{\int_1^2\int F(sa)\,\nu(da)\,ds}{\int_1^2s\,ds}\,.
+\end{equation*}
+Fix~$a$ and the background. Since~$s|a_j|>\eta D_j/2$ and~$s\le2$, the winner belongs to one of the families~$\{l:\pm a_l\ge\eta/4\}$. In each nonempty family the maximum moves monotonically with absolute slope at least~$\eta/4$. It spends length at most~$8r/\eta$ in~$[-r,r]$.
+
+We need a bound on the weights throughout this set of radii. For any admissible~$s$ replace~$sa$ by~$s'a$ with~$s'\in[1,2]$ and~$|s'-s|\le\epsilon$, for small fixed~$\epsilon$. Use~$+$ for the configuration at~$s'$. The changes in each score, denominator and largest component are at most~$\epsilon |a_l|\le\epsilon D_l^+$, and at the witness at most~$\epsilon\eta D_j^+$. Indeed~$|a_j|\le\eta D_j(s)/s\le\eta D_j(1)\le\eta D_j^+$. Thus~$T^+\le e_*D^+$, and on the same face~$|T_j^+|\le e_*D_j^+$ and~$\eta D_j^+/4\le s'|a_j|\le V_j^+\le4\eta D_j^+$. This gives~$\mathcal M_0$ at~$s'$.
+
+Since~$U_l(s')\le(1+\epsilon)U_l(s)$, homogeneity in~\eqref{eq:cy4count-cross} gives~$Q(s)\le2Q^+$. For every point counted at~$s$, the ratio of its absolute component to~$U_l$ on a witnessing face decreases by at most a factor of two. Indeed even for the moving point the new ratio is at least~$(1-\epsilon)/(1+\epsilon)$ times the old one, and we take~$\epsilon\le1/3$. Average the bound~$1+2Q^++\widehat N^+_{\delta_0/2}$ over this neighborhood, of length at least~$\epsilon$ even at the endpoints. Keep~$\ind_{\mathcal M_0}$ and extend the nonnegative integral to~$[1,2]$.
+
+The bound is now independent of~$s$. Use the length estimate and change back to~$v=s'a$, with factor~$s'\le2$. On~$\mathcal M_0$ we have~$G_{\eta/4}$ and~$W^+\ge(4\eta)^{-1}$. Thus~\eqref{eq:cy4maskmom} bounds~\eqref{eq:cy4shell} from above by
+\begin{equation*}
+ C_{N,\delta_0}\sum_{\eta=1,1/2,\ldots}(r/\eta)\eta^N\lesssim_{\delta_0} r\qquad(N>1)\,.\qedhere
+\end{equation*}
+\end{proof}
+
+For a prescribed deletion first pass to the full law by the empty-row bound, leaving the Poisson intensity unchanged. For example, fix~$u,z$ with~$w+\|z\|<4c$ and absorb~$u$ into the offsets. A nonzero increment requires~$|\max_j(T_i^-+u)_j|\le w+\|z\|$, so
+\begin{equation*}
+ \E|\Delta_z f_w(T_i^-+u)|\lesssim (1\wedge\|z\|/w)(w+\|z\|)\lesssim\|z\|\,.
+\end{equation*}
+The same bound holds at the full sum.
+
+\subsubsection{Large displacements}\label{sec:cy4root-l}
+In~\eqref{eq:cy4der} classify inputs at the deleted configuration, writing~$T,D,U$ for its scores and scales. Call~$y$ large if~$|y_j|\ge10cU_j$ for some~$j$. Unless restoring a row, pass to the full law before summing in~$i$. Its marks satisfy~\eqref{eq:cy4count-proxy} by restriction and thinning.
+
+Suppose~$\|z\|>c$. If~$T\not\le e_0D$, fix the first maximizer of~$T_j/D_j$. Unless one input exceeds~$e_0/4$ in modulus there, all four scores on that face exceed~$w$. Sum the tail of this input using the marginal of~$\nu$ and bound the other row tail by~$Cb/c$. If~$T\le e_0D$ and either input is large, its aggregate mass is at most~$Q/(10c)$ by homogeneity. The same row bound and~\eqref{eq:cy4count-cross} again give~$O(b)$. We leave pairs of coordinatewise small inputs for the radial integral.
+
+Suppose~$\|z\|\le c$ and either~$T\not\le e_0D$ or~$y$ is large. Here~$z$ alone cannot be large since~$U_j\ge1$. Write
+\begin{equation*}
+ |\Delta_y\Delta_z f_w(T)|\le|\Delta_z f_w(T)|+|\Delta_z f_w(T+y)|\,.
+\end{equation*}
+The first term requires~$|\max_j T_j|\le w+\|z\|$, so~$T\le e_0D$ and~$y$ is large. Its integral in~$y$ uses the bound~$Q/(10c)$ after deletion domination.
+
+For the second term the strip is centered at the translated scores. On~$|\max_j(T+y)_j|\le w+\|z\|$, the inserted point~$y$ is counted by~$\widehat N_{c''}$ in that configuration for
+\begin{equation*}
+ 0<c''\le\min\{10c/(1+10c),e_0/(2+e_0)\}\,.
+\end{equation*}
+Indeed, on a face witnessing largeness, insertion increases~$U_j$ by at most~$|y_j|$. On a face with~$T_j>e_0D_j$ we have~$|y_j|\ge(e_0/2)D_j$ and~$(-(T_j+y_j))_+\le|y_j|$.
+
+In a band~$r<\|z\|\le2r$, $h\le r\le c$, the row mass is at most~$Cb/r$ and the ramp increment at most~$C(1\wedge r/w)$. Take these bounds first. In the translated term integrate~$y$ against~$t\xi_i$ while row~$i$ is still absent. Indeed, writing~$\mathcal X^{-i}$ for this deletion and~$U_i$ for the row value, we have for bounded nonnegative~$G$
+\[
+ t\int \E G(\mathcal X^{-i}+\delta_y,y)\,\xi_i(dy)
+ =\E[\ind_{\{U_i\ne0\}}G(\mathcal X,U_i)]\,.
+\]
+The point on the left carries label~$i$. Thus summing over~$i$ counts at most~$\widehat N_{c''}$ observations in the full configuration. Apply~\eqref{eq:cy4shell} with strip width~$w+2r<4c$ to this count and to~$Q$ in the untranslated term. The cost per band is
+\begin{equation*}
+ C\frac br(1\wedge r/w)(w+2r)\lesssim b\,.
+\end{equation*}
+There are~$O(\log(e/h))$ dyadic bands starting at~$h$, with the last cut short at~$c$ if necessary. For every~$0<w\ll c$ they cost~$O(b\log(e/h))$ in all, here~$O(F_*)$ by~$h\ge b$ and~\eqref{eq:cy4par}.
+
+\subsubsection{Integrating the winning face}\label{sec:cy4root-i}
+By deletion domination it remains to integrate over full configurations with~$T\le e_0D$ and~$|y_j|\vee|z_j|\le10cU_j$ on every face. For~$u=0,y$, differentiation along the segment gives
+\begin{equation*}
+ |\Delta_z f_w(T+u)|\le
+ \frac1w\int_0^1\ind_{\{0\le\max(T+u+t'z)\le w\}}\,|z_{j(T+u+t'z)}|\,dt'\,,
+\end{equation*}
+where~$j$ selects the first maximizer. The maximum along the segment is piecewise affine. On an interval of ties the tied slopes agree, and on any interval at a ramp endpoint the derivative is zero. If~$T_j<-D_j$ then~$U_j=-T_j$ and the two displacements change that score by at most~$20c|T_j|$. Hence a winner on the strip has~$U_j=D_j$ and~$|T_j|\le(w+20c)D_j$. As in the proof of Lemma~\ref{lem:cauchy-weighted-strip}, split by~$\eta$ and sum over observations attaining~$V_j$ on this face. Expand by source before changing from the radius to the level of the maximum.
+
+Write the selected point as~$sa$, $1\le s\le2$. Fix the background, including its offsets and compensation. In this change of variables~$T$ excludes the selected point. Write~$T(s)=T+sa$ and compute~$D(s),U(s),V(s)$ with the point included, before either displacement. For a dyadic~$0<\eta\le1$ and~$\sigma=\pm1$ take the nonempty families~$\mathcal F=\{l:\sigma a_l\ge\eta/4\}$ and put
+\begin{equation*}
+ \alpha_l=\frac{\eta}{4|a_l|}\quad(l\in\mathcal F),\qquad
+ m(x)=\max_{l\in\mathcal F}\alpha_l x_l,\qquad p_z(x)=(m(x+z)-m(x))_+\,.
+\end{equation*}
+Since~$\alpha_l a_l=\sigma\eta/4$ throughout~$\mathcal F$, we have~$m(x+sa)=m(x)+\sigma\eta s/4$ even if the maximizing face changes as~$x$ varies. For fixed inputs~$y,z$, take~$u\in\{0,y\}$. For $0\le t'\le1$ and~$0\le r\le w$, consider the root in~$[1,2]$ of
+\begin{equation*}
+ r=\max_{l\in\mathcal F}(T_l(s)+u_l+t'z_l)\,.
+\end{equation*}
+Keep a root only if the first maximizer~$j$ of~$T(s)+u+t'z$ over all faces belongs to~$\mathcal F$ and~$\eta D_j(s)/2<s|a_j|=V_j(s)\le\eta D_j(s)$.
+
+\begin{lemma}[The face at the radial root]\label{lem:cauchy-radial-face}
+Suppose~$0<w\ll c\ll e_0\le e_*/10$. Fix a retained root with~$T(s)\le e_0D(s)$ and~$|y_l|\vee|z_l|\le10cU_l(s)$ for all~$l$. It is unique in its family. For~$x=T-r\ind$,
+\begin{align*}
+ m(x+u+t'z)&=\alpha_j(x_j+u_j+t'z_j)=-\sigma\eta s/4\,,\\
+ U_j(s)&=D_j(s),\qquad \alpha_jD_j(s)\le1,\qquad
+ \alpha_j(|y_j|\vee|z_j|)\le10c\,.
+\end{align*}
+Fix~$\epsilon>0$ sufficiently small in terms of~$e_*$ alone. For every~$s'\in[1,2]$ with~$|s'-s|\le\epsilon$, write~$+$ for insertion of~$v=s'a$ into the same background. Even at ties, the same~$j$ witnesses~$\mathcal M_0$ of Section~\ref{sec:cy4mask} for the unshifted scores~$T+v$, and
+\begin{equation*}
+ \alpha_jD_j^+\le1+\epsilon,\qquad |T_j^+|\le e_*D_j^+,\qquad m(x)\ge-8\,.
+\end{equation*}
+For almost every~$(r,t')$ yielding such a retained root,
+\begin{equation*}
+ \left|\frac{ds}{dr}\right|=\frac{4\alpha_j}{\eta},\qquad
+ |\partial_z m(x+u+t'z)|=\alpha_j|z_j|\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The family maximum is strictly monotone in~$s$ since all slopes have sign~$\sigma$ and modulus at least~$\eta/4$. At the root, $x_l+u_l+t'z_l\le-sa_l$ with equality at~$j$. Multiplication by~$\alpha_l>0$ makes every right side equal to~$-\sigma\eta s/4$. A face below~$-D_l(s)$ stays negative under the displacements, so~$U_j(s)=D_j(s)$. Also~$\alpha_jD_j(s)<s/2\le1$ by the lower bound on~$s|a_j|$, giving the stated bound on the two increments.
+
+For fixed~$t'$ the inverse is piecewise affine in~$r$ with slope~$1/a_j$ on the piece won by~$j$. For fixed~$r$ the rescaled maximum is piecewise affine in~$t'$ with slope~$\alpha_jz_j$ wherever that face is active on an open segment. The first maximizer and the inverse on its range are measurable. Coincident pieces have the same slope, and Fubini's theorem removes both sets of breakpoints in the~$(r,t')$ integral.
+
+Keep this~$j$. Each of~$T_l,D_l,U_l,V_l$ changes by at most~$\epsilon |a_l|\le\epsilon D_l(s)$ on moving from~$s$ to~$s'$, and at~$j$ by at most~$\epsilon\eta D_j(s)$. Thus~$T^+\le e_*D^+$. Since~$|T_j(s)|\le(w+20c)D_j(s)$, the witness satisfies~$|T_j^+|\le e_*D_j^+$ and~$\eta D_j^+/4\le |v_j|\le V_j^+\le4\eta D_j^+$. Finally~$\alpha_jD_j^+\le1+\epsilon$ and~$m(x)\ge\alpha_j(T_j^+-v_j-r)\ge-8$.
+\end{proof}
+
+The same face need only witness~$\mathcal M_0$ at the nearby radius. For fixed background and~$v$ this event uses neither input. The factor~$4\alpha_j|z_j|/\eta$ in the transformed integral still uses the winner at the original root. Both the root and the winner can depend on the inputs.
+
+We will use convexity to integrate over the whole segment once the integrand no longer refers to the root. For a convex function~$g$ on~$[0,1]$ and a supporting slope~$a_0$ at zero,
+\begin{equation*}
+ \int_0^1|g'(t)|\,dt\le(g(1)-g(0))_++2|a_0|\,.
+\end{equation*}
+
+Indeed, $g'\ge a_0$ almost everywhere, so the negative variation is at most~$|a_0|$. Adding twice this variation to the net increment gives the bound.
+
+For each~$t'$ change variables from~$s$ to the level~$r$ in each sign family, keeping all the restrictions on the root. Now fix~$r$ and put~$x=T-r\ind$. In~$g(t')=m(x+u+t'z)$ we hold the background, $a$, $\mathcal F$, $u$ and~$z$ fixed as~$t'$ varies. At the retained roots Lemma~\ref{lem:cauchy-radial-face} gives, for almost every~$(r,t')$,
+\begin{equation*}
+ |z_j|\left|\frac{ds}{dr}\right|=\frac4\eta\,\alpha_j|z_j|=\frac4\eta\,|g'(t')|\,.
+\end{equation*}
+For the present estimate we can now replace the indicator of a retained root satisfying all the restrictions by the upper bound~$\epsilon^{-1}\int_1^2\ind_{\mathcal M_0(\mathcal X,s'a)}\,ds'$. At every retained root satisfying the hypotheses of the lemma, even at a tie, the same~$j$ witnesses~$\mathcal M_0$ for an interval of~$s'$ of length at least~$\epsilon$. The resulting integral in~$s'$ is independent of~$t'$, so we may integrate~$|g'|$ over all of~$[0,1]$. At zero use the supporting slope~$\alpha_{j_m(x+u)}z_{j_m(x+u)}$, where~$j_m$ selects the first maximizing face of~$m$. The variation bound, $\alpha_l\le1$ and the substitution~$v=s'a$ give, per family and layer,
+\begin{equation}\label{eq:cy4line}
+ \frac C{\eta w}\int_1^2\!\int_0^w
+ \mathfrak I\!\left[\ind_{\mathcal M_0}
+       \left(p_z(T+u-r\ind)+2|z_{j_m(T+u-r\ind)}|\right)\right]\,dr\,ds'\,.
+\end{equation}
+Here~$a=v/s'$ and the dilation costs a factor~$s'\le2$. An empty family contributes zero. Neither the coefficients nor~$\mathcal M_0$ use~$y,z$. The initial face for~$u=y$ may still depend on~$y$.
+
+\subsubsection{Summing the mixed differences}\label{sec:cy4root-f}
+Fix the sign,~$s'$ and~$r$ in~\eqref{eq:cy4line}. In Section~\ref{sec:cy4mask} take coefficients~$\alpha_j$ and intercepts~$-\alpha_j r$ at~$T$, equivalently zero intercepts at~$x=T-r\ind$. Keep~$\mathcal M_0$ unshifted. With~$A_y=A(x,y)$, $A_z=A(x,z)$ and~$d_0=|y_{j_m(x)}|$ we have
+\begin{equation}\label{eq:cy4det}
+ p_z(x)\le A_z,\qquad
+ p_z(x+y)\le A_z+(d_0\wedge\|z\|)+(A_y\wedge\|z\|)\,.
+\end{equation}
+Indeed, the initial face at~$x$ gives~$m(x+y)\ge m(x)-d_0$. If~$p_z(x+y)>0$, compare a terminal maximizer~$j$ first with its own score at~$x+y$ and then with this lower bound to get
+\begin{equation*}
+ 0<p_z(x+y)\le \alpha_jz_j\le\|z\|\,,\qquad
+ m(x)-\alpha_jx_j\le \alpha_jy_j+\alpha_jz_j+d_0\,.
+\end{equation*}
+Take any largest term on the right, including at a tie. If it is~$\alpha_jy_j$, the deficit is at most~$3\alpha_jy_j$, so~$j$ qualifies for~$A_y$ and~$\alpha_jz_j\le A_y$. If~$\alpha_jz_j$ is largest, the same test gives~$\alpha_jz_j\le A_z$. Otherwise~$d_0$ suffices. Taking~$y=0$ gives the first bound.
+
+Keep~$\|z\|\le\|y\|$. In the~$A_z$ term of~\eqref{eq:cy4det} integrate~$y$ first. The radial law of~$\xi_i\le\nu$ has no atoms. Since~$A_z\le\|z\|$ and~$\|z\|>h$, the radial tail gives
+\begin{equation*}
+ A_z q_i(\|z\|)\lesssim\min(p_i A_z,b)\lesssim\varphi_{p_i}(A_z)\,.
+\end{equation*}
+For~$A_y\wedge\|z\|$ integrate~$z$ first and use~\eqref{eq:cy4phi} to get~$C\varphi_{p_i}(A_y)$. The families and coefficients depend only on~$v$ at fixed~$s',r$, so~\eqref{eq:cy4maskJ} bounds the sum of these terms on~$\mathcal M_0$ by~$C_N\eta^N F_*$. For~$d_0\wedge\|z\|$ integrate~$z$ first as well. Here~$j_m(x)$ is fixed before integrating~$y$, so the supremum over faces may be taken after each row integral. The bound for each row following~\eqref{eq:cy4mgf}, uniform in the face before summation, and~$u\le 2b(e^{u/(2b)}-1)$ for~$u\ge0$ give
+\begin{equation*}
+ \sum_i\sup_j\int\varphi_{p_i}(|y_j|)\,\xi_i(dy)
+ \lesssim\frac{\log(e+H)}n\sum_i p_i+\sum_i\int d_i\,d\xi_i
+ \lesssim I_1\,.
+\end{equation*}
+We can therefore use~\eqref{eq:cy4maskmom} for this term.
+
+For the initial slope in~\eqref{eq:cy4line} fix~$y$ first. The face~$j=j_m(x+u)$ is then independent of the integration variable~$z$. Since the proxy has norm at most~$2\|z\|$, integrating its tail~$p_i\wedge C/(nt)$ up to~$2\|y\|$ gives
+\begin{equation*}
+ \int_{\|z\|\le\|y\|}|z_j|\,\xi_i(dz)
+ \le \frac Cn\log(1+np_i\|y\|)+C\int d_i\,d\xi_i\,.
+\end{equation*}
+A row of mass zero contributes nothing. For~$p_i>0$ the tail of~$p_i\|y\|/b$ at~$t$ under~$\xi_i/p_i$ is bounded by~$1\wedge(C/t)$. Use~$q_i(tb/p_i)/p_i$ when~$tb/p_i\ge h$. Otherwise~$t<p_ih/b\le\pi$. Using~$1+np_i\|y\|\le(1+nb)(1+p_i\|y\|/b)$ and integrating this tail against~$dt/(1+t)$ gives
+\begin{equation*}
+ \int\log(1+np_i\|y\|)\,\xi_i(dy)\lesssim p_i\log(e+nb)\,.
+\end{equation*}
+By~\eqref{eq:cy4par}, \eqref{eq:cy4err} and~\eqref{eq:cy4maskmom} the integrated slope term is at most~$C_N\eta^N I_1$ after summing over rows. The level integral cancels~$1/w$ in~\eqref{eq:cy4line}. Sum~$C_N\eta^{N-1}F_*$ for~$N>1$ and include the large displacements to obtain
+\begin{equation*}
+ \sup_{0\le t\le1}\left|\frac d{dt}\E f_w(T)\right|\le CF_*\,.
+\end{equation*}
+At~$t=0$ the sum before adding the offsets has law~$Z$, while at~$t=1$ it is the sum in~\eqref{eq:cy4big}. Integrate in~$t$ at the given thresholds and at those moved inward by~$w$. These two ramps bracket the rectangle indicator. If~$R^{-w}$ is nonempty, Theorem~\ref{th:ac} with expansion~$2w$ gives~$\PP(Z\in R^w\setminus R^{-w})\lesssim w$. Otherwise some side of~$R^w$ has length less than~$4w$ and the Cauchy marginal suffices. This proves~\eqref{eq:cy4big}.
+
+\subsection{Restoring the original rows in a small-jump background}\label{sec:cy4transfer}
+A coordinate contraction can reduce the marginal scales of~$Z$. We restore them with multiples of a single Cauchy variable~$U$ independent of~$Z$ and of the entire coupled array~$(Y_i,V_i)_{i=1}^n$. We first return the small Poisson points to the projected reference rows. To recover the projected sample sum we then center the differences~$Y_i-V_i$ and add their projections.
+
+Fix~$c_0>0$ and~$A_0\ge10$. Take~$\alpha=1$, parameters as in~\eqref{eq:parameters}, a target~\eqref{eq:mainlevy} with~$\Lambda\le\lambda$ and independent summands satisfying~\eqref{eq:mainweak} and~\eqref{eq:mainann}. Use the coupled rows of Section~\ref{sec:coupling}. In~\eqref{eq:maincenter} take the limit after summing the clipped means.
+Put~$L=\log(ed)$ and~$E=I_1+B$. The estimates below will first require a large scale constant~$C_3$ and a small row tail coefficient~$\pi$. Then fix~$C_b$ sufficiently large for this~$\pi$ and for Sections~\ref{sec:cylarge}, \ref{sec:cy4large} and~\ref{sec:cy5low} together. Choose the lower threshold on~$H$ and the upper threshold on~$E$ only after fixing~$C_b$. Set
+\begin{equation*}
+ b=C_bH/n,\qquad h=b\vee\{I_1\log(e+H)/L\}\,.
+\end{equation*}
+Let~$P$ have at most~$2d$ coordinates of the form~$\pm u_j x_{k_j}$, $0\le u_j\le1$, allowing repetitions. Set~$c_j=1-u_j$ and let~$U$ be one independent standard symmetric Cauchy variable. Each marginal of~$Z'=PZ+cU$ has scale~$u_j+c_j=1$, including when~$u_j=0$. Write~$\nu_P$ for the image of~$\nu$ off zero, $\nu_c$ for the L\'evy measure of~$cU$, $\nu'=\nu_P+\nu_c$ and~$\ell'=1+\nu_P\{\|w\|>1\}$.
+
+Let~$\gamma_i$ be the nonzero law of~$PV_i$. For either cutoff~$a_0=b,h$ define
+\begin{equation*}
+ T_P(a_0)=\sum_i U_i+\Pi_{\nu_P,\le a_0},\qquad
+ U_i\sim\operatorname{Ber}(\gamma_i|_{\{\|w\|>a_0\}})\,.
+\end{equation*}
+The rows, the compensated Poisson sum and~$U$ are independent. A point of original radius above~$a_0$ may project to radius at most~$a_0$. Its image, if nonzero, then contributes to the Poisson intensity. Both parts use the same projected cutoff, with zero images discarded. All radii below are measured after projection unless specified otherwise. The common term~$cU$ is kept in full. We use both signs to retain the radius, with at most~$4d$ faces, and pass to infinite endpoints by limits.
+
+\begin{lemma}[Recovery of projected sums]\label{lem:cauchy-projected-recovery}
+Suppose~$L\ge c_0\log(en)$. Assume~$H$ is sufficiently large and~$E$ sufficiently small. Use~$a_0=h$ without further conditions. For~$a_0=b$ it suffices to assume in addition that
+\begin{equation}\label{eq:cy4trans-e}
+ \lambda<H^{1/1000},\quad bL\le H^{-1/10}
+ \quad\Longrightarrow\quad E\ge H^{-A_0}\,.
+\end{equation}
+For each of~$S=S_n$ and~$S=\sum_iV_i$, uniformly over the above projections,
+\begin{equation}\label{eq:cy4trans-main}
+ \dist(PS+cU,Z')\lesssim_{c_0,A_0} E+\dist(T_P(a_0)+cU,Z')\,.
+\end{equation}
+\end{lemma}
+
+The constants may also depend on the fixed choice of~$C_b$. At~$a_0=h$ we retain the hypotheses on~$L,H,E$ even when~$h=b$. For the choice~$h$ we verify~\eqref{eq:cy4trans-e} with an auxiliary tail bound.
+
+If~$H\ge n$, then~$H\le B_0d$ gives~$B=L/\log(e+n)\gtrsim1$, contrary to small~$E$. Thus~$H<n$, $B=HL/(n\log(e+H))$ and~$b\lesssim B$. Keep the class parameters, the coupled array and~$I_1$ fixed. Use~$H'=nh/C_b$ only to enlarge the radial tail bound, so that~$b'=C_bH'/n=h$. Since~$\log(e+H)\lesssim L$, we have~$h\lesssim E$, hence~$H\le H'<n$ and~$\log(e+H')\lesssim_{c_0}L$. Moreover,
+\begin{equation*}
+ (H')^{-A_0}\le\frac{C_b}{nh}
+ \le\frac{C_b}{\log(e+H)}\sqrt{\frac Ln}\le I_1,\qquad
+ B'=\frac{H'L}{n\log(e+H')}\le B\vee(I_1/C_b)\,.
+\end{equation*}
+For the first bound use~$h\ge I_1\log(e+H)/L$, $I_1\ge\sqrt{L/n}$ and large~$H$. If~$h=b$ then~$B'=B$. Otherwise~$B'=I_1\log(e+H)/(C_b\log(e+H'))$. Thus~$E'=I_1+B'\lesssim E$ satisfies~\eqref{eq:cy4trans-e} with the auxiliary quantities. Even if~$H'>B_0d$, the upper constraint on~$H$ is needed only for the logarithmic bound just verified. We still have~$\lambda\lesssim H'$ and the radial bound in~\eqref{eq:ir-reference} remains valid. Use the auxiliary quantities throughout the choice of paths, scales and grid.
+
+Within the proof at~$b$ abbreviate~$T_P=T_P(b)$ and~$\rho_i=\gamma_i|_{\{\|w\|>b\}}$. We first recover~$\sum_iPV_i+cU$. The last step passes from this reference sum to~$PS_n+cU$ by applying~\eqref{eq:cent-id} after summation.
+
+\subsubsection{Choice of conditional paths}
+By~\eqref{eq:ir-reference}, $\sum_i\gamma_i$ is the image off zero of~$\nu$ restricted to original radii above~$r_0$. It agrees with~$\nu_P$ at all projected radii above~$r_0$. Since~$P$ is a contraction and~$r_0\le b$, we have off zero
+\begin{equation*}
+ \nu_P|_{(0,b]}-\sum_i\gamma_i|_{(0,b]}
+ =P_\#(\nu|_{\{\|z\|\le r_0\}})\,.
+\end{equation*}
+Remove the symmetric process on the right from~$T_P$, keeping~$cU$. Its jumps are bounded by~$r_0=O(\lambda/n)$ and its marginal variances by~$\int_{\|z\|\le r_0}z_{k_j}^2\,\nu(dz)\lesssim r_0$. Bernstein's inequality and a union bound give norm~$O(\sqrt{\lambda L/n}+\lambda L/n)=O(I_1)$ outside probability~$O(n^{-12})$, using~$L\ge c_0\log(en)$. Rectangle inclusion and Theorem~\ref{th:ac} at~$Z'$ absorb this change. The remaining small intensity is finite and symmetric in aggregate. Its compensation is zero, so we sum the possibly asymmetric row restrictions without centering them separately.
+
+For~$w=PV_i$ form the mark in the projected coordinates,
+\begin{equation*}
+ W=PY_i\ind_{\{\|PY_i-w\|\le\|w\|/2\}}\,,\qquad
+ F=(w-W)\ind_{\{\|w-W\|\le T_*\}}\,,\qquad D=w-W-F\,.
+\end{equation*}
+By~\eqref{eq:cent-proxy}, $\|W\|\le2\|w\|$ and~$\PP(|W_j|>r)\le C/(nr)$. We use this coordinate tail only for~$W$. Restricting the joint law without renormalizing preserves~\eqref{eq:cent-mom} for the second moments of~$F$ and first moments of~$D$. For the point itself, Section~\ref{sec:cyintro} gives
+\begin{equation*}
+ q_i(r)=\gamma_i\{\|w\|>r\}\,,\qquad q_i(r)\le\pi b/r\quad(r\ge b)\,,\qquad
+ \sum_i q_i(r)\le C\ell'/r\,,
+\end{equation*}
+where we can make~$\pi\le1/8$ arbitrarily small by the common choice of~$C_b$.
+
+Fix~$\theta=1-1/(100A_0)$ and~$\gamma=(1+\theta)/2$. We can give every small row the same radius bound~$b$ when~$nE^2/L$ absorbs the growth of the exponential weights. Use a single Poisson path from Section~\ref{sec:cynewsoft}, with the estimates of Section~\ref{sec:cynewgrid}, if
+\begin{equation*}
+ \lambda\ge H^{1/1000}\,,\qquad\text{or}\qquad bL>H^{-1/10}\,,\qquad\text{or}\qquad nE^2/L\ge H^{1/1000}\,.
+\end{equation*}
+Take~$\xi_i=\rho_i$, $\zeta_i=\gamma_i|_{(0,b]}$ and radius bound~$b$. The final row has law~$\operatorname{Ber}(\gamma_i)$.
+
+In the remaining case both conditions on the left of~\eqref{eq:cy4trans-e} hold, so
+\begin{equation*}
+ \lambda<H^{1/1000}\,,\qquad bL\le H^{-1/10}\,,\qquad
+ H^{-A_0}\le E\le H^{1/2000}\sqrt{L/n}\lesssim H^{-1/2}\,,
+\end{equation*}
+where the last inequality uses~$bL\le H^{-1/10}$. We now reserve large radius bounds for rows with heavy radial tails. Since~$H/\lambda>H^{0.999}$, the grid below extends past~$C_3\lambda/n$ for every fixed~$C_3$ and sufficiently large~$H$. For large fixed~$C_3$ choose~$r_*=2^{-j}b\in[C_3\lambda/n,2C_3\lambda/n)$, so~$r_*\ge r_0$. Put
+\begin{align*}
+ R_i&=r_*\vee\max\{2r:r=r_*,2r_*,\ldots,b/2,\ q_i(r)>(nr/\lambda)^{-\gamma}\}\,,\\
+ \tau_i&=\gamma_i|_{(R_i,b]}\,,\qquad \zeta_i^0=\gamma_i|_{(0,R_i]}\,,
+\end{align*}
+with empty maximum zero. For~$R_i\le r<b$ round down to a grid point~$s\in(r/2,r]$. The threshold cannot be exceeded at~$s$, since that would give~$R_i\ge2s>r$. For~$r<R_i$ use the tail at~$R_i$, and if~$R_i=b$ then~$\tau_i=0$. Conversely, every row with~$R_i=r>r_*$ exceeded the threshold at~$r/2$. Summing~$q_i(r/2)$ over these rows gives at most~$C\lambda/r$. Thus
+\begin{equation}\label{eq:cy4trans-tail}
+\begin{aligned}
+ \tau_i\{\|w\|>r\}&\lesssim(\lambda/(nr))^\gamma &&(r_*\le r\le b)\,,\\
+ \#\{i:R_i=r\}&\lesssim n(\lambda/(nr))^{1-\gamma} &&(r_*<r\le b)\,.
+\end{aligned}
+\end{equation}
+At~$r=r_*$ use the count~$n$. The first bound is independent of~$C_3$, so the mass of~$\tau_i$ is at most~$1/8$ for large~$C_3$.
+
+The table starts after we replace the Poisson sum of intensity~$\sum_i\tau_i$ by independent~$\operatorname{Ber}(\tau_i)$ rows. We retain the large rows and the Poisson sum of intensity~$\sum_i\zeta_i^0$. Even within a single source the large and intermediate rows are independent at this stage. The splitting path then enforces mutual exclusion, and the last path merges the remaining Poisson points into these rows. We estimate the two conditional paths in Section~\ref{sec:path-uniform} before proving the initial replacement in Sections~\ref{sec:path-extract}--\ref{sec:path-insert}. The conditional paths use the following original measures.
+\begin{equation*}
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|ccc|c}
+ &\xi_i&\zeta_i&\text{radius bound}&\text{merged row measure}\\ \hline
+ \text{splitting}&\rho_i&\tau_i&b&\rho_i+\tau_i\\
+ \text{Poisson comparison}&\rho_i+\tau_i&\zeta_i^0&R_i&\gamma_i
+\end{array}
+\end{equation*}
+Only the endpoint laws pass from one path to the next. We keep the common term~$cU$ throughout.
+
+\subsubsection{Uniform estimates for the paths}\label{sec:path-uniform}
+Apply Section~\ref{sec:cynewgrid} separately on each conditional path. The measures are disjoint restrictions of~$\gamma_i$ of combined mass at most one, with~$p_i=\int d\xi_i\le1/4$. Condition on all first labels and values~$(J_i,U_i)$. Then the factor~$1+a_i=(1-J_i)/(1-p_i)$ suppresses the second selection in occupied rows and restores its mass on averaging. Restrict the joint law of~$(w,W)$ to the second measure's radii of~$w$, obtaining~$M_i$. Its first marginal is the original~$\zeta_i$ chosen above. Its second is the proxy measure used in~\eqref{eq:cynewsoft-der}. For each selected point draw an independent mark from the kernel given~$w$. Retain the selection even at~$W=0$. The shift is
+\begin{equation*}
+ m_F+(1-t)A\,,\qquad m_F=\sum_i\int F\,dM_i\,,\qquad
+ A=\sum_i a_i\mu_i\,,\qquad \mu_i=\int W\,dM_i\,.
+\end{equation*}
+With~$a_i=(p_i-J_i)/(1-p_i)$ the conditional row multiplier is~$1+ta_i$ for splitting and~$t(1+a_i)$ for Poisson comparison. In the latter case the Poisson source has multiplier~$1-t$. Thus the net derivative of the small-point mean is~$A$ in both cases, and the moving shift contributes~$-\partial_A$. In~\eqref{eq:cynewsoft-der} delete only~$Z_i(t)$, retaining both shifts, the first rows and all Poisson sources.
+
+At the final endpoint the conditional marked measure~$(1+a_i)M_i$ averages to~$M_i$, the initial mean measure. At the initial endpoint set~$A$ aside and remove~$D$ by~\eqref{eq:ir-transfer}. The first label is absent and the Poisson block of that source is empty with probability at least~$(1-p_i)e^{-1}\ge3/(4e)$. This leaves at most one small point of radius at most~$b$.
+
+Replace the sum of~$F$ by~$m_F$ as in Section~\ref{sec:cynewgrid}. By~\eqref{eq:cent-mom} the centered change is~$O(\sqrt{V_* L}+T_*L)=O(I_1)$ outside probability~$O(n^{-12})$, since~$L\gtrsim\log(en)$. Reverse the steps at the final endpoint. In the absence of the first label the row before restoring~$D$ is zero or~$W+F$, hence of norm at most~$2b$ since~$W+F$ is~$w$ or~$W$. Each correction costs~$O(E)$ plus a constant times the preceding error. Recompute the marks and shifts on each path.
+
+Write~$r_i$ for the current radius bound on~$w$. On each path the first measure is the restriction of~$\gamma_i$ to radii above~$r_i$, so~$p_i=q_i(r_i)$. On every dyadic group~$\sum_{i:r_i=r}p_i\lesssim\ell'/r$. Thus
+\begin{equation*}
+ \sum_i p_i r_i^2\lesssim\ell'b\,,\qquad
+ \sum_i p_i r_i\lesssim\ell'\log(e+H)\,,\qquad
+ \sum_i p_i\mu_{ij}^2\lesssim\lambda/n\,.
+\end{equation*}
+For the last estimate use~\eqref{eq:cynewgrid-proxy}, $\ell'\lesssim\lambda$ and~$\sum_r\log^2(e+nr)/(nr)\lesssim1$ over dyadic~$nr\gtrsim1$. The variables~$a_i$ are independent and centered, with~$\E|a_i|=2p_i$ and~$\E a_i^2=p_i/(1-p_i)$. Bernstein's inequality gives, outside probability~$O(n^{-12})$,
+\begin{equation*}
+ \sum_i |a_i|r_i\lesssim\ell'\log(e+H)+bL\,,\qquad
+ \|A\|\lesssim\sqrt{\lambda L/n}+L\log(e+H)/n\lesssim E\,,
+\end{equation*}
+where~$\sqrt{\ell'bL}\le(\ell'+bL)/2$ in the first bound. In the second use~$|\mu_{ij}|\lesssim\log(e+H)/n$ and~$\log^2(e+H)\lesssim H$. The union over the projected coordinates costs at most~$2d$ and~$L\gtrsim\log(en)$.
+
+Since~$bL\lesssim E\log(e+H)$, the exponential weights may grow. Put~$\epsilon=C_2E$, $\beta=4L/\epsilon$ and~$K_0=\exp(C\beta b)$ with~$C$ covering all weight changes in Section~\ref{sec:cynewgrid}. Fix~$0<\varepsilon_1<\min(10^{-5},(1-\gamma)/100)$. Since~$\beta b=4bL/(C_2E)$, take~$C_2$ large enough that~$2b\le\epsilon$ and~$K_0\le H^{\varepsilon_1}$. For at most~$4d$ faces the maximum approximation error is at most~$\log(4d)/\beta\le\epsilon/2$.
+
+Put~$V=E^2/L\ge\lambda/n$. For the signed remainder in the first line of~\eqref{eq:cynewsoft-der} we need a bound of order~$\beta^2 V$ on the grid supremum. Choose an integer~$N\ge1$ before sampling. The grid has at most~$(3N+1)(4d)^N$ points. The Bernstein exponent~$C_{c_0}NL$ thus gives failure probability~$O(n^{-12})$ with constants independent of~$N$. Substitute~$\sum_i p_i r_i^2\lesssim\ell'b$ and the bound on~$\sum_i|a_i|r_i$ into~\eqref{eq:cynewgrid-net}. The supremum is bounded by
+\begin{equation*}
+ C\frac{\beta^2}{n}K_0
+ \left[\sqrt{N\ell'bL}+NbL+\frac{\ell'\log(e+H)+bL}{N}\right]\lesssim\beta^2 V\,.
+\end{equation*}
+Indeed, for~$bL\le H^{-1/10}$ take~$N=\lceil H^{1/50}\rceil$. The three terms in brackets are at most constant multiples of~$\sqrt\lambda H^{-0.04}$, $H^{-0.08}$ and~$\lambda H^{-0.02}\log(e+H)$, so their sum times~$K_0$ is~$O(\lambda)$. Otherwise take~$N=\lceil H^{1/4}\rceil$. Since~$\ell'\lesssim H$ and~$bL\lesssim\log(e+H)$, the product is~$O(H^{0.8})$, whereas
+\begin{equation*}
+ nV\gtrsim HbL/\log^2(e+H)\gtrsim H^{0.89}\,.
+\end{equation*}
+Dividing by~$\beta\epsilon$ gives~$C(\beta/\epsilon)V$ on the derivative strip. The remainder vanishes off it.
+
+For the mixed differences in the second line use the group quantities~$U,T,R$ of Section~\ref{sec:cynewgrid}. Set~$m_{ij}=\int W_j^2\,dM_i$. On the single path~$nV\gtrsim H^{1/1000}$. According to which condition holds, use~$nV\ge\lambda$, the preceding estimate when~$bL>H^{-1/10}$, or the third condition in the selection rule. Thus~\eqref{eq:cynewgrid-proxy} gives the required one-group bounds
+\begin{equation*}
+ \sum_i\mu_{ij}^2\lesssim\log^2(e+H)/n\,,\quad
+ \sum_i m_{ij}^2\lesssim b^2/n\,,\quad
+ K_0[\log(e+H)+\beta b]^2\lesssim nV\,.
+\end{equation*}
+
+On the other two paths use~$w_i'=|a_i|$ for splitting and~$w_i'=1$ for Poisson comparison. We claim
+\begin{equation*}
+ \sum_i w_i'\mu_{ij}^2\lesssim\lambda/n\,,\qquad
+ \sum_{i:r_i\ge bH^{-1/4}}w_i'\lesssim nH^{-(1-\gamma)/2}\,.
+\end{equation*}
+For splitting, $bL\le H^{-1/10}$ gives~$L\le1/b\le\ell'/b$. Thus Bernstein's inequality gives~$\sum_i|a_i|\lesssim\ell'/b\lesssim nH^{-0.999}$ outside probability~$O(n^{-12})$. Multiplication by~$C\log^2(e+nb)/n^2$ gives the first bound. For Poisson comparison the bottom group contributes at most~$Cn^{-1}\log^2(e+2C_3\lambda)\lesssim_{C_3}\lambda/n$. Above it use~\eqref{eq:cy4trans-tail} and
+\begin{equation*}
+ \sum_{r>r_*}(\lambda/(nr))^{1-\gamma}\log^2(e+nr)
+ \lesssim_\gamma\log^2(e+\lambda)\lesssim_\gamma\lambda\,.
+\end{equation*}
+For the second bound the bottom group is absent since~$nr_*\le2C_3\lambda\ll H^{3/4}$. Use~$nr_i\gtrsim H^{3/4}$ and~$\lambda<H^{1/1000}$ in the geometric sum of counts above the bottom group. It follows that
+\begin{equation*}
+ \sum_{i:r_i\ge bH^{-1/4}}w_i'(\mu_{ij}^2+m_{ij}^2/b^2)
+ \lesssim H^{-(1-\gamma)/2}\log^2(e+H)/n\,.
+\end{equation*}
+The power of~$H$ absorbs~$K_0(1+\beta b)^2$. On the smaller radii~$\beta r_i\lesssim1$, so the exponential multiplier is bounded and~$\beta^2\sum w_i'm_{ij}^2\lesssim1/n$ there by~\eqref{eq:cynewgrid-proxy}. Thus~$e^{C_{\rm mix}\beta R}(U+\beta T)^2$ is~$O(1/n)$ for the larger radii and~$O(\lambda/n)$ for the smaller ones, both~$O(V)$.
+
+Fix a test and a time. The preceding estimates hold outside an event of probability~$O(n^{-12})$ that can depend on both, with constants uniform for sufficiently large~$C_2$. On the exceptional event the integrands are~$O(n(1+b/\epsilon))$, so its expected cost is~$O(n^{-11})$. For the supremum~$D_*$ of the marked rectangle errors, \eqref{eq:actwosided} gives strip probability~$O(\epsilon+D_*)$ by a left limit at the lower threshold. We take expectations before integrating in time or taking the supremum over tests. The factor~$\beta V/\epsilon=4/C_2^2$ allows absorption.
+
+The target~$Z'$ has unit marginal scales, $E\ge\sqrt{L/n}$ and~$b+I_1\lesssim E$. We can therefore apply Lemma~\ref{lem:cauchy-marked-comparison} with target~$Z'$. Its first estimate starts at~$X_0$, with the proxies and both shifts. On each conditional path we have bounded the corresponding~$A$ by~$CE$ outside probability~$O(n^{-12})$. Thus we may start at~$\widetilde X_0$ and obtain, for the original points without either shift,
+\begin{equation*}
+ \dist(\widetilde X_1,Z')\lesssim\dist(\widetilde X_0,Z')+E\,.
+\end{equation*}
+
+\subsubsection{Extracting an independent smoothing process}\label{sec:path-extract}
+It remains to replace the Poisson points of intensities~$\tau_i$ by independent rows. The law of the sum of the large rows and~$cU$ stays fixed. We factor it by convolution to obtain a Poisson smoothing law and a signed correction of bounded total variation common to both endpoints. We work above~$q=H^{-1/50}$. Here~$\lambda<H^{1/1000}$, $H^{-A_0}\le E\lesssim H^{-1/2}$ and~$bL\le H^{-1/10}$. Put
+\begin{equation*}
+ \mathcal A=\{i:q_i(b)>H^{-1/10}\}\,,\qquad
+ \mathcal N=\mathcal A^c\,,\qquad
+ \#\mathcal A\lesssim\lambda H^{1/10}/b\,.
+\end{equation*}
+For~$i\in\mathcal N$ integrate~$\delta_y-\delta_0$ against~$\rho_i$ on~$(b,q]$ and~$(q,\infty)$ to obtain~$A_i,C_i$. Both~$\|A_i+C_i\|_{\rm TV}$ and~$\|A_i\|_{\rm TV}$ are at most~$2H^{-1/10}<1$. Subtract the convolution logarithm of~$\delta_0+A_i$ from that of~$\delta_0+A_i+C_i$. This separates the row on~$(b,q]$, the Poisson law with exponent~$C_i$ and, over all such rows, the common signed factor
+\begin{equation*}
+ \exp_*\!\left(\sum_{i\in\mathcal N}\sum_{m\ge2}
+ \frac{(-1)^{m+1}}m\big[(A_i+C_i)^{*m}-A_i^{*m}\big]\right)\,.
+\end{equation*}
+Telescoping the powers bounds the norm of their difference by~$2m q_i(q)(2H^{-1/10})^{m-1}$. The exponential thus has total variation at most~$\exp(C H^{-1/10}\sum_i q_i(q))\le\exp(C H^{-1/10}\lambda/q)\lesssim1$.
+
+Above~$q$ the extracted intensity and~$\nu_c$ together lack exactly the contribution of~$\mathcal A$ to~$\nu'$. Let~$f_A=d(\sum_{i\in\mathcal A}\rho_i)/d\nu'$ and write~$\sigma'$ for the angular measure of~$\nu'$. Retain the symmetric set
+\begin{equation*}
+ \Theta=\left\{\vartheta:\int_q^\infty[f_A(r\vartheta)+f_A(-r\vartheta)]\,\frac{dr}{r^2}\le1/\lambda\right\}\,.
+\end{equation*}
+Let~$\Delta$ be the positive part of the difference between~$\nu'|_{\Theta,r>q}$ and the available intensity. Its mass is at most~$\sigma'(\mathbb S_\infty)/\lambda\lesssim1$. Fill the deficit with an independent Poisson process of intensity~$\Delta$ and include its convolution inverse in the common signed factor. The inverse has total variation at most~$\exp(2\|\Delta\|_{\mathrm{TV}})$. Above~$q$ the augmented intensity agrees with~$\nu'$ on~$\Theta$. The independent Poisson process on~$\Theta^c$ retains the available intensity there. Its sum gives the same random translation at both endpoints. Work at fixed translations and integrate against the total variation of the signed factors afterwards.
+
+To check the marginal lower bounds, use~$q|\vartheta_j|\le1\wedge|w_j|$ for~$w=r\vartheta$ with~$r>q$. On~$\Theta^c$ multiply the strict reverse of the defining inequality by~$\lambda|\vartheta_j|$ and integrate. Symmetry of~$\sigma'$ makes the two angular integrals equal, giving
+\begin{align*}
+ \int_{\Theta^c}|\vartheta_j|\,d\sigma'
+ &\le\frac{2\lambda}q\sum_{i\in\mathcal A}
+       \int_{\|w\|>q}(1\wedge|w_j|)\,d\rho_i\\
+ &\lesssim\frac{\lambda}q\left[
+ \frac{\#\mathcal A}{n}\log(e+nb/q)+\frac{\lambda T_*}{q}+I_1\right]=o(1)\,.
+\end{align*}
+Indeed, for~$W$ integrate~$\min(Cb/q,C/(nt))$ from zero to one, giving at most~$Cn^{-1}\log(e+nb/q)$ per row. For~$F$ use~$T_*$ times the mass above~$q$ and for~$D$ use~\eqref{eq:cent-mom}. We have~$\#\mathcal A/n\lesssim H^{-0.899}$, $\lambda/q\le H^{0.021}$, $\log(e+nb/q)\lesssim\log H$ and~$T_*\lesssim E\lesssim H^{-1/2}$. Thus every positive marginal tail coefficient retains a fixed positive lower bound.
+
+\subsubsection{Local convexity for the truncated smoothing process}
+Let~$F$ be a rectangle indicator convolved with the law of the Poisson sum of intensity~$\nu'|_{\Theta,r>q}$. If the process is empty, the indicator retains its jump. A single extra radial mark gives a nonzero slope to every face with a small square sum. A change requires such a face near the boundary. This gives a test~$\widetilde F$ with
+\begin{equation}\label{eq:cy4trans-ap}
+ \|\widetilde F-F\|_\infty\lesssim\exp(-c'/q)
+\end{equation}
+such that for~$0<r\le R\le c'$, $\|y\|\le2r$ and~$\|z\|\le2R$,
+\begin{align}
+ |\Delta_y\Delta_z\widetilde F(x)|
+ &\le C(r/R)\int\chi_\iota(x)
+ [\delta^2_{2z}\Psi_\iota(x)+\delta^2_{4Ry/r}\Psi_\iota(x)]\,d\beta\,,
+ \label{eq:cy4trans-dc}\\
+ \sup_x\int\chi_\iota(x)\,d\beta&\le C\,,\qquad
+ \sup_x\int|\chi_\iota(x+y)-\chi_\iota(x)|\,d\beta\le C\|y\|\,.
+ \label{eq:cy4trans-mask}
+\end{align}
+The weights~$\chi_\iota$ are nonnegative and the averaging measure~$\beta$ is defined below. Each~$\Psi_\iota$ is convex and~$1$-Lipschitz. We vary the signed face offsets freely, keeping both signs for the radius. Compose with the signed coordinate map for rectangle translations.
+
+\paragraph{The positive process.}
+Write~$\bar\nu=\nu'|_\Theta$. Use the Cauchy widths of Section~\ref{sec:cgcauchy}, decreasing~$e$ according to the retained marginal lower bound. For a smooth probability density~$f$ compactly supported in~$(1,2)$ put~$m_1=\int s f(s)\,ds$. Generate a finite Poisson process of intensity
+\begin{equation*}
+ \mu_q(da,ds)=m_1^{-1}\ind_{\{\|a\|>2q\}}\bar\nu(da) f(s)\,ds\,.
+\end{equation*}
+The intensity of~$w_l=s_l a_l$ has density~$m_1^{-1}\int_1^2 s f(s)\ind_{\{\|w\|>2qs\}}\,ds$ relative to~$\bar\nu$ by homogeneity. It is at most one, zero below~$2q$ and one above~$4q$. Complete it to~$\bar\nu|_{\{\|w\|>q\}}$ by an independent remainder. Condition only on this remainder and include it in the offsets. Put
+\begin{equation*}
+ A_j^2=\sum_l a_{jl}^2\,,\qquad D_j=1\vee A_j\,,\qquad T_j=x_j+\sum_l s_l a_{jl}\,.
+\end{equation*}
+
+For the count with reference measure~$\bar\nu$, take~$e\le\min(1/16,c_1/128)$ with~$c_1$ the retained lower marginal coefficient. There are no rows, so the last observation in the proof of~\eqref{eq:cy4count-small} applies.
+
+The scores contain~$w_l$, whereas the scales above use~$a_l$. To compare the counts, let~$J_e=\{j:T_j\ge-eD_j\}$ if~$\max_j T_j/D_j\le e$ and~$J_e=\varnothing$ otherwise. Let~$N_\eta$ count labels~$l$ with~$|a_{jl}|\ge\eta D_j$ for some~$j\in J_e$.
+
+Apply Section~\ref{sec:cy4count} to~$w_l$ alone, with floor one and~$b_0=4q\le1/4$. The density gives~\eqref{eq:cy4count-ass} and symmetry gives zero compensation. With primes for these scales and counts, the scores are unchanged and
+\begin{equation*}
+ A_j\le A'_j\le2A_j\,,\qquad D_j\le D'_j\le2D_j\,,\qquad
+ J_e\subset J'_e\,,\qquad N_\eta\le\widehat N'_{\eta/2}\,.
+\end{equation*}
+Indeed, increasing every denominator preserves~$T\le eD$ and relaxes~$T_j\ge-eD_j$. Also~$U'_j=D'_j$ on~$J'_e$ and~$|w_{jl}|\ge|a_{jl}|$. Thus~\eqref{eq:cy4count-real} gives~$\|N_\eta\|_{L^M}\lesssim_M1/\eta$. For~$2q\le t\le1/4$ take~$r=2t$ in~\eqref{eq:cy4count-small}. We have~$r\le1/2$ and~$4r\ge b_0$, so
+\begin{equation*}
+ \PP\{\exists j\in J_e:A_j\le t\}
+ \le\PP\{\exists j\in J'_e:A'_j\le2t\}\lesssim\exp(-c'/t)\,.
+\end{equation*}
+Increase the constant for~$t>1/4$. Both estimates are uniform in the remainder.
+
+Take one independent~$s_0$ of density~$f$ and add~$2qs_0$ to every face with~$A_j\le2q$, keeping~$D_j$ unchanged. Average the new indicator also over the remainder to define~$\widetilde F$. A change requires initial feasibility and such a face in~$[-4q,0]$. With~$4q<e/2$ this face belongs to~$J_e$, so~$t=2q$ gives~\eqref{eq:cy4trans-ap}.
+
+Write~$\widetilde a_{j0}=2q\ind_{\{A_j\le2q\}}$, $\widetilde a_{jl}=a_{jl}$ for~$l\ge1$ and~$\widetilde m_j=\max_{l\ge0}|\widetilde a_{jl}|/D_j$. Even for an empty base process each face now has a nonzero slope. For every~$N>0$,
+\begin{equation*}
+ \PP\{\exists j\in J_e:\widetilde m_j\le\eta\}\lesssim_N\eta^N\,.
+\end{equation*}
+For~$A_j\le\eta^{1/4}$ use the exponential estimate if~$\eta^{1/4}\ge2q$. Otherwise the extra slope gives~$\widetilde m_j\ge2q>\eta$. On the remaining faces with~$\widetilde m_j\le\eta$, the square sum as in~\eqref{eq:cy4count-neg} gives
+\begin{equation*}
+ \eta^{1/2}\le A_j^2/D_j^2\le\sum_{k\ge0}(2^{-k}\eta)^2N_{2^{-k-1}\eta}\,.
+\end{equation*}
+Only base labels enter this sum. Its~$L^M$ norm is~$O_M(\eta)$, so Markov's inequality gives~$C_M\eta^{M/2}$ with~$M$ arbitrarily large.
+
+\paragraph{The conditional second derivatives.}
+Fix the remainder and the base points. In~\eqref{eq:cglocal-mask} and the potentials of Section~\ref{sec:cglocal} use~$\widetilde T_j=T_j+\widetilde a_{j0}s_0$, the augmented slopes and their normalized maxima~$\widetilde m_j$, still with the original~$D_j$. Choose a local width~$\epsilon$ with~$10\epsilon\le e_{\rm C}$ and~$10\epsilon<e/2$, then take~$4q<e/2$.
+
+Apply the finite-array version of~\eqref{eq:cglocal-core} in Section~\ref{sec:cgcauchy}. The slopes are fixed with~$|\widetilde a_{jl}|\le D_j$, $D_j\ge1$ and~$\widetilde m_j>0$. The radial marks including~$s_0$ are independent with density~$f$. Include label~$0$ in the common randomized choice of slopes. Free offsets enter by translation, so~\eqref{eq:cglocal-ibp} allows opposite or repeated faces. From a feasible root within~$\epsilon/8$ of~$x$ in normalized norm, move back to~$x$ and vary each of at most two eliminated marks by less than~$\epsilon/8$. The normalized scores change by at most~$3\epsilon/8$, so the cutoff at~$x$ is one.
+
+\paragraph{Freezing and averaging.}
+Use the definition of~$\chi^+_{I,\eta}$ in~\eqref{eq:cglocal-sum}. We estimate these enlarged cutoffs anew with the extra mark and the truncated process. Their witnesses lie in the original~$J_e$ since~$10\epsilon+4q<e$. At most~$N_{\eta/2}+1$ labels occur, counting label~$0$. When~$\eta<1$ the extra set in the cutoff also requires an active face with~$\widetilde m_j\le2\eta$. Since~$|I|\le2$,
+\begin{equation*}
+ \E\sum_I\chi^+_{I,\eta}(x)
+ \le C\|(1+N_{\eta/2})^2\|_2
+      \PP\{\exists j\in J_e:\widetilde m_j\le2\eta\}^{1/2}
+ \lesssim_M\eta^{-2+M/4}\,.
+\end{equation*}
+At~$\eta=1$ the count moments suffice. Use linear interpolation between~$2\epsilon$ and~$10\epsilon$ for the enlarged cutoff. If~$\|y\|\le\epsilon$ and the product in~\eqref{eq:cglocal-mask} changes, it is positive at one endpoint, so all its arguments at~$x$ are at most~$3\epsilon$. There are at most four factors. Hence~$\chi^+_{I,\eta}(x)\ge(7/8)^4$ and the absolute cutoff difference is at most~$C\|y\|\chi^+_{I,\eta}(x)$.
+
+For~$M>32$ the factor~$\eta^{-6}$ leaves a summable dyadic bound~$C_M\eta^{M/4-8}$. Thus~\eqref{eq:cy4trans-mask} holds, by subdivision for long increments. Define the averaging measure and anchored potential by
+\begin{equation*}
+ \int H_\iota\,d\beta=\E\sum_{\eta,I} C\eta^{-6} H_{I,\eta}\,,\qquad
+ K_x(w)=\int\chi_\iota(x)[\Psi_\iota(w)-\Psi_\iota(x)]\,d\beta\,.
+\end{equation*}
+The expectation includes the remainder, bases and radial marks. The conditional estimate averages the auxiliary label choices.
+
+Freeze the weights at~$x$. Subtracting~$\Psi_\iota(x)$ makes the integrand absolutely integrable by~\eqref{eq:cy4trans-mask} and the Lipschitz bound on~$\Psi_\iota$. Given the remainder and bases, only finitely many groups occur since~$\min_j\widetilde m_j>0$. Each face has a nonzero slope in at least one continuously distributed mark. For each fixed offset vector and each face~$j$, the event~$\{\widetilde T_j=0\}$ therefore has conditional probability zero.
+Dominated convergence gives continuity of the conditional test. On~$\|w-x\|<\epsilon/8$ we have~$\|w-x\|_D<\epsilon/8$. By~\eqref{eq:cglocal-core} the conditional anchored potential plus or minus the conditional test has nonnegative distributional second derivatives in every direction. Convolution on smaller balls and locally uniform convergence give convexity as in Section~\ref{sec:cgmixed}. At each scale the absolute potential terms have expectation at most~$C\|w-x\|\eta^{-6}\E\sum_I\chi^+_{I,\eta}(x)$, summable as above. Averaging gives convexity of~$K_x\pm\widetilde F$ on this ball and~$\operatorname{Lip}K_x\le C$.
+
+We will need~$\operatorname{Lip}\widetilde F\le C$ in the free offsets. For~$\|u\|=1$ the slope of~$t\mapsto(K_x+\widetilde F)(x+tu)$ from zero to~$0<t\le\epsilon/16$ lies between its secant slopes from zero to~$\pm\epsilon/16$. Both are bounded in modulus by~$C+16/\epsilon$ since~$0\le\widetilde F\le1$. Subtract~$K_x$ and subdivide longer segments.
+
+Decrease~$c'$ so that~$8c'<\epsilon/8$. The bounds~$\|2z\|\le4R$ and~$\|4Ry/r\|\le8R\le8c'$ put all four endpoints in the ball. In Lemma~\ref{lem:local-convex-differences} take~$\Psi=K_x$ and~$G=\widetilde F$ with steps~$y,z$ and ratio~$r/R$. Substituting the definition of~$K_x$ gives~\eqref{eq:cy4trans-dc}.
+
+For later use, the same construction gives~\eqref{eq:cy4trans-ap}--\eqref{eq:cy4trans-mask} and~$\operatorname{Lip}\widetilde F\le C$ for the original unit-marginal intensity~$\bar\nu=\nu$ at every sufficiently small~$q>0$. The counts use no rows and only the fixed marginal bounds for the symmetric Cauchy intensity. Once the widths are fixed, the remaining argument needs only smallness of~$q$.
+
+\subsubsection{Inserting the intermediate jumps}\label{sec:path-insert}
+Fix a translation from the signed factors. Use~\eqref{eq:cy4trans-ap} at both endpoints with error~$O(e^{-c'/q})=O(E)$ since~$E\ge H^{-A_0}$. Interpolate only for~$\widetilde F$. Let~$X$ contain the independent~$\operatorname{Ber}(t\tau_i)$ rows, Poisson processes of intensities~$(1-t)\sum_i\tau_i$ and~$\sum_i\zeta_i^0$, and the large rows. These have laws~$\operatorname{Ber}(\rho_i)$ on~$\mathcal A$ and~$\operatorname{Ber}(\rho_i|_{(b,q]})$ on~$\mathcal N$. Include in~$X$ the independent sum above~$q$ on~$\Theta^c$ and the compensated jumps of~$cU$ up to~$q$.
+
+Put
+\begin{equation*}
+ k=\min\{q,bH^{4A_0}\}\,,\qquad
+ \mu=\nu_P|_{(r_*,k]}\,,\qquad w_0(v)=(r_*/\|v\|)^\theta\quad(\|v\|\ge r_*)\,.
+\end{equation*}
+Since~$q/b\ge LH^{0.08}$, we have~$8b<k$ for large~$H$. On~$(r_*,b]$ the intermediate rows and small Poisson points have aggregate intensity~$\mu$ restricted there, since~$t\tau_i+(1-t)\tau_i+\zeta_i^0=\gamma_i|_{(0,b]}$ and~$r_*\ge r_0$. On~$(b,k]$ the two groups of large rows supply the rest of~$\mu$. The large and intermediate rows are still independent even for the same source index.
+
+For each fixed~$t$ take measurable subgradients~$g_\iota$ of~$\Psi_\iota$ and put
+\begin{align*}
+ D_{\iota,v}(x)&=\Delta_v\Psi_\iota(x)-g_\iota(x)\cdot v\,,\\
+ J(w)&=\int w(v)\E\int\chi_\iota(X)D_{\iota,v}(X)\,d\beta\,\mu(dv)\,,\qquad
+ J_*=\sup_{0\le w\le w_0}J(w)\,,
+\end{align*}
+over deterministic measurable weights. Since~$0\le D_{\iota,v}\le2\|v\|$, $J_*=J(w_0)<\infty$ by~\eqref{eq:cy4trans-mask}. These integrals are finite since~$\mu$ is restricted to radii bounded away from zero and infinity. We bound the image measures on~$(r_*,k]$ by multiples of~$w_0\mu$ and estimate outputs above~$k$ separately by their first moments. By~\eqref{eq:ir-derivative},
+\begin{equation*}
+ \frac d{dt}\E\widetilde F(X)=-t\sum_i\iint\E\Delta_y\Delta_z\widetilde F(X^{-i})\,d\tau_i(y)d\tau_i(z)\,.
+\end{equation*}
+Here~$X^{-i}$ omits only the~$i$th intermediate row. Its law is dominated by a constant times the full law by the empty-row event.
+
+Take~$y,z$ in dyadic bands~$(r,2r]$, $(R,2R]$ with~$r\le R$, starting at~$r_*$ or~$b$ for intermediate or large rows respectively. Shorten the last band as needed. If~$m_r,m_R$ bound the respective band masses in each row, the two images in~\eqref{eq:cy4trans-dc} have density bounds relative to~$\nu_P$
+\begin{equation*}
+ \pm2z:\quad C(r/R)m_r\,,\qquad
+ \pm4Ry/r:\quad C m_R\,.
+\end{equation*}
+Indeed, include the factor~$r/R$ and integrate the unused variable first in each same-row product. The remaining measures sum to at most~$\nu_P$. Symmetry handles either sign, and dilation by~$4R/r$ cancels~$r/R$ in the second bound. For each fixed~$R$ we must first sum the densities over~$r\le R$. The output bands~$(2R,8R]$ then have bounded overlap as~$R$ varies. Use~$\delta_v^2\Psi_\iota=D_{\iota,v}+D_{\iota,-v}$ to compare nonnegative integrals at the full background.
+
+\paragraph{Two intermediate points.}
+For~$\tau_i\otimes\tau_i$ take~$m_r=C C_3^{-\gamma}(r_*/r)^\gamma$ by~\eqref{eq:cy4trans-tail}. For the first image the sum of~$(r/R)^{1-\gamma}$ over~$r\le R$ is bounded since~$\gamma<1$. For the second image we use the same density bound~$C m_R$ for each of the~$1+\log_2(R/r_*)$ dyadic choices of~$r$, including~$r=R$. Together the bounds give
+\begin{equation*}
+ C_\gamma C_3^{-\gamma}(r_*/R)^\gamma[1+\log(R/r_*)]
+ \lesssim_{\gamma,\theta} C_3^{-\gamma}w_0(R)\,,
+\end{equation*}
+since~$w_0(R)=(r_*/R)^\theta$ and~$\theta<\gamma$. On the output band~$w_0(R)\lesssim w_0(v)$ and~$\|v\|\le8b<k$. Thus the absolute derivative is at most~$C_{\gamma,\theta}C_3^{-\gamma}J_*$. The estimate persists with one input weighted by~$w\le w_0$.
+
+\paragraph{Two large points.}
+The derivative pairs only intermediate points. The measure~$\mu$ in~$J(w)$ also includes the large rows. When we change the base for a large row, we pair its old value~$u$ with a candidate~$v$ integrated against that row's law with weight~$w\le w_0$. When both radii lie in~$(b,k]$, the weight is at most~$w_0(r)$ in either ordering. The row tail bound~$\pi b/r$ therefore gives for either density, after summing,
+\begin{equation*}
+ \sum_{b\le r\le R} C\pi(b/R)w_0(r)
+ \lesssim_\theta\pi(b/R)w_0(b)\le\pi w_0(R)\cdot C_\theta\,.
+\end{equation*}
+Outputs in~$(k,8k]$ have first moment at most~$C_\theta\pi\lambda w_0(k)$. A different term arises if the old row itself exceeds~$k$ while the weighted point~$v$ lies in~$(b,k]$. Use the Lipschitz bound~$C\|v\|$ for both weighted increments after integration in~$\iota$ to avoid a first moment of the unbounded old value. The row tail~$\pi b/k$ then gives~$C_\theta\pi(b/k)\lambda w_0(b)$.
+
+\paragraph{Changing the base and centering.}
+Split the weighted increment in~$J(w)$ by source as in Section~\ref{sec:cybounded}. We move the base of~$\chi_\iota\Delta_v\Psi_\iota$ to the sum with the corresponding row deleted. The subtracted linear term stays at~$X$. Poisson sources need no change of base since Mecke's identity inserts a point into the full process. For an old row value~$u$ and deleted base~$x=X-u$ we have
+\begin{align*}
+ &\chi_\iota(x+u)\Delta_v\Psi_\iota(x+u)-\chi_\iota(x)\Delta_v\Psi_\iota(x)\\
+ &\qquad=\chi_\iota(x)\Delta_u\Delta_v\Psi_\iota(x)
+       +[\chi_\iota(x+u)-\chi_\iota(x)]\Delta_v\Psi_\iota(x+u)\,.
+\end{align*}
+Order the inputs by band and apply Lemma~\ref{lem:local-convex-differences} globally with~$\Psi=G=\Psi_\iota$ and ratio~$r/R$ to get
+\begin{equation*}
+ |\Delta_y\Delta_z\Psi_\iota(x)|\le C(r/R)[\delta^2_{2z}\Psi_\iota(x)+\delta^2_{4Ry/r}\Psi_\iota(x)]\,.
+\end{equation*}
+An empty row gives zero mixed difference. For a nonempty row both inputs use its nonzero measure. Since the deleted sum is independent of the old value, we can use empty-row domination for this nonnegative bound and then the preceding density estimates. Large and intermediate rows with the same index are separate sources.
+
+By~\eqref{eq:cy4trans-mask} the weight difference contributes at most~$C\|u\|\|v\|$ after integration in~$\iota$. Integrating the row tails up to~$b$ and~$k$ gives respective first moment bounds
+\begin{equation*}
+ C_\gamma C_3^{-\gamma}r_*^\gamma b^{1-\gamma}\,,\qquad C\pi b[1+\log(k/b)]\,.
+\end{equation*}
+Multiply by the corresponding aggregate weighted first moments, bounded by~$C_\theta\lambda$ and~$C_\theta\lambda w_0(b)$. Including the two terms beyond~$k$, the change of base contributes at most
+\begin{align*}
+ &C_{\gamma,\theta}(C_3^{-\gamma}+\pi)J_*\\
+ &\quad+C_{\gamma,\theta}\lambda\big[
+ w_0(k)+(b/k)w_0(b)+r_*^\gamma b^{1-\gamma}
+                 +b(1+\log(k/b))w_0(b)\big]\,.
+\end{align*}
+
+At the new base use~$\Delta_v\Psi_\iota(x)\le g_\iota(x+v)\cdot v$. Since~$\|g_\iota(x+v)\|_1\le1$, moving the cutoff to~$x+v$ adds at most~$C\int w_0(v)\|v\|^2\mu(dv)\lesssim_\theta\lambda k w_0(k)$. Put~$G(x)=\int\chi_\iota(x)g_\iota(x)\,d\beta$ and extend~$w$ by zero outside the radial band~$I=(r_*,k]$. For an actual row of nonzero law~$\alpha_l$, value~$U_l$ and deleted sum~$X^{-l}$, independence gives
+\begin{equation*}
+ \int_I w(v)\E[G(X^{-l}+v)\cdot v]\,\alpha_l(dv)
+ =\E[\ind_{\{\|U_l\|\in I\}}w(U_l)G(X)\cdot U_l]\,.
+\end{equation*}
+Apply Mecke's identity to the Poisson sources. Let~$\mathcal P$ consist of the observations in~$I$ from the sources contributing to~$\mu$, including the fixed large rows. The common Cauchy component stays in the background, even for jumps in~$I$. Subtracting the original linear term leaves
+\begin{equation*}
+ \E\left[G(X)\cdot\left(\sum_{v\in\mathcal P}w(v)v-\int w(v)v\,\mu(dv)\right)\right]\,.
+\end{equation*}
+Write~$S_w=\sum_{v\in\mathcal P}w(v)v$. Its mean is~$\int w(v)v\,\mu(dv)$ even for a weight that is not symmetric. Since~$G(X)$ depends on the observations, use~$\|G(X)\|_1\le C$ from~\eqref{eq:cy4trans-mask} to obtain
+\[
+ |\E[G(X)\cdot(S_w-\E S_w)]|\le C\,\E\|S_w-\E S_w\|\,.
+\]
+Only the independent sources in~$S_w$ enter the concentration estimate. The sum of their coordinate variances is bounded by the integrated second moment. On dyadic bands starting at~$r_*$, the marginal estimate~$\int_{\|v\|\le s}v_j^2\,\nu_P(dv)\lesssim s$ gives
+\begin{equation*}
+ \int w_0(v)^2v_j^2\,\mu(dv)\lesssim r_*\sum_{m\ge0}2^{m(1-2\theta)}\lesssim_\theta r_*\,.
+\end{equation*}
+On~$I$ we have~$w(v)\|v\|\le kw_0(k)$. In the weighted sum each centered row thus has norm at most~$2kw_0(k)$ and each Poisson jump at most~$kw_0(k)$. Bernstein's inequality for the maximum bounds the absolute linear term by~$C_\theta(\sqrt{r_*L}+kw_0(k)L)$.
+
+Since~$r_*/b\lesssim H^{-0.999}$ and~$k/b\le H^{4A_0}$,
+\begin{equation*}
+ w_0(b)\lesssim H^{-0.99}\,,\qquad
+ kw_0(k)=bw_0(b)(k/b)^{1-\theta}\lesssim bH^{-0.95}\,.
+\end{equation*}
+If~$k=q$ then~$\lambda w_0(k)\lesssim H^{0.001-0.979\theta} b^\theta\lesssim E$, using~$b\lesssim E$ and~$E^{\theta-1}\le H^{1/100}$. If~$k=bH^{4A_0}$ the bound is~$CH^{0.001-0.99-4A_0\theta}\lesssim H^{-A_0}\le E$. Also~$(b/k)w_0(b)\le w_0(k)$ and~$\lambda r_*^\gamma b^{1-\gamma}\lesssim bH^{0.001-0.999\gamma}$. Since~$\log(k/b)\lesssim_{A_0}\log H$, $bL\lesssim E\log(e+H)$ and~$\sqrt{r_*L}\lesssim I_1$, all remainders are~$O(E)$. Thus
+\begin{equation*}
+ J_*\le C_{\gamma,\theta}(C_3^{-\gamma}+\pi)J_*+CE\,.
+\end{equation*}
+Only the first bound in~\eqref{eq:cy4trans-tail} enters the coefficient of~$J_*$. Take~$C_3$ large and~$\pi$ small, then fix a common~$C_b$ for this~$\pi$. Choose~$C_2$ and the thresholds on~$H,E$ last. Absorption gives~$J_*\lesssim E$ for each~$t$. Thus the derivative bound for the two intermediate points integrates to~$O(E)$. Restore the smoothing process at both endpoints by~\eqref{eq:cy4trans-ap}, then integrate over translations against the bounded total variation of the common signed factor.
+
+\paragraph{Recovery of the original sum.}
+In the single comparison the merged rows already have measures~$\gamma_i$. In the other case the replacement just proved supplies the independent intermediate rows. Apply the conditional estimates first to merge~$\rho_i$ with~$\tau_i$ and then to add~$\zeta_i^0$. At each step the new error is bounded by a constant times the preceding error plus~$O(E)$. Together with the removal of the projected small process this proves~\eqref{eq:cy4trans-main} for~$P\sum_i V_i+cU$.
+
+To recover~$PS_n+cU$, truncate the original differences before projecting. By~\eqref{eq:cent-id}, with the clipped means summed before taking the limit,
+\begin{equation*}
+ D_i=Y_i-V_i\,,\qquad D_i^>=D_i\ind_{\{\|D_i\|>T_*\}}\,,\qquad
+ PS_n-P\sum_i V_i=P\sum_i(D_i-\E D_i)\,.
+\end{equation*}
+The rows~$PV_i$ are independent. For each~$i$, $\PP\{\|PV_i\|\le b\}=1-q_i(b)\ge1-\pi$. The changes may depend on their own rows, but the coupled pairs are independent across~$i$. Keeping~$cU$ independent, add~$P(D_i^>-\E D_i^>)$ by~\eqref{eq:ir-transfer}, since~$2\sum_i\E\|D_i^>\|\lesssim I_1$. For the remaining centered errors, \eqref{eq:cent-mom} and Bernstein's inequality give norm~$O(\sqrt{V_*L}+T_*L)=O(I_1)$ outside probability~$O(n^{-12})$ because~$L\ge c_0\log(en)$. Rectangle inclusion and Theorem~\ref{th:ac} at~$Z'$ finish the proof of Lemma~\ref{lem:cauchy-projected-recovery}.
+
+\subsection{Direct comparison when the dimension is small}\label{sec:cy4tiny}
+When~$L$ is small, a tail bound exponential in~$L$ need not control an exceptional probability of order~$n^{-12}$. We keep an independent Poisson sum above~$q$ to pay for the initial shift and the endpoint corrections in expected norm. We prove
+\begin{equation}\label{eq:cy4tiny-main}
+ \log(ed)\le10^{-3}\log(en)\qquad\Longrightarrow\qquad
+ \D\lesssim I_1\,.
+\end{equation}
+Here~$H+\lambda\lesssim d\lesssim n^{0.001}$. Since~$\D\le1$ and~$I_1\ge1\wedge\sqrt{L/n}$, we may assume~$n$ large and~$I_1$ small. Then~$\sqrt{\lambda L/n}\le I_1$ and~$B[1+\log_+(1/B)]\lesssim I_1$. Before returning the high points to their rows we will need a strip bound valid under the tilts used in the final coupling. Set
+\begin{equation*}
+ b_0=n^{-0.95}\,,\qquad q=n^{-0.02}\,,\qquad
+ \gamma=0.9\,,\qquad\theta=0.8\,,\qquad V=I_1^2/L\,.
+\end{equation*}
+
+Use only the dyadic selection rule of Section~\ref{sec:cy4transfer}, without projection and with cutoff~$b_0$. Since~$C_3\lambda/n\ll b_0$, choose~$r_*=2^{-j}b_0\in[C_3\lambda/n,2C_3\lambda/n)$ and form~$R_i$ as there. Put
+\begin{equation*}
+ \rho_i=\nu_i|_{(b_0,\infty)}\,,\qquad \tau_i=\nu_i|_{(R_i,b_0]}\,,\qquad \zeta_i^0=\nu_i|_{(0,R_i]}\,.
+\end{equation*}
+The estimates of~\eqref{eq:cy4trans-tail} hold with this grid. For~$s\ge b_0$ we also have~$H/(ns)\lesssim(\lambda/(ns))^\gamma$, since~$(ns)^{1-\gamma}\ge n^{0.005}$. By~\eqref{eq:ir-reference},
+\begin{equation*}
+ \rho_i(\R^d)\lesssim n^{-0.049}\,,\qquad
+ (\rho_i+\tau_i)\{\|w\|>s\}\lesssim(\lambda/(ns))^\gamma\quad(s\ge r_*)\,.
+\end{equation*}
+
+\subsubsection{One conditional path below the smoothing scale}
+For each~$i$ insert a single row on~$(R_i,q]$. Put~$\xi_i=\nu_i|_{(R_i,q]}$, so~$p_i=\int d\xi_i\le C C_3^{-\gamma}\le1/4$ for large~$C_3$. From~$Z$ use~\eqref{eq:ir-derivative} with~$\operatorname{Ber}(t\xi_i)$ rows, intensity~$\nu-t\sum_i\xi_i$ and compensation fixed at zero. The product~$\xi_i\otimes\xi_i$ accounts for any pairs straddling~$b_0$.
+
+Use~\eqref{eq:cy4trans-ap} at both endpoints with~$\bar\nu=\nu$ (unit marginal scales) and error~$O(e^{-c/q})$. In the insertion argument of Section~\ref{sec:cy4transfer} take the identity projection, $k=q$, $\mu=\nu|_{(r_*,q]}$ and~$w_0(v)=(r_*/\|v\|)^\theta$. Only intermediate rows occur. Deletion costs at most~$4/3$ and the Poisson points complete~$\mu$. The same bound~$C C_3^{-\gamma}(r_*/r)^\gamma$ now holds for every row mass above~$r\ge r_*$, on both sides of~$b_0$. For~$r_*\le r\le R\le q$, shortening the final band at~$q$, the densities from~\eqref{eq:cy4trans-dc} sum over~$r$ to at most
+\begin{equation*}
+ C C_3^{-\gamma}(r_*/R)^\gamma[1+\log(R/r_*)]\lesssim C_3^{-\gamma}w_0(R)\,.
+\end{equation*}
+Only after this sum do we use bounded overlap as~$R$ varies. Outputs in~$(q,8q]$ lie beyond~$\mu$. They contribute~$O(\lambda w_0(q))$ even in the derivative estimate, since~$\int_{q<\|v\|\le8q}\|v\|\,\nu(dv)\lesssim\lambda$. For the sum~$X$ up to~$q$ the derivative and the change of base therefore satisfy
+\begin{align*}
+ \left|\frac d{dt}\E\widetilde F(X)\right|
+ &\le C C_3^{-\gamma}J_*+C\lambda w_0(q)\,,\\
+ J_*&\le C C_3^{-\gamma}J_*+
+ C'\big[\lambda w_0(q)+\lambda r_*^\gamma q^{1-\gamma}
+ +\sqrt{r_*L}+q w_0(q)L\big]\,.
+\end{align*}
+Indeed the row first moment is~$O(r_*^\gamma q^{1-\gamma})$, the aggregate weighted first moment is~$O(\lambda)$ and moving the cutoff contributes~$O(\lambda q w_0(q))$. Centering uses~$\mu$ and~$2\theta>1$. Since~$r_*\lesssim n^{-0.999}$, we have~$w_0(q)\lesssim n^{-0.783}$ and~$\lambda r_*^\gamma q^{1-\gamma}\lesssim n^{-0.900}$. For the square root use~$\sqrt{r_*L}\le\sqrt{2C_3\lambda L/n}\lesssim I_1$. As~$I_1\ge n^{-1/2}$, the other terms are also~$O(I_1)$. For large fixed~$C_3$ absorb the term in~$J_*$ and integrate in~$t$, restoring the original test at both endpoints.
+
+Write~$Y$ for the independent Poisson sum above~$q$. For coupled sums~$X_0,X_1$ jointly independent of~$Y$, condition on both sums. By~\eqref{eq:cy4trans-ap} and the Lipschitz bound in the free offsets,
+\begin{equation*}
+ \dist(X_0+Y,X_1+Y)\lesssim\E\|X_1-X_0\|+e^{-c/q}\,.
+\end{equation*}
+Remove the compensated jumps up to~$r_0$, whose expected norm is~$O(\sqrt{r_0L}+r_0L)=O(I_1)$ by Bernstein's inequality. On~$(r_0,q]$ the initial intensity is symmetric, with compensation zero. This compensation stays fixed as we transfer~$t\xi_i$ to each row. At~$t=1$ the remaining intensity on the band is~$\sum_i\zeta_i^0$. We use its ordinary sum even when the row restrictions have destroyed symmetry.
+
+Apply the Poisson comparison of Section~\ref{sec:cynewsoft} with first measures~$\xi_i$ and second measures~$\zeta_i^0$. Their combined mass is at most one. From Section~\ref{sec:cynewgrid} we use only the marking construction. Mark the second measures by~$W_i$, retain selections at zero and add~$m_F$ throughout. With~$A$ set aside initially, the endpoint intensities of the small marks agree after averaging the first labels since~$\E(1+a_i)=1$. By~\eqref{eq:cent-mom} and the expected norm estimate following it, the discarded errors and the centered sum of~$F_i$ each have expected norm~$O(I_1)$ for Poisson and merged rows alike. Thus~$Y$ handles both endpoint corrections.
+
+Use~$E=I_1$, $b=2b_0$ and radius bounds~$2R_i$ for the proxies. Here~$bL\lesssim I_1$. Integrating~$1\wedge C/(nt)$ up to~$2R_i$ with weights~$1$ and~$2t$ gives~\eqref{eq:cynewgrid-proxy} without a dimension restriction. With the count in~\eqref{eq:cy4trans-tail} this yields
+\begin{equation*}
+ \sum_i\mu_{ij}^2\lesssim\frac1n\left[\log^2(e+2C_3\lambda)
+ +\sum_{r>r_*}(\lambda/(nr))^{1-\gamma}\log^2(e+nr)\right]\lesssim\lambda/n\le V\,.
+\end{equation*}
+Use~$n$ rows at most in the first term and~$\sum_{m\ge1}2^{-m(1-\gamma)}(1+m)^2<\infty$ for~$r=2^m r_*$. Also~$\sum_i m_{ij}^2\lesssim b_0^2/n$ by~$m_{ij}\lesssim R_i/n$, proving~\eqref{eq:cynewsoft-m2}. Since~$\E a_i^2=p_i/(1-p_i)$ and~$|\mu_{ij}|\le2b_0$, Bernstein's inequality gives~$\E\|A\|\lesssim\sqrt{VL}+b_0L\lesssim I_1$. The two initial sums, with and without~$A$, can be coupled using the same first labels and marks. Both are jointly independent of~$Y$ before adding it. The preceding smoothing estimate therefore gives the starting bound at~$X_0$ directly. As noted in Section~\ref{sec:cynewsoft}, only the last two bounds in~\eqref{eq:cynewsoft-m1} then need the stated exceptional probability.
+
+For~\eqref{eq:cynewsoft-m1}, summing~$\sum_{i:R_i=r}p_i\lesssim\lambda/r$ gives~$\sum_i p_iR_i^2\lesssim\lambda b_0$. Since~$\E|a_i|=2p_i$, Bernstein's inequality gives~$\sum_i|a_i|R_i^2\lesssim\lambda b_0$ outside probability~$O(e^{-c\lambda/b_0})$. Thus~$\sum_i|a_i|R_i m_{ij}\lesssim b_0 V$.
+
+Since~$|m_{i,jl}|\lesssim R_i/n$, each signed sum~$\sum_i a_i m_{i,jl}$ has variance~$O(\lambda b_0/n^2)$ and summands bounded by~$Cb_0/n$. At~$CV$ the Bernstein exponent is at least~$c\min\{V^2 n^2/(\lambda b_0),Vn/b_0\}\ge c\lambda/b_0$, enough for all pairs with failure probability~$O(n^{-12})$. Apply Section~\ref{sec:cynewsoft}, deleting only~$Z_i(t)$ in~\eqref{eq:cynewsoft-der}. At~$t=1$ replace the proxies by the original small jumps and remove~$m_F$. This gives a rectangle error of~$O(I_1)$ against~$Z$ for the independent sum of~$Y$ and the~$\operatorname{Ber}(\nu_i|_{(0,q]})$ rows.
+
+\subsubsection{Strips for the tilted large jumps}
+Take~$q\le q'\le1/8$ and let~$Q_h$ be the strip probability of Section~\ref{sec:cynewtiny} for any half-width~$h\ge0$. Suppose the independent rows~$\widehat U_i$ are zero or have radius above~$b_0$, with nonzero measures~$\widehat\rho_i\le C\rho_i$ satisfying, on~$(q',\infty)$,
+\begin{equation}\label{eq:cy4tiny-tilt}
+ \left|\frac{d\widehat\rho_i}{d\rho_i}-1\right|\lesssim n^{-0.3}\,.
+\end{equation}
+Then
+\begin{equation}\label{eq:cy4tiny-shell}
+ Q_h\left(\sum_i\widehat U_i\right)\lesssim h+e^{-c/q'}\,.
+\end{equation}
+Replace jumps above~$q'$ in each row by zero and subtract the convolution logarithm of this new law from that of the full row. Extract the Poisson factor of intensity~$\nu|_{(q',\infty)}$ as in Section~\ref{sec:cy4transfer}. The linear error uses~\eqref{eq:cy4tiny-tilt} and~$\sum_i\rho_i|_{(q',\infty)}=\nu|_{(q',\infty)}$. Telescoping the difference of the convolution powers of order~$m\ge2$ gives~$m$ terms. Each contains the integral of~$\delta_y-\delta_0$ against~$\widehat\rho_i$ on~$(q',\infty)$ and~$m-1$ factors of total variation~$O(n^{-0.049})$ each. Thus the exponent of the signed correction has total variation at most~$C(n^{-0.3}+n^{-0.049})\lambda/q'=o(1)$.
+
+At each fixed translation keep the tightest threshold for each signed coordinate and assign threshold~$R$ to every missing face. For small~$q'$ apply~\eqref{eq:cy4trans-ap} at levels~$h$ and~$-h-a$ with~$a>0$. By the Lipschitz bound in the free offsets, the two sublevel probabilities differ by at most~$C(2h+a)+Ce^{-c/q'}$. Let~$R\to\infty$ at both levels and then~$a\downarrow0$ to include the lower endpoint even when~$h=0$. Integrate against the bounded total variation of the signed factor. For~$q'$ above a fixed small constant increase the implicit constant. Independent translations are allowed.
+
+\subsubsection{Restoring the high points to their rows}
+Under the original laws replace~$Y$ by independent rows with measures~$\nu_i|_{(q,\infty)}$. Compare Bernoulli and Poisson counts of common mean~$v=\nu_i\{\|z\|>q\}$. Both vanish if~$v=0$. Otherwise the Bernoulli mass is larger only at one. Thus the largest difference on an event is~$v(1-e^{-v})\le v^2$. Using common conditional marks and replacing one row at a time, as in Le Cam~\cite[Theorem~1]{LeCam}, we obtain a total error of~$O((H/(nq))\lambda/q)=O(n^{-0.958})$ by~\eqref{eq:ir-reference}. A source can now contribute both a high and a low point.
+
+To restore mutual exclusion, allow independent rows~$\widehat V_i$ whose complete laws have normalized densities relative to those of~$V_i$, including the atom at zero, bounded above and below by fixed positive constants. Assume~\eqref{eq:cy4tiny-tilt} above some~$q'\in[q,1/8]$ with~$e^{-c/q'}\lesssim I_1$. This includes the original laws. Put~$H_i=\widehat V_i\ind_{\{\|\widehat V_i\|>q\}}$ and~$u_i=\PP(H_i\ne0)$. Independently of these rows draw mutually independent~$L_i$ of laws~$\mathcal L(\widehat V_i\mid\|\widehat V_i\|\le q)$ and switches~$B_i$ of success probabilities~$1-u_i$. Couple
+\begin{equation*}
+ T_i=H_i+B_iL_i\,,\qquad T_i'=H_i+\ind_{\{H_i=0\}}L_i\,.
+\end{equation*}
+In~$T_i$ the switch multiplies the conditional low law by~$1-u_i$, giving exactly the low restriction off zero, independent of~$H_i$. In~$T_i'$ the same mass is assigned only when the high row is empty. Thus~$T_i'$ has the complete law. Since~$q\le q'$, the high rows satisfy~\eqref{eq:cy4tiny-tilt}. Condition on the independent low terms and use~\eqref{eq:cy4tiny-shell} to get~$Q_h(P_0)\lesssim h+I_1$ for~$P_0=\mathcal L(\sum_iT_i)$.
+
+We have~$\sum_i u_i\lesssim\lambda/q$ and~$u_i\lesssim H/(nq)=o(1)$. Since~$1-u_i\ge1/2$, the tail at~$b_0$ and the density bound give
+\begin{equation*}
+ \PP\{\|T_i\|\vee\|T_i'\|>b_0\}\le u_i+\PP\{\|L_i\|>b_0\}\lesssim n^{-0.049}\le1/4\,.
+\end{equation*}
+Integrating~$\min(1,CH/(nt))$ up to~$q$ and dividing by~$1-u_i$ gives~$\E\|L_i\|\lesssim H\log(en)/n$. The independent indicators~$B_i$ and~$\ind_{\{H_i=0\}}$ disagree with probability~$2u_i(1-u_i)$, including zero when~$u_i=0$. Hence
+\begin{equation*}
+ D_0=\sum_i\E\|T_i'-T_i\|\le2\sum_i u_i\E\|L_i\|
+ \lesssim\lambda H\log(en)/(nq)=o(I_1)\,.
+\end{equation*}
+
+Use the independent row mixtures~$P_t$ of Section~\ref{sec:perturb} with~$e_*=\sup_t\dist(P_t,P_0)$ and ramps of width~$I_1$. Add back the omitted mixed row, independent of the remaining sum and of norm at most~$b_0\le I_1$ with probability at least~$3/4$. Comparing both thresholds to~$P_0$ gives
+\begin{equation*}
+ \tfrac34 Q_h(P_t^{(-i)})\le Q_{h+I_1}(P_t)\le C(h+I_1)+2e_*\,.
+\end{equation*}
+Condition on the coupled pair in the omitted row. It is independent of the remaining sum. For a displacement of norm~$u\le1$ use the strip bound with~$h=u+I_1$. Multiplication by~$1\wedge(u/I_1)$ gives~\eqref{eq:rowramp} with ramp width~$I_1$ and reference law~$P_0$, since~$(1\wedge(u/I_1))(u+2I_1+e_*)\le3u(1+e_*/I_1)$. For~$u>1$ use boundedness. Integrating and removing the ramps with the strip bound at~$P_0$ yields~$e_*\le CI_1+C(1+e_*/I_1)D_0$.
+
+Absorb since~$D_0=o(I_1)$. Under the original law the independent restrictions have already been compared with~$Z$, so the triangle inequality bounds the distance from the complete sum to~$Z$. For each allowed law compare the strip thresholds to~$P_0$ with a left limit at the lower one. We obtain
+\begin{equation*}
+ \dist\left(\sum_i V_i,Z\right)\lesssim I_1\,,\qquad
+ Q_h\left(\sum_i\widehat V_i\right)\lesssim h+I_1\,.
+\end{equation*}
+
+Take~$q'=q+T_*\le1/8$. Considering the larger summand gives~$e^{-c/q'}\lesssim n^{-1/2}+T_*\lesssim I_1$. To leave the tilt numerator equal to one above~$q'$, put
+\begin{equation*}
+ D_i'=(Y_i-V_i)\ind_{\{\|Y_i-V_i\|\le T_*,\ \|V_i\|\le q'\}}\,.
+\end{equation*}
+The part with~$\|Y_i-V_i\|>T_*$ has total first moment~$O(I_1)$ by~\eqref{eq:cent-mom}. On~$\{\|Y_i-V_i\|\le T_*,\ \|V_i\|>q'\}$ split the pairs according to the coupling in Section~\ref{sec:coupling}. On each original band~$(r,2r]$ with~$2r>q'$, pairs retained by the~$r/8$ rule contribute at most~$r\int d_r\,d\pi_r\lesssim K_n r^{1-p}$. Reallocated reference points on the band have mass~$O(K_n r^{-p})$ and each remaining error is at most~$T_*$. Both sums start at~$r>q'/2$ and are geometric since~$p>1$. Using~$q'\ge T_*\ge t_*$ and~$K_n t_*^{1-p}\le t_*L$ gives
+\begin{equation*}
+ \sum_i\E\|Y_i-V_i-D_i'\|\lesssim I_1+K_n(q')^{1-p}+T_*K_n(q')^{-p}\lesssim I_1\,.
+\end{equation*}
+
+Fix a coordinate and a sign. With~$s=cL/I_1$ for small fixed~$c>0$, tilt the independent pairs~$(Y_i,V_i)$ by~$\exp(\pm sD'_{ij})/M_i$, where~$M_i=\E\exp(\pm sD'_{ij})$. The densities are bounded above and below since~$sT_*\lesssim1$. For~$\|V_i\|>q'$ the numerator is one. By the radial tails in~\eqref{eq:mainweak} and~\eqref{eq:ir-reference},
+\begin{equation*}
+ |M_i-1|\lesssim s\,\E\|D_i'\|
+ \lesssim s\int_0^{T_*}\min(1,CH/(nt))\,dt
+ \lesssim sH\log(en)/n\lesssim n^{-0.4}\,.
+\end{equation*}
+
+Here~$s\lesssim\sqrt{nL}$ and~$H\lesssim n^{0.001}$. For the tilted law~$\widehat{\PP}$ of the pairs, the marginal density ratio is
+\[
+ \frac{d\mathcal L_{\widehat{\PP}}(V_i)}{d\mathcal L(V_i)}(v)
+ =\frac{\E[\exp(\pm sD'_{ij})\mid V_i=v]}{M_i}
+ \qquad\text{for }\mathcal L(V_i)\text{-almost every }v\,.
+\]
+The conditional expectation lies between~$e^{-sT_*}$ and~$e^{sT_*}$, including at any atom at zero. For~$\|v\|>q'$ it is one by the second restriction in~$D_i'$. Hence~$M_i^{-1}=1+O(n^{-0.4})$ gives~\eqref{eq:cy4tiny-tilt} on the required open tail. At equality the bounded ratio suffices.
+
+Thus~$X_0^-=\sum_i V_i$ satisfies the strip bound under each tilt and under the original law. Put~$A=\sum_i(D_i'-\E D_i')$. The centering constants cancel in the normalized tilt. By independence its density on the pairs is~$e^{\pm sA_j}/\E e^{\pm sA_j}=\prod_i(e^{\pm sD'_{ij}}/M_i)$. The rows~$V_i$ thus remain independent with the marginal ratios just computed. Under the original law, $sT_*\lesssim1$ and~\eqref{eq:cent-mom} give~$\log\E e^{\pm s A_j}\lesssim s^2V_*\lesssim L$. Applying~\eqref{eq:cynewtiny-shift} with~$E=I_1$ gives~$\dist(X_0^-+A,X_0^-)\lesssim I_1$.
+
+On~$\{\|V_i\|\le b_0\}$, of probability at least~$3/4$, the row~$V_i+D_i'-\E D_i'$ has norm at most~$b_0+2T_*$. Add the remaining differences minus their means by~\eqref{eq:ir-transfer}. The total first moment is at most~$2\sum_i\E\|Y_i-V_i-D_i'\|$. By the aggregate centering identity~\eqref{eq:cent-id} we have reached~$S_n$, proving~\eqref{eq:cy4tiny-main}.
+
+\subsection{A bound uniform in the spectral mass}\label{sec:cy4reduction}
+We conclude that
+\begin{equation}\label{eq:cy4main}
+ \D\lesssim 1\wedge(I_1+H\log(ed)/n)\,.
+\end{equation}
+Use~\eqref{eq:cybounded-main} for bounded~$H$ and~\eqref{eq:cy4tiny-main} for~$L\le10^{-3}\log(en)$. Otherwise we may assume~$F_*=I_1+C_bHL/n$ small since~$C_b$ is fixed and~$\D\le1$. This also makes~$E=I_1+B$ small since~$B\lesssim HL/n$.
+
+Take~$c_0=10^{-3}$, $A_0=10$, the identity projection and~$c=0$. At the cutoff~$h$ of Section~\ref{sec:cy4large} the row and Poisson parts of~$T_P(h)$ are exactly those in~\eqref{eq:cy4big}. Applying~\eqref{eq:cy4trans-main} to~$S_n$ at~$h$ requires no~\eqref{eq:cy4trans-e}, even when~$h=b$. Taking the supremum over admissible pairs gives
+\begin{equation*}
+ \D\lesssim I_1+B+F_*\lesssim I_1+HL/n\,.
+\end{equation*}
+
+\subsection{The effect of the excess mass in large dimensions}
+Write~$E=I_1+B$. Assume the parameter restrictions in~\eqref{eq:cauchy-route-range} with~$\delta>0$ and~$u<1$. We prove
+\begin{equation}\label{eq:excess-many}
+ d\ge H^2,\quad E\ge H^{-10}
+ \quad\Longrightarrow\quad
+ \D\lesssim I_1+B[1+\log_+(\delta/B)]\,.
+\end{equation}
+Here~$\alpha=1$, $1<\lambda<2$, $L>10^{-3}\log(en)$, $H$ is large and~$E$ is small. In~\eqref{eq:cylarge-main} use~$C_0=2$ and the common cutoff~$b=C_bH/n$. With the identity projection the row measures above~$b$ are those in~$T_P(b)$. Add the same independent compensated sum of radii at most~$b$ on both sides. Each fixed translation preserves the rectangle distance. Averaging the translated probabilities cannot increase it, and the Poisson side then has law~$Z$. Hence
+\begin{equation*}
+ \dist(T_P(b),Z)\lesssim I_1+B\ell_D\,,\qquad
+ \ell_D=1+\log((1\vee(\delta/B))\wedge(1\vee H))\,.
+\end{equation*}
+Take~$c_0=10^{-3}$. Since~$E\ge H^{-10}$, \eqref{eq:cy4trans-e} holds with~$A_0=10$. Thus we may recover~$S_n$ at~$a_0=b$ with~$c=0$. Taking the supremum in~\eqref{eq:cy4trans-main} gives~$\D\lesssim E+I_1+B\ell_D$. Since~$\ell_D\le1+\log_+(\delta/B)$, this proves~\eqref{eq:excess-many}. The dimension condition gives~$1\wedge(\sqrt d/H)=1$, so the bound is~$O(I_1+B_1)$ in~\eqref{eq:maincy}.
+

@@ -1,0 +1,279 @@
+\section{Coupling the summands}\label{sec:coupling}
+
+We return to the full range~$0<\alpha<2$. We couple each~$Y_i=n^{-1/\alpha}X_i$ to a reference row~$V_i$ contributing at most one jump. The annular condition controls the sum of the row measures. We need their individual tails because the two insertions in~\eqref{eq:ir-derivative} have the same source.
+
+\subsection{Disintegration of the transport plan}
+
+Take the independent summands satisfying~\eqref{eq:parameters}--\eqref{eq:mainann}, with~$\Lambda\le\lambda$, $p>\alpha$ and~$0<s\le1$. Put~$r_0=R_0n^{-1/\alpha}\lesssim a$, using~$R_0=2\vee(4b_\alpha\Lambda)^{1/\alpha}$ for the given target. We seek independent pairs~$(Y_i,V_i)$ with nonzero parts~$\nu_i=\mathcal L(V_i)|_{\R^d\setminus\{0\}}$ satisfying
+\begin{equation}\label{eq:ir-reference}
+ \sum_i\nu_i=\nu|_{\{\|z\|>r_0\}},\qquad
+ q_i(v):=\nu_i\{\|z\|>v\}\lesssim\frac{H}{nv^\alpha}\qquad(v>0)\,.
+\end{equation}
+We need the same coupling to control the displacements~$Y_i-V_i$. For~$r=2^j r_0$, $j=0,1,\ldots$, restrict~$\sum_i\mathcal L(Y_i)$ and~$\nu$ to~$A_r=\{r<\|z\|\le2r\}$, obtaining~$\mu_r$ and~$\nu_r$. Add the mass deficit to the smaller measure at an isolated point~$\partial$, obtaining~$\mu_r',\nu_r'$. Extend both by zero on the inner boundary. On~$\overline A_r\cup\{\partial\}$ use the metric
+\begin{equation*}
+ d_r(y,z)=1\wedge(\|y-z\|/r)^s,\qquad d_r(y,\partial)=1
+ \qquad(y,z\in\overline A_r)\,.
+\end{equation*}
+The triangle inequality uses~$0<s\le1$. For the corresponding construction on a finite metric space, see Heinemann, Klatt and Munk~\cite[Section~3.1, (12)]{HKM} with base metric~$d_r$ on the original points, exponent one, $C=2$ and $B$ equal to the larger mass. For positive common mass, normalize to probabilities, apply Kantorovich--Rubinstein duality~\cite[Theorem~2.6]{GL} and rescale. Compactness and continuity give an optimal plan~$\pi_r$ charging no pair meeting the inner boundary. Take the zero plan for zero mass. Thus
+\begin{align*}
+ \int d_r\,d\pi_r
+ &=\sup_{\substack{|g(y)-g(z)|\le d_r(y,z)\\g(\partial)=0}}
+ \int g\,d(\mu_r'-\nu_r')\\
+ &\le\sup_{\|f\|_\infty\vee[f]_s\le1}
+ \left|\int_{A_r} f(z/r)\,(\mu_r-\nu_r)(dz)\right|
+ \le nK(r_0/r)^p\lesssim K_n r^{-p}\,.
+\end{align*}
+Indeed, subtracting~$g(\partial)$ does not change the integral against the balanced measures. With~$g(\partial)=0$ the distance to~$\partial$ gives~$|g|\le1$, and the metric on~$A_r$ gives~$[f]_s\le1$ for~$f(z)=g(rz)$. Under scaling by~$n^{-1/\alpha}$, $n\bar\mu$ becomes~$\sum_i\mathcal L(Y_i)$ and~$n\nu$ becomes~$\nu$ by homogeneity. Thus~\eqref{eq:mainann} at radius~$n^{1/\alpha}r=2^jR_0$ gives the last bound.
+
+For~$y\in A_r$ assign the row using only~$y$, with probabilities
+\begin{equation*}
+ \PP(\text{row}=i\mid y)=\frac{d(\mathcal L(Y_i)|_{A_r})}{d\mu_r}(y)
+ \qquad(\mu_r\text{-a.e. }y)\,.
+\end{equation*}
+These probabilities sum to one~$\mu_r$-almost everywhere. The first marginal assigned to row~$i$ is exactly~$\mathcal L(Y_i)|_{A_r}$. Retain only pairs in~$A_r\times A_r$ with~$\|y-z\|\le r/8$. At most one marginal charges~$\partial$, so every discarded pair costs at least~$8^{-s}$ up to a null set. On each side the mass discarded from~$A_r$ is at most~$8^s\int d_r\,d\pi_r$.
+
+Sum the retained plans over the disjoint bands in each row~$i$. Their first marginals~$\eta_i$ satisfy~$\eta_i\le\mathcal L(Y_i)$, and their second marginals~$\xi_i$ satisfy~$\sum_i\xi_i\le\nu|_{\{\|z\|>r_0\}}$. Put
+\begin{equation*}
+ l_i=1-\eta_i(\R^d)=1-\xi_i(\R^d),\qquad
+ \xi=\nu|_{\{\|z\|>r_0\}}-\sum_i\xi_i\,.
+\end{equation*}
+The reference mass is~$\nu\{\|z\|>r_0\}=nb_\alpha\Lambda R_0^{-\alpha}\le n/4$. Thus~$L_{\rm res}=\sum_i l_i=n-\sum_i\xi_i(\R^d)\ge3n/4$, and~$\xi(\R^d)\le L_{\rm res}$. To allocate~$\xi$ in proportion to the unused probabilities, add to the retained plan in row~$i$ the product
+\begin{equation*}
+ \big(\mathcal L(Y_i)-\eta_i\big)\otimes
+ \left[\frac{\xi}{L_{\rm res}}+\left(1-\frac{\xi(\R^d)}{L_{\rm res}}\right)\delta_0\right]\,.
+\end{equation*}
+The first factor has mass~$l_i$ and the second is a probability, so this adds nothing if~$l_i=0$. The completed marginals are~$\mathcal L(Y_i)$ and
+\begin{equation*}
+ \mathcal L(V_i)=\nu_i+(1-\nu_i(\R^d))\delta_0,\qquad
+ \nu_i=\xi_i+\frac{l_i}{L_{\rm res}}\,\xi\,.
+\end{equation*}
+The shares~$l_i/L_{\rm res}$ sum to one, each at most~$4/(3n)$, so the nonzero parts sum to the required intensity. Take the product of the completed plans across rows. On retained pairs~$\|y-z\|\le r/8<\|z\|/8$, in particular~$\|y\|\ge\|z\|/2$. By~\eqref{eq:mainweak} and~$b_\alpha\Lambda\le H$,
+\begin{equation*}
+ q_i(v)\le \PP(\|Y_i\|>v/2)+\frac4{3n}\nu\{\|z\|>v\}
+ \lesssim\frac{H}{nv^\alpha}\,.
+\end{equation*}
+
+For~$\lambda\le2$ put~$G=\{z\ne0:|z_1|\ge\|z\|/2\}$ and~$D=\{z\ne0\}\setminus G$. On~$G$, retained pairs satisfy~$|y_1|\ge3\|z\|/8$. Thus on~$G\cap\{\|z\|>v\}$ the retained mass in row~$i$ is at most~$\PP(|Y_{i1}|>3v/8)$, and the residual mass is at most~$4b_\alpha\Lambda/(3nv^\alpha)$. On~$D$ we have
+\begin{equation*}
+ (1-2^{-\alpha})\sigma(D)\le \int(1-|\theta_1|^\alpha)\,\sigma(d\theta)=b_\alpha(\Lambda-1)\,.
+\end{equation*}
+For~$E\in\{G,D\}$ and~$v>0$ write~$q_{i,E}(v)=\nu_i(E\cap\{\|z\|>v\})$, without renormalization. The total tail on~$D$ is at most~$\sigma(D)v^{-\alpha}$, with~$\Lambda-1\le\lambda-1=\delta$. For a single row take the smaller of this bound and~\eqref{eq:ir-reference}, giving the coefficient~$\kappa=(H/n)\wedge\delta$. Thus
+\begin{equation}\label{eq:ir-colors}
+ q_{i,G}(v)\le C n^{-1}v^{-\alpha},\qquad
+ \sum_i q_{i,D}(v)\le C\delta v^{-\alpha},\qquad
+ q_{i,D}(v)\le C\kappa v^{-\alpha}\,.
+\end{equation}
+
+\subsection{Centering and coordinate tails}\label{sec:centtransport}
+
+Write~$D_i=Y_i-V_i$ for the displacements under the completed plans. Their norm tail uses the transport costs on the original bands, whereas each coordinate tail follows from the marginals. For~$1\le\alpha<2$ we claim
+\begin{equation}\label{eq:cent-tail}
+ \sum_i\PP\{\|D_i\|>r\}\lesssim K_n r^{-p}\quad(r>Ca),\qquad
+ \sup_j\sum_i\PP\{|D_{ij}|>r\}\lesssim r^{-\alpha}\quad(r>0)\,.
+\end{equation}
+Take~$r>Ca$ with~$C$ large enough that~$r/2>r_0$. A retained pair at distance greater than~$r$ requires a band of radius~$u>8r$ and costs at least~$(r/u)^s$. A residual pair at this distance has an endpoint of norm greater than~$r/2$. Its band has radius~$u>r/4$. The product used to complete the rows may pair endpoints from different bands, but it preserves the residual mass on each side of each band. Count each large endpoint against the discarded mass there, at most~$8^s\int d_u\,d\pi_u$. Thus, summing over~$u=2^jr_0$, $j\ge0$,
+\begin{equation*}
+ \sum_i\PP\{\|D_i\|>r\}\lesssim
+ \sum_{u>8r}K_nu^{-p}(u/r)^s+\sum_{u>r/4}K_nu^{-p}
+ \lesssim K_n r^{-p}\,,
+\end{equation*}
+since~$p>\alpha\ge1\ge s$. The two marginals give the coordinate bound directly,
+\begin{equation*}
+ \sum_i\PP\{|D_{ij}|>r\}
+ \le\sum_i\PP\{|Y_{ij}|>r/2\}+\nu\{|z_j|>r/2\}
+ \le 2^\alpha(B_0+b_\alpha)r^{-\alpha}\,.
+\end{equation*}
+
+At~$\alpha=1$ individual clipped means may diverge. We compare the sums of the clipped means at a common level~$T$. For~$1\le\alpha<2$, coordinatewise clipping is a contraction and~\eqref{eq:cent-tail} with~$p>1$ gives
+\begin{equation*}
+ \|\operatorname{clip}_T Y_i-\operatorname{clip}_T V_i\|\le\|D_i\|,\qquad
+ \sum_i\E\|D_i\|\le Cna+CK_n\int_{Ca}^\infty r^{-p}\,dr<\infty\,.
+\end{equation*}
+For each fixed~$T$, the sum~$\sum_i\E\operatorname{clip}_T V_i$ is the integral of an odd function against the symmetric restriction of~$\nu$ in~\eqref{eq:ir-reference}, hence is zero. No individual row need be symmetric. The identity~$\operatorname{clip}_T Y_i=n^{-1/\alpha}\operatorname{clip}_{n^{1/\alpha}T}X_i$ relates the sum for~$Y_i$ to~\eqref{eq:maincenter}. For~$\alpha>1$ the means of~$X_i$ exist by~\eqref{eq:mainweak}. At~$\alpha=1$ keep the sum inside the limit. Dominated convergence applied to the clipped differences gives
+\begin{equation*}
+ n^{-1/\alpha}c_n=\lim_{T\to\infty}\sum_i\E(\operatorname{clip}_T Y_i-\operatorname{clip}_T V_i)
+ =\sum_i\E D_i\,.
+\end{equation*}
+Thus the limit in~\eqref{eq:maincenter} exists and
+\begin{equation}\label{eq:cent-id}
+ S_n-\sum_i V_i=\sum_i(D_i-\E D_i)\,.
+\end{equation}
+
+For the projected marks we return to~$0<\alpha<2$.
+Use the same independent pairs~$(Y_i,V_i)$, with~$Y_i=n^{-1/\alpha}X_i$, $\nu_i=\mathcal L(V_i)|_{\R^d\setminus\{0\}}$ and~$D_i=Y_i-V_i$. Fix a deterministic signed coordinate contraction~$(Py)_j=c_jy_{k_j}$ common to all rows, with finitely many outputs, $|c_j|\le1$ and repetitions allowed. To control the size of the mark relative to the projected point, decide acceptance after applying~$P$, once for the entire vector. For~$z=PV_i$ put
+\begin{equation*}
+ W_i=PY_i\ind_{\{\|PY_i-z\|\le\|z\|/2\}},\qquad E_i=z-W_i\,.
+\end{equation*}
+
+\begin{lemma}[Coordinate tails of the projected marks]\label{lem:projected-mark-tails}
+For~$0<\alpha<2$, every such~$P$, every output coordinate~$j$ and every~$r>0$, the marks satisfy
+\begin{equation}\label{eq:cent-proxy}
+ \|E_i\|\le2\|D_i\|,\qquad
+ \|W_i\|\le2\|z\|,\qquad
+ \PP\{|W_{ij}|>r\}\le \frac{B_0}{nr^\alpha}\,.
+\end{equation}
+In addition,~$\|E_i\|\le\|z\|$ and
+\begin{equation*}
+ \sum_i\PP\{|E_{ij}|>r\}\le 2^\alpha(b_\alpha+B_0)r^{-\alpha}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+On acceptance~$E_i=-PD_i$ and~$\|W_i\|\le3\|z\|/2$. On rejection~$W_i=0$ and~$\|E_i\|=\|z\|<2\|PD_i\|$. In either case~$\|E_i\|\le\|z\|$, so both marks vanish at~$z=0$. The row bound follows from~$|W_{ij}|\le|Y_{i,k_j}|$ and~\eqref{eq:mainweak}. For the errors, sum over rows and use~\eqref{eq:ir-reference} to obtain
+\begin{equation*}
+ \sum_i\PP\{|E_{ij}|>r\}\le \nu\{|x_{k_j}|>r/2\}+\sum_i\PP\{|W_{ij}|>r/2\}\,.\qedhere
+\end{equation*}
+\end{proof}
+
+At a Poisson point~$x$ of source~$i$ with intensity~$\nu_i(dx)$, draw~$Y_i$ from its conditional law given~$V_i=x$, independently at distinct point instances. This gives the joint intensity~$\mathcal L(Y_i,V_i)|_{\{V_i\ne0\}}$. The tail bounds in Lemma~\ref{lem:projected-mark-tails} apply to masses under this intensity and its restrictions, without renormalization.
+
+If only the source and projected point are given, first restrict the joint measure as required and then disintegrate it over~$z=PV_i$. Use the resulting conditional law with its own projected intensity. In a coupling with a common marked component, draw its mark once for both copies. Repeated outputs of an input share the same acceptance, restrictions and vector truncation.
+
+We use conditionally independent marking with location-dependent kernels and Poisson splitting~\cite[Theorems~5.6 and~5.8]{LP}. Under~$(y,x)\mapsto(Px,(y,x))$ the image of the restricted measure~$\rho_i(dy,dx)$ has finite first marginal~$\bar\rho_i$. Since the second space is standard Borel, disintegration~\cite[Theorem~A.14]{LP} gives a probability kernel~$\mathcal K_i$ satisfying
+\begin{equation*}
+ \rho_i(dy,dx)=\int \mathcal K_i(z,dy,dx)\,\bar\rho_i(dz),\qquad
+ \mathcal K_i(z,\{(y,x):Px=z\})=1\quad(\bar\rho_i\text{-a.e. }z)\,.
+\end{equation*}
+The source intensity~$\nu_i$ excludes~$x=0$, where an original row may still have~$D_i\ne0$. A nonzero~$x$ can have~$Px=0$. For the L\'evy measure of~$PZ$, restrict the image of~$\nu$ to nonzero outputs. The discarded points contribute nothing to the characteristic exponent. In a finite marked construction retain selection and source labels even at zero whenever conditioning uses them.
+
+For~$1\le\alpha<2$ take~$v,t_*,V_*$ from~\eqref{eq:maincent}. Set~$T_*=Ct_*$ with a sufficiently large constant~$C=C(\alpha,p,s,B_0)$ fixed below. For the two families~$(F_i)_i=(D_i)_i$ and~$(F_i)_i=(E_i)_i$ separately we have
+\begin{equation}\label{eq:cent-mom}
+ \begin{split}
+ \sum_i\E\big[\|F_i\|\ind_{\{\|F_i\|>T_*\}}\big]
+  &\lesssim K_n t_*^{1-p}\le t_*L\,,\\
+ \max_j\sum_i\E\big[F_{ij}^2\ind_{\{\|F_i\|\le T_*\}}\big]
+  &\lesssim v^{2-\alpha}+K_n\int_v^{t_*}r^{1-p}\,dr=V_*\,.
+ \end{split}
+\end{equation}
+Since~$t_*\ge v\ge a$, choose~$C$ large enough for~\eqref{eq:cent-tail} to apply at~$Cv/2$. Then~$N_F(r):=\sum_i\PP(\|F_i\|>r)\lesssim K_n r^{-p}$ for~$r\ge Cv$, using~$N_E(r)\le N_D(r/2)$ by~\eqref{eq:cent-proxy}. The first sum equals~$T_*N_F(T_*)+\int_{T_*}^\infty N_F(r)\,dr$. Use~$p>1$ and~$K_n\le t_*^p L$.
+
+For the second sum bound~$F_{ij}^2\ind_{\{\|F_i\|\le T_*\}}$ by~$F_{ij}^2\wedge T_*^2$. Integrate the tail of~$|F_{ij}|$ against~$2r\,dr$ up to~$T_*$. Up to~$Cv$ use the aggregate coordinate tails in~\eqref{eq:cent-tail} for~$D_i$ and in Lemma~\ref{lem:projected-mark-tails} for~$E_i$. Above~$Cv$ use~$N_F$. This gives a bound of order
+\begin{equation*}
+ \int_0^{Cv}r^{1-\alpha}\,dr+K_n\int_{Cv}^{Ct_*}r^{1-p}\,dr
+ \lesssim V_*\,.
+\end{equation*}
+Rescaling~$r$ by~$C$ in the second integral introduces the factor~$C^{2-p}$. The integral equals~$\log(t_*/v)$ for~$p=2$ and vanishes if~$t_*=v$, as when~$K=0$.
+
+Both bounds persist for joint submeasures~$\rho_i\le\mathcal L(Y_i,V_i)$ since the integrands are nonnegative and we do not renormalize. For independent rows put the missing mass of each~$\rho_i$ at the zero mark. For independent Poisson processes use~$\rho_i$ as the intensity of source~$i$. In either case truncate each mark at~$T_*$ in norm and center the resulting sum, calling it~$U$. With~$\widehat F_{ij}=F_{ij}\ind_{\{\|F_i\|\le T_*\}}$,
+\begin{equation*}
+ \log\E e^{t U_j}\le \sum_i\int(e^{t\widehat F_{ij}}-1-t\widehat F_{ij})\,d\rho_i
+ \lesssim t^2 V_* \qquad (|t|\le c/t_*)\,.
+\end{equation*}
+For rows the first bound follows from~$\log y\le y-1$. For Poisson sums it is an equality by the exponential formula, obtained here by conditioning on each count and summing the Poisson series~\cite[Proposition~3.8]{LP}. Choose~$0<c\le1/C$ so that~$|t|T_*\le1$. The second bound then follows from~\eqref{eq:cent-mom} and~$e^x-1-x\le C'x^2$ for~$|x|\le1$.
+
+Repeated outputs of one input share the restrictions and vector truncation, so remain proportional after centering. Keep a coefficient of largest modulus per input. Sum over at most~$d$ coordinates and both signs, then use Jensen's inequality at~$t=\min\{c/t_*,\sqrt{\log(4d)/V_*}\}$ to obtain
+\begin{equation*}
+ \log\E e^{t\|U\|}\le\log(4d)+Ct^2V_*\quad(0<t\le c/t_*),\qquad
+ \E\|U\|\lesssim\sqrt{V_* L}+t_*L\,.
+\end{equation*}
+
+\subsection{Perturbations in an independent background}\label{sec:perturb}
+
+Within each independent pair the change may depend on the starting value. We omit that row to compare the two shifts, then use the probability of a small row to recover a strip bound from the full sum.
+
+\begin{lemma}[Perturbation of independent rows]\label{lem:independent-row-perturbation}
+Let~$Z$ be a symmetric stable vector as in~\eqref{eq:mainlevy}, with~$0<\alpha<2$. Let~$(T_i,T_i')$ be a finite family of independent pairs in~$\R^d\times\R^d$, independent of a background vector~$Y$. Suppose~$B\ge0$ and~$c>0$ satisfy~$\PP\{\|T_i\|\le B\}\ge c$ for every~$i$. Put~$D_0=\sum_i\E(1\wedge\|T_i'-T_i\|)$. Then for a constant depending only on~$\alpha,c$,
+\begin{equation}\label{eq:ir-transfer}
+ \dist\left(Y+\sum_i T_i',Z\right)
+ \le C_{\alpha,c}\left[\dist\left(Y+\sum_i T_i,Z\right)+B+D_0\right]\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Add to~$Y$ independent rows of laws~$(1-t)\mathcal L(T_i)+t\mathcal L(T_i')$, $0\le t\le1$, keeping the background independent with fixed law. Write~$U_t$ for the sum, $P_t$ for its law and~$P_t^{(-i)}$ for the law omitting row~$i$. Put~$e_*=\sup_t\dist(U_t,Z)$. For bounded measurable~$f$ the product rule gives
+\begin{equation*}
+ \frac d{dt}\E f(U_t)=\sum_i\int \E[f(z+T_i')-f(z+T_i)]\,P_t^{(-i)}(dz)\,.
+\end{equation*}
+Indeed, the derivative of the mixed law is~$\mathcal L(T_i')-\mathcal L(T_i)$. The remaining sum is independent of the pair, so we can first fix both shifts and then average over their joint law.
+
+For~$D_0=0$ the rows agree almost surely. Otherwise take~$B+D_0$ small since the distance is at most one. For~$B+2D_0/c\le h\le1$,
+\begin{equation*}
+ \PP(\|T_i'\|\le h)\ge\PP(\|T_i\|\le B)
+ -\PP(\|T_i'-T_i\|>h-B)\ge c-\frac{D_0}{h-B}\ge c/2\,.
+\end{equation*}
+Thus the mixed row has norm at most~$h$ with probability at least~$c/2$.
+
+For a rectangle~$A\ne\R^d$ put~$\Phi(x)=\max_f(\ell_f x-t_f)$ and~$\Phi_v(x)=\Phi(x+v)$. For~$b>0$,
+\begin{equation*}
+ P_t\{|\Phi_v|\le b\}
+ =P_t\{\Phi_v\le b\}-\lim_{\epsilon\downarrow0}P_t\{\Phi_v\le-b-\epsilon\}
+ \le\PP\{|\Phi_v(Z)|\le b\}+2e_*\,.
+\end{equation*}
+The sublevel sets are closed rectangles or empty. The left limit keeps the atom, if any, at~$-b$. Restore the independent row. Since~$\Phi_v$ is~$1$-Lipschitz, \eqref{eq:actwosided} gives, uniformly in~$v$ and~$u\ge0$,
+\begin{equation*}
+ \tfrac c2 P_t^{(-i)}\{|\Phi_v|\le u+h\}
+ \le P_t\{|\Phi_v|\le u+2h\}\lesssim u+h+e_*\,.
+\end{equation*}
+
+Use the two ramps
+\begin{equation*}
+ f_h^+(x)=h^{-1}\int_0^h\ind_{\{\Phi(x)\le r\}}\,dr,\qquad
+ f_h^-(x)=h^{-1}\int_{-h}^0\ind_{\{\Phi(x)\le r\}}\,dr\,.
+\end{equation*}
+For~$f=f_h^\pm$ and~$u=\|v'-v\|$ the difference vanishes off~$|\Phi_v|\le u+h$. For~$u>1$ use~$0\le f\le1$. For~$u\le1$ and~$u\le h$ multiply the strip bound by~$u/h$, the Lipschitz bound on the difference. For~$h<u\le1$ use~$u+h+e_*\le2u+ue_*/h$. Thus
+\begin{equation}\label{eq:rowramp}
+ \int |f(z+v')-f(z+v)|\,P_t^{(-i)}(dz)
+ \le C_{\alpha,c}(1+e_*/h)(1\wedge u)\,.
+\end{equation}
+At a fixed time~$t$, \eqref{eq:rowramp} holds for any~$h>0$ provided the omitted row is independent of the remaining sum and has norm at most~$h$ with probability at least~$c/2$. Here~$e_*$ need only bound the rectangle distance of the full sum to~$Z$ at that time.
+
+Average~\eqref{eq:rowramp} over each pair and integrate the derivative from zero to~$t$. Each ramp averages rectangle indicators, so its expectations at~$U_0$ and~$Z$ differ by at most~$\dist(U_0,Z)$. Since~$f_h^-\le\ind_A\le f_h^+$ and~$\PP\{|\Phi(Z)|\le h\}\le2C_\alpha h$ by~\eqref{eq:actwosided}, taking suprema over rectangles and times gives
+\begin{equation*}
+ e_*\le\dist(U_0,Z)+C_{\alpha,c}\{h+(1+e_*/h)D_0\}\,.
+\end{equation*}
+Take~$h=C'(B+D_0)$ with~$C'\ge\max\{1+2/c,2C_{\alpha,c}\}$ and~$B+D_0\le1/C'$. Then~$C_{\alpha,c}D_0e_*/h\le e_*/2$. Absorb this term and use~$t=1$.
+\end{proof}
+
+\subsection{Poisson interpolation}
+
+Let~$\xi_i$ be any row measure of mass~$m_i\le1$. In~\eqref{eq:ir-derivative} the count from source~$i$, including zero outputs, is Poisson at~$t=0$ and Bernoulli at~$t=1$, with mean~$m_i$ in both cases. Given the count, the points are independent with law~$\xi_i/m_i$ if~$m_i>0$. Zero mass gives no points.
+
+Suppose~$\sum_i m_i<\infty$. At~$t=1$ label each selected point~$y$ by its row~$i$. The rows are independent and contribute at most one point each, so the reduced Palm law at~$(i,y)$ omits row~$i$ for~$\xi_i$-almost every~$y$ (compare Chen and Xia~\cite[display preceding (2.11) and proof of Corollary~2.3]{CX} with singleton neighborhoods).
+Barbour and Brown~\cite[p.~21, proof of Theorem~2.6]{BB92} compare first differences under the original and reduced Palm laws on a compact space. On a locally compact second countable Hausdorff space, Bobrowski, Schulte and Yogeshwaran~\cite[p.~1497, proof of Theorem~3.1]{BSY} give the corresponding generator identity for matching finite intensities and Lipschitz tests.
+
+With immigration intensity~$\sum_i\delta_i\otimes\xi_i$ and unit death rate, deleting an initial row leaves all immigration sources intact. In the coupling for indicator tests~\cite[pp.~13--14, proof of Lemma~2.2(ii)]{BB92}, two added points contribute to the second difference only if both survive to time~$u$. Their independent lifetimes give the weight~$e^{-2u}\,du$, or~$t\,dt$ for~$t=e^{-u}$ after reversing the limits. We prove~\eqref{eq:ir-derivative} directly for bounded measurable tests.
+
+For symmetric stable laws separate the large jumps by L\'evy--It\^o~\cite[Theorem~9.12]{Schilling}. The compensated small jumps converge coordinatewise in~$L^2$~\cite[Proposition~12.4]{LP}. The Euclidean and maximum norm unit balls differ on a symmetric set away from zero, so the drift is unchanged. Only a finite intensity varies below. For the Poisson derivative alone see~\cite[Theorem~19.1]{LP}.
+
+For a subprobability measure~$\xi$ on~$\R^d$ write~$\operatorname{Ber}(\xi)=\xi+(1-\xi(\R^d))\delta_0$. A zero jump contributes nothing to the sum. Retain the selection and source labels whenever conditioning uses them, even if the output vanishes. For a finite or countable superposition of independent Poisson processes, let~$\mu_i$ be the current source intensities and assume that~$\mu=\sum_i\mu_i$ is~$\sigma$-finite. Given the unlabeled points, assign the instances independent source labels with probabilities~$(d\mu_i/d\mu)(x)$ at~$\mu$-almost every location~$x$. Indeed, marking a Poisson process of intensity~$\mu$ this way gives independent processes of intensities~$\mu_i$, hence the same joint law of sources and superposition~\cite[Theorems~3.3 and~5.8]{LP}. After a transfer to the rows, apply this rule only to the remaining Poisson part. For the Bernoulli rows retain the actual source and selection labels.
+
+In compensated sums use symmetric truncation at zero and keep the compensation fixed under insertion or deletion of a point. The row derivative acts at the sum with that row omitted. The Poisson derivative acts at the full sum. Restoring the omitted row in the first difference accounts for the second insertion. Write
+\begin{equation*}
+ \Delta_y f(x)=f(x+y)-f(x),\qquad \delta_y^2 f(x)=f(x+y)+f(x-y)-2f(x)\,.
+\end{equation*}
+
+\begin{lemma}[Two insertions from the same row]\label{lem:same-row-interpolation}
+Let $(\xi_i)$ be a finite or countable family of subprobabilities with~$\xi=\sum_i\xi_i$ finite. For~$0\le t\le1$ let~$W_t$ be the sum of independent rows of laws~$\operatorname{Ber}(t\xi_i)$, an independent Poisson sum of intensity~$(1-t)\xi$ and an independent background. Keep the background law and total deterministic compensation fixed. In~$W_t^{(-i)}$ omit only Bernoulli row~$i$, retaining all Poisson sources and the full compensation. For bounded measurable~$f$, with one-sided derivatives at the endpoints,
+\begin{equation}\label{eq:ir-derivative}
+ \frac{d}{dt}\E f(W_t)
+ =-t\sum_i\iint \E\Delta_y\Delta_z f(W_t^{(-i)})\,\xi_i(dy)\xi_i(dz)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Only finitely many rows are selected almost surely since their expected count is~$t\sum_i m_i<\infty$. When truncating the row family we retain the full Poisson intensity~$(1-t)\xi$.
+
+For a signed measure we write~$\|\tau\|_{\rm TV}=|\tau|(\R^d)$ as in~\cite[Section~1.2]{RoosCP}. For a difference of probability laws this norm is twice their total variation distance.
+The row derivatives~$\xi_i-\xi_i(\R^d)\delta_0$ are summable in total variation. For a countable family let~$P_N$ be the convolution of the first~$N$ row laws, $M=\xi(\R^d)$ and~$R_N=\sum_{i>N}\xi_i(\R^d)$. For~$J>N$ write~$P_J=P_N*Q_{N,J}$ with~$Q_{N,J}$ the convolution of rows~$N+1,\ldots,J$. Each row law differs from~$\delta_0$ in total variation by at most~$2\xi_i(\R^d)$, which also bounds its derivative norm. Thus~$\|Q_{N,J}-\delta_0\|_{\rm TV}$ and~$\|Q_{N,J}'\|_{\rm TV}$ are at most~$2R_N$, and~$\|P_N'\|_{\rm TV}\le2M$. The product rule gives~$\|P_J'-P_N'\|_{\rm TV}\le(4M+2)R_N$. Hence the products and their derivatives converge in total variation uniformly on~$[0,1]$. The Poisson convolution operator is~$\exp((1-t)Q)$, where~$Qf=\int\Delta_y f\,\xi(dy)$ has norm at most~$2\xi(\R^d)$ on bounded functions. Its derivative is~$-Q\exp((1-t)Q)$. The product rule gives
+\begin{equation*}
+ \frac d{dt}\E f(W_t)=\sum_i\int\E[\Delta_y f(W_t^{(-i)})-\Delta_y f(W_t)]\,\xi_i(dy)\,.
+\end{equation*}
+The series is absolutely convergent since each summand is bounded in modulus by~$4m_i\|f\|_\infty$. The term at~$W_t$ includes row~$i$ with selection measure~$t\xi_i$. Conditioning on this row gives
+\begin{equation*}
+ \E\Delta_y f(W_t)-\E\Delta_y f(W_t^{(-i)})
+ =t\int \E\Delta_y\Delta_z f(W_t^{(-i)})\,\xi_i(dz)\,.\qedhere
+\end{equation*}
+\end{proof}
+
+A transfer can also start with some mass already in the rows. Let finitely many row subprobabilities~$\beta_i(t)$ and a finite Poisson intensity~$\mu(t)$ vary affinely on~$[0,1]$. Keep the independent background law and total deterministic compensation fixed. Use the corresponding sums~$W_t,W_t^{(-i)}$, deleting only Bernoulli row~$i$.
+
+The row derivative integrates~$\Delta_y f$ at~$W_t^{(-i)}$ against~$\dot\beta_i(dy)$. To evaluate it at~$W_t$, subtract the mixed difference against the entire current row measure~$\beta_i(t)$ in the second variable. This factor is~$\beta_i(0)$ at~$t=0$ and may already be nonzero. The Poisson derivative acts at~$W_t$ with measure~$\dot\mu$. Indeed, the bounded operator~$f\mapsto\int\Delta_y f\,\mu(t)(dy)$ commutes with its derivative since translations commute. Hence we can differentiate its exponential as above. For every bounded measurable~$f$ this gives, with one-sided derivatives at the endpoints,
+\begin{align*}
+ \frac{d}{dt}\E f(W_t)
+ &=\int \E\Delta_y f(W_t)\,\Big(\dot\mu+\sum_i\dot\beta_i\Big)(dy)\\
+ &\quad-\sum_i\iint \E\Delta_y\Delta_z f(W_t^{(-i)})\,\dot\beta_i(dy)\beta_i(t)(dz)\,.
+\end{align*}
+If the combined intensity is fixed, $\dot\mu+\sum_i\dot\beta_i=0$ and the first integral vanishes. For example, a row~$\beta_i(t)=\rho_i+t\tau_i$ contributes the product~$\tau_i\otimes\rho_i+t\tau_i^{\otimes2}$ in the second term. Only the latter product carries the factor~$t$.
+
+For a further differentiable deterministic shift~$b(t)$ and a bounded~$C^1$ test with bounded first derivatives, evaluate the differences at the shifted sums and add~$\E[\nabla f(W_t+b(t))\cdot\dot b(t)]$. Indeed, the unshifted law is differentiable in total variation by the convolution argument above. Over a time increment~$h$ its change has norm~$O(|h|)$, while the change in~$f(\cdot+b(t))$ has supremum norm~$O_t(|h|)$. Their product contributes~$O_t(h^2)$ before division by~$h$. For the shift alone, apply dominated convergence at the fixed law of~$W_t$. In conditional applications, passing the derivative through the outer expectation requires a separate justification.
+

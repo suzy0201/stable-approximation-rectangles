@@ -1,0 +1,339 @@
+\section{Lower bounds at the Cauchy index}\label{sec:part-6}
+
+At~$\alpha=1$, \eqref{eq:lowcauchy} gives~$\D\gtrsim\min\{\delta,B\}$. To complete Lemma~\ref{lem:allocation-lower} we need the logarithms in~\eqref{eq:maincy}. When~$\delta=0$ the allocation term vanishes. For~$\delta>0$ use~$u$ from~\eqref{eq:mainQ} throughout this section. For~$1\le u<u_0$ with~$u_0$ fixed, $W(u)$ is bounded and~\eqref{eq:lowcauchy} suffices. For large~$u$ we assign one positive jump to each cell of a tree at a prescribed scale. A rectangle detects cells where the Poisson process misses several such scales. For~$u<1$ we split two bands between rows so that the larger jump lets the smaller one raise a maximum.
+
+\subsection{Normalization at the Cauchy index}\label{sec:cyintro}
+In this section and in Sections~\ref{sec:part-13}--\ref{sec:part-19} take~$\alpha=1$, $Y_i=X_i/n$ and~$r_0=R_0/n$. Use the independent pairs~$(Y_i,V_i)$ of Section~\ref{sec:coupling}. The nonzero parts~$\nu_i$ of the laws of~$V_i$ sum to~$\nu|_{\{\|y\|>r_0\}}$ by~\eqref{eq:ir-reference}. Write~$D_i=Y_i-V_i$ and fix one deterministic signed coordinate contraction~$P$ for all rows as in Section~\ref{sec:centtransport}. Since~$\|Py\|\le\|y\|$, we have~$\PP(\|PV_i\|>r)\lesssim H/(nr)$. The identity for~$\sum_i\nu_i$ gives~$\sum_i\PP(\|PV_i\|>r)\le\nu\{\|Py\|>r\}=r^{-1}\nu\{\|Py\|>1\}$ for~$r>0$. Decide acceptance after projection and set
+\begin{equation*}
+ W_i=PY_i\ind_{\{\|PD_i\|\le\|PV_i\|/2\}},\qquad E_i=PV_i-W_i\,.
+\end{equation*}
+By~\eqref{eq:cent-proxy}, $\PP(|W_{ij}|>r)\le B_0/(nr)$ and~$\|E_i\|\le2\|D_i\|$. The first bound persists under restriction or thinning of the joint law without renormalization. For~$E_i$ the norm bound gives the first estimate in~\eqref{eq:cent-tail} for~$r>Ca$ after increasing~$C$. For each coordinate use~$|E_{ij}|\le|(PV_i)_j|+|(PY_i)_j|$ and sum the two marginal tails at~$r/2$ to get~$O(1/r)$ for every~$r>0$. Both~$D_i$ and~$E_i$ satisfy~\eqref{eq:cent-mom} with the fixed cutoff~$T_*=Ct_*$ chosen there.
+
+Since~$p>1$, the differences~$D_i$ are integrable. First take the limit of the sum of clipped means in the original coordinates, as in~\eqref{eq:cent-id}, and then apply~$P$. This gives
+\begin{equation*}
+ PS_n-\sum_i PV_i=\sum_i(PD_i-\E PD_i),\qquad PD_i=PY_i-W_i-E_i\,.
+\end{equation*}
+
+In the lower bound examples of this section we arrange that the laws of~$Y_i$ themselves sum off zero to~$\nu|_{\{\|y\|>r_0\}}$. We complete each row at zero and may take~$V_i=Y_i$. By aggregate symmetry the sum of clipped means is zero at every level. Scaling back gives~\eqref{eq:mainann} with~$K=0$. We give angular masses in these examples in the units of~$\sigma$, with total~$b_1\Lambda$.
+
+\subsection{A lower bound from nested angular partitions}\label{sec:cytree}
+For~$\delta>0$ and a sufficiently large absolute constant~$u_0$ we prove
+\begin{equation}\label{eq:cytree-result}
+ u\ge u_0\quad\Longrightarrow\quad
+ \D\gtrsim 1\wedge[\delta W(u)] .
+\end{equation}
+
+\subsubsection{Choice of directions and allocation to rows}
+If~$L=\log(ed)\ge n$ or~$\delta W(u)\le\sqrt{L/n}$, the identical-row bound~\eqref{eq:low8} gives the claim. Suppose henceforth that~$L<n$ and~$\delta W(u)>\sqrt{L/n}$. For a small local constant~$c_0$ put
+\begin{equation*}
+ \varepsilon=c_0\delta,\quad m=b_1\varepsilon/2,\qquad
+ P=\lceil\delta/\kappa\rceil,\quad J=\lfloor(\log_2u)/4\rfloor,\quad
+ k=\lceil n\kappa\rceil,\quad N=P2^J\,.
+\end{equation*}
+Here~$P$ denotes the number of full binary trees of depth~$J$. At level~$j$, $0\le j\le J$, there are~$G_j=P2^j$ cells, each consisting of~$N/G_j$ leaves. Each leaf has~$k$ labels and a zero option. The directions belonging to a cell have total mass~$m_j=m/G_j$ per sign. We use them on the band~$(r'_j,2r'_j]$ with~$r'_j=m_j/2$. With~$R=R_0$, the requirements on dimension, row count and cutoff are
+\begin{equation}\label{eq:cytree-budget}
+ (k+1)^N\le d,\qquad 4N\le n/2,\qquad r_J'\ge R/n .
+\end{equation}
+Indeed, with~$v=n\delta/L$ and~$a_0=\log(e+v)$, our reductions and~\eqref{eq:mainQ} give
+\begin{equation*}
+ v\ge\max\{\delta,1/(\delta W(u)^2)\}\ge1/W(u),\qquad
+ n\kappa=u v a_0\ge u/W(u)\,.
+\end{equation*}
+Thus~$\log(k+1)\lesssim\log u+a_0$. Using~$N\le2(\delta/\kappa)u^{1/4}$ gives
+\begin{equation*}
+ \frac{N}{n\delta}\le\frac{2u^{1/4}}{n\kappa}\le2W(u)u^{-3/4},\qquad
+ \frac{N\log(k+1)}{L}\lesssim \frac{u^{1/4}v(\log u+a_0)}{n\kappa}
+ \lesssim u^{-3/4}(1+\log u)\,.
+\end{equation*}
+Since~$\Lambda\le2$ below, $R_0\le 8b_1$. Also~$\log d/L\ge\log2/(1+\log2)$. For fixed~$c_0$ take~$u_0$ large enough that the ratios are at most~$\min\{1/8,b_1c_0/(4R_0)\}$ and~$\log d/L$, respectively. The first bound gives both~$4N\le n/2$ and~$r'_J=b_1c_0\delta/(4N)\ge R_0/n$. The second gives the dimension bound in~\eqref{eq:cytree-budget}.
+
+Index coordinates by~$z\in\{0,1,\ldots,k\}^N$, duplicating coordinates as needed. For each leaf~$\ell$ and~$1\le h\le k$ use the directions
+\begin{equation*}
+ v_{\ell h}(z)=\ind_{\{z_\ell=h\}},\qquad
+ c(z)=1-\frac{\varepsilon}{Nk}\#\{\ell:z_\ell\ne0\}\,.
+\end{equation*}
+Give the pair~$\pm v_{\ell h}$ total mass~$2m/(Nk)$ and the common pair~$\pm c$ total mass~$b_1$, equally divided between signs. The zero string gives~$\|c\|=1$ since~$1-\varepsilon/k\le c(z)\le1$. For a string with~$a'$ nonzero labels the absolute first moment is~$b_1c(z)+2ma'/(Nk)=b_1$, and~$\Lambda=1+\varepsilon\le\lambda$.
+
+Each cell includes all labels on its leaves. For each sign the mass of its band is~$\int_{r'_j}^{2r'_j}m_jr^{-2}\,dr=1$. Assign the two signs to separate independent rows, each with exactly one point. Cells on the same level use disjoint sets of labels. Distinct levels use disjoint bands, with the lowest band open at~$r'_J$ even if~$r'_J=r_0$. Given the leaf, a coordinate is nonzero for at most one of its~$k$ equally likely labels. Since the radius is at most~$2r'_j$, the two tail constants in original units are bounded by
+\begin{equation*}
+ 2nr'_j=nm_j\le(b_1c_0/2)n\kappa\le H,\qquad nm_j/k\le b_1c_0/2\,.
+\end{equation*}
+This uses~$2\sum_{j=0}^J G_j=4N-2P\le n/2$ rows. Divide the residual measure of mass at most~$n/4$ equally among the remaining~$n'=n-4N+2P$ rows. Each receives mass at most~$1/2$. Its radial and marginal coefficients are at most~$2b_1(1+\varepsilon)$ and~$2b_1$, respectively, admissible since~$H\ge n\kappa\ge u/W(u)$ is large.
+
+\subsubsection{A rectangle that selects disjoint cells}
+For the sample and for the stable sum of Poisson jumps write~$X(z)=c(z)C+\sum_{\ell,h}v_{\ell h}(z)Y_{\ell h}$ with signed coefficients. On the Poisson side we use the compensated small jumps of Section~\ref{sec:coupling}. The best leaf value is~$Y_\ell^*=\max(0,\max_hY_{\ell h})$. In each eligible cell we may set all leaf labels to zero for a fixed offset. To compare this offset with the sum of the best leaf values, we will first replace~$c(z)C$ by~$C$. Put
+\begin{equation*}
+ J_1=\lceil\log_2\log J\rceil,\qquad J_2=\lfloor\log_2((\log J)/16)\rfloor,\qquad
+ B_j=m_j\big[(J-j+1)\log2-(\log2-1/2)J_1\big]\,.
+\end{equation*}
+For a cell~$D$ at level~$j=j(D)\le J-J_1$ write~$B_D=B_j$. At each depth in the subtree of~$D$, the radii of the designated positive sample rows sum to at least~$m_j/2$, with mean~$m_j\log2$. The offset uses the lower bound for the first~$J_1$ depths and the mean thereafter. A deficit can arise on the Poisson side when the first~$J_2$ bands of~$D$ contain no positive jump. We have~$J_1-J_2\le5$.
+
+Over pairwise disjoint families~$\mathcal A$ of such cells, including the empty family, set
+\begin{equation*}
+ b(z)=\max_{\mathcal A}\left\{\sum_{D\in\mathcal A}B_D:
+ z_\ell=0\ \text{for all }\ell\in\bigcup_{D\in\mathcal A}D\right\},\qquad
+ T(X)=\max_z\{X(z)+b(z)\}\,.
+\end{equation*}
+The rectangle~$\{T\le t\}$ has upper endpoints~$t-b(z)$, with identical offsets on duplicate coordinates. Temporarily replace~$c(z)C$ by~$C$. At fixed~$\mathcal A$ the covered leaves have label zero and the rest maximize separately. Maximizing over~$\mathcal A$ gives
+\begin{equation}\label{eq:cytree-dp}
+ C+\sum_\ell Y_\ell^*+
+ \max_{\mathcal A}\sum_{D\in\mathcal A}
+                  \Big(B_D-\sum_{\ell\in D}Y_\ell^*\Big),
+\end{equation}
+which is~$1$-Lipschitz in the leaf~$\ell^1$ norm since only unselected leaves contribute. The last term is the gain from selecting cells. After the leaf replacement below, the expected gain is~$O(m)$ for the sample and at least~$c_1'mJ_1$ for the Poisson process.
+
+Replacing~$c(z)C$ by~$C$ changes the maximum by at most~$\varepsilon|C|/k$. Under either law the probability of any common jump of radius above~$s$ is at most~$b_1/s$. The remaining common sum is symmetric with variance at most~$b_1s$, so~$\PP(|C|>s)\lesssim1/s$ for~$s\ge1$. For~$[0,1]$-valued $1$-Lipschitz tests the error is at most
+\begin{equation*}
+ \E[1\wedge(\varepsilon|C|/k)]\lesssim(\varepsilon/k)\log(ek/\varepsilon)\lesssim m\,.
+\end{equation*}
+Indeed~$k\delta\ge u/W(u)^2$ since~$v\ge1/(\delta W(u)^2)$. For large~$u$, $1/\delta\le k$ and~$\log(ek/\varepsilon)\le1+2\log k+\log(1/c_0)$.
+
+Let~$U_\ell$ sum the radii above~$r'_J$ of points with positive sign at leaf~$\ell$ and put~$U_D=\sum_{\ell\in D}U_\ell$. Since~$\E U_\ell=m_J\int_{r'_J}^\infty dr/r=\infty$, we estimate the difference directly. We replace~$Y_\ell^*$ by~$U_\ell$ in~\eqref{eq:cytree-dp} using
+\begin{equation}\label{eq:cytree-leaf}
+ \sum_\ell\E|Y_\ell^*-U_\ell|\lesssim m .
+\end{equation}
+At each leaf the vector of signed sums at radii~$\le r'_J$ has expected squared Euclidean norm at most~$2m_Jr'_J=m_J^2$ by symmetry of the residual restrictions or the compensated Poisson isometry. Removing it changes the maximum by at most~$m_J$ in expectation. Above~$r'_J$ there are almost surely finitely many points and the radii have no ties. Keep only the largest point, if any. A positive point gives its radius in both statistics. A negative point gives zero in both, since we can choose label zero. Restoring the others changes the difference by at most twice the sum of their radii. The expected absolute change is bounded by
+\begin{equation*}
+ 2\int_{r'_J}^\infty r\cdot\frac{2m_J}{r^2}\cdot\frac{2m_J}{r}\,dr\lesssim m_J\,.
+\end{equation*}
+A restored point of radius~$r$ has a larger point at the same leaf. In~\eqref{eq:acmecke} count such larger points in the remaining process, with mean~$2m_J/r$. For the sample condition on the row supplying the point and sum the other row tails to get the same upper bound. The integral is~$8m_J^2/r'_J=16m_J$. Summing over leaves gives~\eqref{eq:cytree-leaf}.
+
+\subsubsection{Gain for the sample}
+Fix~$D$ at level~$j\le J-J_1$. Count only the positive rows assigned to its subtree. Points from strict ancestors or residual rows landing in~$D$ only increase~$U_D$. At relative depth~$s$ the designated positive radii~$R_E^+$ of the~$2^s$ cells~$E$ lie in~$(m_j2^{-s-1},m_j2^{-s}]$ and each has mean~$m_j2^{-s}\log2$. Use the lower bound~$m_j/2$ per depth for~$0\le s<J_1$ and the mean~$m_j\log2$ thereafter. Thus
+\begin{equation*}
+ B_D=J_1m_j/2+\E Z_D,\qquad
+ Z_D=\sum_{s=J_1}^{J-j}\ \sum_{\substack{E\subseteq D\\ j(E)=j+s}}R_E^+,\qquad
+ U_D\ge J_1m_j/2+Z_D\,.
+\end{equation*}
+In particular~$\E Z_D=(J-j+1-J_1)m_j\log2$. The independent summands of~$Z_D$ have sum of squared ranges~$m_j^2\sum_{s=J_1}^{J-j}2^{-s-2}\le m_j^2 2^{-J_1-1}$. Hoeffding's inequality gives, for~$t>0$,
+\begin{equation*}
+ \PP\{B_D-U_D>tm_j\}\le\PP\{\E Z_D-Z_D>tm_j\}\le e^{-c2^{J_1}t^2}\,.
+\end{equation*}
+On the ancestor chain of a leaf~$\ell$, restricted to~$j(D)\le J-J_1$, a union bound gives
+\begin{equation*}
+ \E\max_{D\ni\ell}\frac{(B_D-U_D)_+}{m_{j(D)}}
+ \le\int_0^\infty\min\{1,(J+1)e^{-c2^{J_1}t^2}\}\,dt\lesssim1
+\end{equation*}
+since~$2^{J_1}\ge\log J$ and we may take~$c=4$. Write~$m_{j(D)}=\sum_{\ell\in D}m_J$. In a disjoint family each leaf contributes to at most one selected cell. Its share of the gain is at most~$m_J$ times the maximum on its chain. Summing over leaves gives
+\begin{equation}\label{eq:cytree-emp}
+ \E\max_{\mathcal A}\sum_{D\in\mathcal A}(B_D-U_D)\lesssim m .
+\end{equation}
+
+\subsubsection{Gain for the Poisson process}
+Fix a leaf. Test its ancestors at levels~$j=0,D_1,2D_1,\ldots$ up to~$J-J_1$, where~$D_1=J_2+\lceil3\log_2 J\rceil+2$. At level~$j$ ask whether its cell~$D$ has no positive point in~$(m_j2^{-J_2},m_jJ^2]$. The intensity of this set is~$2^{J_2}-J^{-2}$, so the test succeeds with probability~$\exp(-2^{J_2}+J^{-2})\ge J^{-1/16}$. Positive points in~$D$ above~$m_j$ also contribute to~$U_D$. Raising the upper endpoint from~$m_j$ to~$m_jJ^2$ reduces the expected number above it from one to~$J^{-2}$. The ratio of the next upper endpoint to the current lower endpoint is~$2^{J_2-D_1}J^2\le1/(4J)$. Hence these tests along one chain are independent. With at least~$cJ/\log J$ tests the probability of no success is at most~$\exp(-cJ^{15/16}/\log J)$.
+
+Let~$F_j$ be the event that level~$j$ is the first success on this chain. It depends only on points above~$m_j2^{-J_2}$. Conditional on~$F_j$, the positive points of~$D$ in~$(r'_J,m_j2^{-J_2}]$ retain their Poisson law. The sum~$S_j$ of their radii has mean and variance
+\begin{equation*}
+ m_j(J-j+1-J_2)\log2,\qquad m_j(m_j2^{-J_2}-r'_J)\le m_j^2 2^{-J_2}\,.
+\end{equation*}
+By Chebyshev's inequality, $\PP(S_j>\E S_j+m_j\mid F_j)\le2^{-J_2}$. Since the~$F_j$ are disjoint, the total probability of this failure at the first success is at most~$2^{-J_2}\sum_j\PP(F_j)\le2^{-J_2}$. Separately, under the unconditional law, the probability that any tested cell on this chain has a positive point above its upper endpoint is at most~$(J+1)J^{-2}$.
+
+Thus with probability~$1-o(1)$ the chain has a first success at some~$j$, its cell contains no positive point above~$m_jJ^2$, and~$S_j\le\E S_j+m_j$. On this event the first~$J_2$ bands of the successful cell have no positive points, $U_D=S_j$ and
+\begin{equation*}
+ B_D-U_D\ge m_j[J_2\log2-(\log2-1/2)J_1-1]\ge c_1m_j J_1\,,
+\end{equation*}
+since~$J_1-J_2\le5$ makes the bracket at least~$J_1/2-5\log2-1$. Keep the inclusion-maximal cells satisfying the last bound. Intersecting cells are nested, so the retained cells are disjoint and cover the same leaves. The probability estimate holds for each fixed leaf. Averaging it over leaves gives~$\E W_0\ge3/4$ for the fraction~$W_0$ covered when~$J$ is large, regardless of dependence between chains. The retained cells have total mass~$m W_0$ per sign. Hence
+\begin{equation}\label{eq:cytree-pois}
+ \max_{\mathcal A}\sum_{D\in\mathcal A}(B_D-U_D)
+ \ge c_1m J_1 W_0 .
+\end{equation}
+
+\subsubsection{Returning to rectangle probabilities}
+After the leaf replacement in~\eqref{eq:cytree-dp}, truncate only the baseline~$C+\sum_\ell U_\ell$, replacing it by~$C+U$, where~$U$ sums the radii of the positive noncommon jumps in~$(r'_J,1]$. Keep all~$U_D$ in the gain. The baseline changes only if some positive noncommon radius exceeds one. Under either law the expected number of such points is~$m\int_1^\infty r^{-2}\,dr=m$, so this event has probability at most~$m$. Integrating against the intensity gives~$\E U=\mu=m\log(1/r'_J)$ and~$\operatorname{Var}(U)\le m(1-r'_J)$, using independence and the sum of row second moments for the sample.
+
+Take~$\phi(s)=1/2+\arctan(s)/\pi$. To compare~$\E\phi(C+U-\mu)$ with~$\E\phi(C)$ we need the linear term~$\E[(U-\mu)\phi'(C)]$. It vanishes for the Poisson process by independence of the common and noncommon points. In the sample write~$C_i,U_i$ for the contributions of row~$i$. Each row has at most one point, so~$C_iU_i=0$ and~$U_i\phi'(C)=U_i\phi'(C-C_i)$. Since~$C-C_i$ is independent of~$U_i$, we obtain
+\begin{equation*}
+ \E[(U-\mu)\phi'(C)]
+ =\sum_i(\E U_i)\E[\phi'(C-C_i)-\phi'(C)]\,.
+\end{equation*}
+Condition on~$C-C_i$ and average over the two signs of~$C_i$. Since~$\phi'$ and~$\phi'''$ are bounded, the absolute value of the expected difference is at most~$C'\E(1\wedge C_i^2)$. This is zero for a designated row and at most
+\begin{equation*}
+ \frac{C'b_1}{n'}\int_{r_0}^\infty(1\wedge r^2)\,\frac{dr}{r^2}\lesssim\frac1n
+\end{equation*}
+for each residual row. Since~$r'_J\ge R/n$, $\mu/n\le m\log(n/R)/n$. Thus the linear term is~$O(m)$. The Taylor remainder has expectation bounded in absolute value by~$\|\phi''\|_\infty\operatorname{Var}(U)/2$. This proves~$|\E\phi(C+U-\mu)-\E\phi(C)|\lesssim m$ at both endpoints.
+
+Only the residual rows of the sample carry the common directions~$\pm c$. Each such row assigns equal mass to the two signs at every radius. The common contributions are independent across rows, so their sum~$C$ is symmetric, with no shift from aggregate centering. Reversing the signs of all common Poisson jumps preserves their law, and the symmetry passes to the compensated limit. Since~$\phi(x)+\phi(-x)=1$, these marginal symmetries give~$\E\phi(C)=1/2$ at both endpoints.
+
+The sample gain contributes at most~$O(m)$ by~\eqref{eq:cytree-emp}. On the Poisson side retain just~$(1\wedge c_1mJ_1)W_0$ of the gain in~\eqref{eq:cytree-pois}. This increment is at most one. By the tail of~$C$ and the variance of~$U$, for a large fixed~$A$ we have
+\begin{equation*}
+ \PP\{|C+U-\mu|>A\}\le1/4,\qquad
+ \E[W_0\ind_{\{|C+U-\mu|\le A\}}]\ge1/2\,.
+\end{equation*}
+Since~$\inf_{[-A,A+1]}\phi'>0$, monotonicity and the baseline estimates give
+\begin{equation*}
+ \E\phi(T(Z)-\mu)-\E\phi(T(S_n)-\mu)
+ \ge c_2(1\wedge mJ_1)-C'm\,.
+\end{equation*}
+The constants are uniform once~$\log(1/c_0)/k\le1$ in the common-direction estimate. First choose~$c_0$ so small that~$C'm\le C'b_1c_0/2\le c_2/2$, which suffices when~$mJ_1\ge1$. Then take~$u_0$ large enough to ensure~$\log(1/c_0)/k\le1$ and~$C'/J_1\le c_2/2$, which covers~$mJ_1<1$. Since~$J\asymp\log u$ and~$J_1\asymp W(u)$, the difference is at least~$c_3(1\wedge\delta W(u))$.
+
+For the original statistic~$T$ the absolute difference of the two expectations is at most~$\D$. Indeed, integrate the difference of the two upper tail probabilities at~$t$ against~$\phi'(t-\mu)\,dt$. This weight has integral one, and~$\{T\le t\}$ is a rectangle for every~$t$. This proves~\eqref{eq:cytree-result}.
+
+For~$0<u<u_0$, $\min(B,\delta W(u))\le W(u_0)\min(B,\delta)$, so~\eqref{eq:lowcauchy} suffices. For~$u\ge u_0$ use~\eqref{eq:cytree-result}. Taking the larger of the resulting bound and that of Lemma~\ref{lem:iid-baseline} gives
+\begin{equation}\label{eq:cycut-lower}
+ \D\gtrsim1\wedge[I_1+\min(B,\delta W(u))],
+\end{equation}
+where at~$\delta=0$ we take the minimum to be zero and use the lemma alone.
+
+\subsection{Two positive insertions}\label{sec:cygate}
+Let~$\delta>0$ and~$u<1$. We first show that~$B\lesssim\delta$ in every dimension. For~$d\ge H^6$ we prove
+\begin{equation}\label{eq:cygate-main}
+ \displaystyle
+ \D\gtrsim 1\wedge\{I_1+B[1+\log_+(\delta/B)]\}.
+\end{equation}
+
+\subsubsection{Parameters}
+Put~$v_0=n\delta/L$, so~$B/\delta=m_*/[v_0\log(e+m_*)]$. If~$H/n\ge\delta$, then~$u<1$ gives~$\log(e+v_0)>L$, hence~$v_0>e(d-1)$, while~$m_*\lesssim d$ by~\eqref{eq:parameters}. Otherwise~$m_*\asymp H$ and
+\begin{equation*}
+ H<v_0\log(e+v_0),\qquad
+ \frac B\delta\lesssim\frac{H}{v_0\log(e+H)}\lesssim1\,.
+\end{equation*}
+Use~$H\le v_0$ or, for~$H>v_0$, compare the logarithms. Hence~$B\lesssim\delta$ and~\eqref{eq:lowcauchy} gives~$\D\gtrsim B$ for every~$d$. For~$H\ge n$ we have~$n\le B_0d$, so~$B=L/\log(e+n)\gtrsim1$ suffices.
+
+Assume~$H<n$. We seek~$\rho(1+\log_+ z)$ with~$z=\delta/\rho$, using~$(\rho,M)=(B,H)$ here and~$(H_d/n,H_d)$ with~$H_d=H\wedge\sqrt d$ in the binary construction. Since~$m_*\asymp H$ and~$\log(e+H)\lesssim L$ by~\eqref{eq:parameters}, both choices give~$\rho\lesssim B$ and~$n\rho/L\lesssim M$. Bounded~$z$ is covered by~$B$. For large~$z>M^2$,
+\begin{equation*}
+ \frac{\rho(1+\log z)}{\sqrt{L/n}}
+ =\sqrt{\frac{n\rho\delta}{zL}}\,(1+\log z)
+ \lesssim\sqrt{\frac Mz}\,(1+\log z)\le z^{-1/4}(1+\log z)\lesssim1\,.
+\end{equation*}
+Apply~\eqref{eq:low8} with the cap at one. We need the constructions only for large~$z$ with~$z\le M^2$, which also forces~$M$ large. For fixed~$d$, $M$ is bounded by~$B_0d$ in either case. The thresholds for the constructions below are independent of~$d$.
+
+\subsubsection{Splitting two bands}
+We compare the effect of the smaller jump on the maximum with and without the larger one. In each construction we exhibit an event on which the smaller jump alone leaves the maximum unchanged. Use~$N$ pairs of rows in each of~$G$ groups, with~$2GN\le n/2$, $\Lambda\le1+\delta$ and~$GNb\lesssim\delta$. For each pair take positive restrictions~$\xi,\zeta$ with density~$br^{-2}$ and uniform labels on lists of~$m$ indicator directions on the respective bands
+\begin{equation*}
+ (R,2R]\quad\text{and}\quad(C_0b,R/8]\,,\qquad r_0<b,\quad 8C_0b<R\le1\,.
+\end{equation*}
+Each label has mass~$b/m$ per sign. Distinct pairs use distinct marks. Within a pair one list may serve on both disjoint bands. Since the bands are disjoint, their combined radial density is bounded by~$br^{-2}$ even before splitting. Each coordinate meets at most two supports per list. This gives radial and coordinate tail constants at most~$nb,2nb/m$ in original units.
+
+Split one pair at a time from~$(\operatorname{Ber}(\xi+\zeta),\delta_0)$ into independent rows of laws~$\operatorname{Ber}(\xi),\operatorname{Ber}(\zeta)$. The combined mass is~$b/(2R)+1/C_0-8b/R<1/2$ for large~$C_0$. Divide the residual measure equally over~$n-2GN$ rows as in Section~\ref{sec:inidlow}. Their tail constants are at most~$2b_1\Lambda,2b_1$, admissible for large~$H$.
+
+Fix one maximum~$T$ of coordinates with offsets throughout the comparison. For insertions~$y,w$ of radii~$r,s$ in the respective bands, $s<r$, so the sum in the interval criterion of Section~\ref{sec:inidlow} is
+\begin{equation*}
+ Q=GN\int\xi(dy)\int s\,\zeta(dw)
+ =GN\,\frac b{2R}\,b\log\frac{R}{8C_0b}\lesssim GNb\lesssim1\,.
+\end{equation*}
+For the background~$X$ with the current pair deleted, one interval~$J$ of bounded length contains~$[T(X),T(X)+3]$ with probability at least~$15/16$ at each replacement. On this event all four maxima lie in~$J$ since both insertions are positive and~$r+s\le3R\le3$.
+
+Suppose~$\PP\{\Delta_y\Delta_w T(X)\ge3s/4\}\ge15/16$ for each pair and each fixed~$y,w$. Both events hold with probability at least~$7/8$ for that comparison. Take the probability before splitting minus that after splitting. For~$F_t=\ind_{\{T\le t\}}$, on the joint event~$-\int_J\Delta_y\Delta_w F_t(X)\,dt=\Delta_y\Delta_w T(X)$, while the absolute integral is always at most~$2s$. Hence
+\begin{equation*}
+ -\int_J\E\Delta_y\Delta_w F_t(X)\,dt
+ \ge (7/8)(3s/4)-(1/8)2s=13s/32\,.
+\end{equation*}
+Integrate against~$\xi,\zeta$ and telescope over the pairs. Both arrays have the same target and~$\{T\le t\}$ is a rectangle, so~$2|J|\D\ge13Q/32$.
+
+\paragraph{Fluctuations.}
+In the full array before deletion take~$O(m^3)$ subsets of direction labels, each including both signs of every selected label. For~$t>0$ suppose each has angular mass at most~$Ct/\sqrt m$ and their union has mass at most~$\epsilon t$. A radius above~$\tau=t/1024$ in this union occurs with probability at most~$1024\epsilon$. For each subset let~$Z_l$ be the signed radius contributed by row~$l$ up to~$\tau$. Put~$Y=\sum_l Z_l$ and~$a'=256(\log m)/t$. Independence and~$\log x\le x-1$ give
+\begin{equation*}
+ \log\E e^{\pm a'Y}\le\sum_l\E(e^{\pm a'Z_l}-1)
+ \le\frac{Ct}{\sqrt m}\int_0^\tau\frac{\cosh(a'r)-1}{r^2}\,dr
+ \le\frac{Ct}{\sqrt m}\frac{\cosh(a'\tau)-1}{\tau}=O(m^{-1/4})\,.
+\end{equation*}
+Before deletion, summing over the designated and residual rows restores equal radial measures for the two signs of each label, even when the two disjoint bands use the same list. The integrand is increasing by its power series and~$a'\tau=(\log m)/4$. At~$t/32$ each exponential tail bound is~$m^{-8}e^{O(m^{-1/4})}$. Sum both bounds over the subsets and include the probability of a jump above~$\tau$ in their union. Conditioning the unsplit pair to vanish as in Section~\ref{sec:inidlow} gives a total failure probability at most~$2(1024\epsilon+O(m^{-5}))$. Thus for small fixed~$\epsilon$ and large~$m$ all these background sums have modulus at most~$t/32$ except with probability at most~$1/32$.
+
+\subsubsection{Pairs of labels}
+For~\eqref{eq:cygate-main} take~$d\ge H^6$ and~$z_*=\delta/B$. Put
+\begin{equation*}
+ G=\max\left(1,\left\lfloor\frac{L}{12\log(e+H)}\right\rfloor\right),\quad
+ N=\lfloor z_*\rfloor,\quad m=\lceil H\rceil,\quad R=\delta/G,\quad b=cH/n\,.
+\end{equation*}
+Here~$G\asymp L/\log(e+H)$ and~$N\asymp n\delta\log(e+H)/(HL)$, so~$GN\asymp n\delta/H$. In particular~$2GN/n\lesssim1/H$. Each group offers a choice of~$(i,S)$ with~$0\le i\le N$ and~$S$ a two-element subset of~$\{1,\ldots,m\}$. Since~$z_*\le H^2$, there are at most~$(H^2+1)(H+1)^2/2\le H^5$ choices per group for large~$H$. For~$G=1$ use~$d\ge H^6$. For~$G>1$ use~$5G\log H\le5L/12\le\log d$. Thus
+\begin{equation}\label{eq:cygate-bud}
+ \left[(N+1)\binom m2\right]^G\le d,\qquad 2GN\le n/2,\qquad
+ Gb\asymp cB,\quad Nb/R\asymp c,\quad R/b\asymp z_*/c .
+\end{equation}
+
+\subsubsection{Directions and row laws}
+Index coordinates by all tuples of local choices, copying offsets on duplicates. Put
+\begin{equation*}
+ v_{gih}((i_1,S_1),\ldots,(i_G,S_G))=\ind_{\{i_g=i,\ h\in S_g\}}\,.
+\end{equation*}
+For each~$g,i,h$, including~$i=0$, put mass~$b/m$ on each sign of~$v_{gih}$. Split mass~$b_1-4Gb/m$ equally between~$\pm\ind$. Each coordinate meets two labels per group, so its absolute first moment is~$b_1$. Since~$GNb\asymp c\delta$ by~\eqref{eq:cygate-bud}, small~$c$ ensures nonnegative common mass and
+\begin{equation*}
+ b_1\Lambda=b_1-4Gb/m+2G(N+1)b\le b_1(1+\delta)\,.
+\end{equation*}
+For~$1\le i\le N$ use~$v_{gih}$ on both bands, leaving index zero in the residual measure. Fix~$c$ small, then~$C_0$ large. By~\eqref{eq:cygate-bud} and~$z_*\le H^2$, for large~$z_*$ we have~$nb=cH>R_0$ and~$\log(R/(8C_0b))\asymp\log z_*$. Also~$nb\le H$ and~$2nb/m\le2c$, giving~\eqref{eq:mainweak}.
+
+Penalize each local choice except~$(0,\{1,2\})$ by~$R/2$. Subtracting the sum of penalties from each coordinate allows separate maximization in each group. With common coefficient~$C$ and signed coefficients~$Y_{gih}$ this gives
+\begin{equation*}
+ T(X)=C+\sum_g\max_{(i,S)}
+ \left\{\sum_{h\in S}Y_{gih}-\frac R2\ind_{\{(i,S)\ne(0,\{1,2\})\}}\right\}\,.
+\end{equation*}
+Fix~$y=r v_{gih}$ and~$w=s v_{gik}$ with~$i\ge1$. With probability at least~$15/16$,
+\begin{equation}\label{eq:cygate-good}
+ \max_{i',l}|Y_{gi'l}|\le R/32,\qquad
+ \max_l|Y_{gil}|\le s/8\,.
+\end{equation}
+Indeed, at~$t=R$ use all~$(N+1)m=O(m^3)$ coefficients of group~$g$, each of mass~$2b/m$, with union mass~$2(N+1)b\lesssim cR$. At~$t=s$ use just index~$i$, of total mass~$2b\le2s/C_0$. The individual masses are~$O(t/\sqrt m)$ in both applications. For small~$c$ and large~$C_0$, each failure probability is at most~$1/32$.
+
+On~\eqref{eq:cygate-good} the unpenalized choice scores at least~$-R/16$. Even after~$w$ alone each penalized score is at most~$R/16+s-R/2<-R/16$. After~$y$ alone any choice using~$i$ and containing~$h$ scores at least~$r-R/2-R/16>R/16$, so every winner has this form. Keep~$h$ and include~$k$ if absent, losing at most~$2s/8$ in background and nothing if~$k=h$. Thus~$\Delta_y\Delta_w T(X)=T(X+y+w)-T(X+y)\ge3s/4$. By~\eqref{eq:cygate-bud}, $\D\gtrsim Q\asymp(Gb)(Nb/R)\log z_*\gtrsim B\log z_*$. This proves~\eqref{eq:cygate-main} with the preceding reductions and the identical-row bound.
+
+\subsection{A binary construction in smaller dimensions}\label{sec:cynewcode}
+The condition~$d\ge H^6$ leaves room for the labels in~\eqref{eq:cygate-bud}. To use fewer coordinates we let the larger jump prescribe half the bits of a string and the smaller jump prescribe the other half. A single coordinate then receives both increments. The bound, including the reductions in Section~\ref{sec:cygate}, holds in every dimension. For~$\delta>0$, $u<1$ and~$H_d=H\wedge\sqrt d$ we prove
+\begin{equation}\label{eq:cynewcode-main}
+ \displaystyle
+ \D\gtrsim 1\wedge\left\{I_1+B+
+ \frac{H_d}{n}\left[1+\log_+\!\left(\frac{n\delta}{H_d}\right)\right]\right\}.
+\end{equation}
+
+\subsubsection{Choice of coordinates}
+For~$H\ge n$ use~$1\lesssim B\lesssim\delta$ and~\eqref{eq:lowcauchy}. By Section~\ref{sec:cygate} with~$(\rho,M)=(H_d/n,H_d)$, we may assume~$H<n$ with~$H_d$ and~$v_2=n\delta/H_d$ large and~$v_2\le H_d^2$. Let~$m=2^k$ be the largest power of two at most~$H_d/2$. For small fixed~$c$ put
+\begin{equation*}
+ N=\lfloor v_2^{1/512}\rfloor,\qquad b=cm/n,\qquad R=Nm/n\,.
+\end{equation*}
+Since~$H_d/4<m\le H_d/2$, we have~$N\le(4m)^{1/256}$, $R/\delta=(m/H_d)N/v_2$ and~$2N/n=2R/m$. Together with~$\log N\ge(\log v_2)/512-\log2$ this gives
+\begin{equation*}
+ m^2+1\le d,\qquad N\le m^{1/100},\qquad 2N\le n/2,\qquad R\le\delta,\qquad \log N\asymp\log v_2\,.
+\end{equation*}
+
+Use all binary strings of length~$2k$ and one extra coordinate~$\star$. Extend every direction to dimension~$d$ by copying its~$\star$ component. We want the supports of the two insertions at a given index to meet in a single string. To control the second maximum in~\eqref{eq:cynewcode-good}, the support of the larger insertion should meet only a small fraction of the supports at each other index.
+
+Choose~$N$ sets~$A_i$ of~$k$ positions with~$k/4\le|A_i\cap A_j|\le3k/4$ for~$i\ne j$. Partition the positions into~$k$ pairs and choose one position uniformly in each, independently across pairs and sets. For any two sets the number of coincident choices counts their intersection. Hoeffding's inequality at deviation~$k/4$ and a union bound give
+\begin{equation*}
+ |A_i\cap A_j|\sim\operatorname{Bin}(k,1/2),\qquad
+ \PP\{\text{some pair fails}\}\le2N^2e^{-k/8}<1\,.
+\end{equation*}
+Here~$N^2e^{-k/8}\le\exp[(2\log 2/100-1/8)k]$ tends to zero. Fix one such family of sets. For~$h,l\in\{0,1\}^k$ define sets of strings by
+\begin{equation*}
+ U_{ih}=\{z:z|_{A_i}=h\},\qquad V_{il}=\{z:z|_{A_i^c}=l\}\,.
+\end{equation*}
+The two insertions at index~$i$ meet at the unique string in~$U_{ih}\cap V_{il}$. For~$j\ne i$, membership in~$U_{ih}$ fixes at least~$k/4$ bits on each of~$A_j$ and~$A_j^c$, so
+\begin{equation*}
+ \#\{h':U_{ih}\cap U_{jh'}\ne\varnothing\}\vee
+ \#\{l':U_{ih}\cap V_{jl'}\ne\varnothing\}\le m^{3/4}\,.
+\end{equation*}
+
+\subsubsection{Two allocations of the same measure}
+Put mass~$b/m$ on each sign of~$\ind_{U_{ih}}$ and of~$\ind_{V_{il}}$. Give the pairs~$\pm\ind_{\{\star\}}$ and~$\pm\ind$ total masses~$4Nb/m$ and~$b_1-4Nb/m$, respectively, equally divided between signs. The first indicator extends to one on every copy of~$\star$. For each~$i$ a string belongs to one~$U_{ih}$ and one~$V_{il}$, so all coordinates receive noncommon mass~$4Nb/m$. Thus for small~$c$,
+\begin{equation*}
+ \int|\theta_j|\,d\sigma=b_1,\qquad
+ \sigma(\mathbb S_\infty)=b_1+4Nb\le b_1(1+\delta),\qquad Nb=cR\le c\delta\,.
+\end{equation*}
+Use Section~\ref{sec:cygate} with~$G=1$, the indicators of~$U_{ih}$ on the upper band and those of~$V_{il}$ on the lower band. Fix~$c$ small, then~$C_0$ large and finally~$H_d,v_2$ sufficiently large. We have~$r_0<b$ and~$\log(R/(8C_0b))=\log(N/(8C_0c))\asymp\log v_2$. The designated row bounds are~$nb=cm\le H$ and~$nb/m=c$ since each string meets just one support per list.
+
+\subsubsection{The unpenalized coordinate}
+Write the background as~$X=C\ind+Y$ with common coefficient~$C$. For fixed~$y=r\ind_{U_{ih}}$ and~$w=s\ind_{V_{il}}$, with probability at least~$15/16$,
+\begin{equation}\label{eq:cynewcode-good}
+ \|Y\|\le R/32,\qquad
+ \max_{j\in U_{ih}}|Y_j|\le s/32\,.
+\end{equation}
+Apply the fluctuation estimate of Section~\ref{sec:cygate} at~$t=R,s$, each time with failure probability at most~$1/32$. The copies of~$\star$ add no new sums. Each of the~$m^2+1$ sums has angular mass~$4Nb/m\lesssim t/\sqrt m$ since~$N\le m^{1/100}$ and~$b\le t$. At~$t=R$ their union has mass~$4Nb(1+1/m)\le8cR$.
+
+At~$t=s$ restrict to~$U_{ih}$. It meets one~$U$ and all~$m$ sets~$V$ at index~$i$ and at most~$m^{3/4}$ of each kind at every other index. This bounds the union mass by
+\begin{equation*}
+ \frac{2b}{m}\big(1+m+2(N-1)m^{3/4}\big)\lesssim b\le s/C_0\,.
+\end{equation*}
+Use~$T(x)=\max\{x_\star,\max_{j\ne\star}(x_j-R/2)\}$, penalizing even the copies of~$\star$. On~\eqref{eq:cynewcode-good} the original~$\star$ wins before insertion and after~$w$ alone, since~$R/32+s-R/2<-R/32$. After~$y$ every string in~$U_{ih}$ scores at least~$r-R/2-R/32>R/32$ above~$C$, so every winner lies there. Moving to~$U_{ih}\cap V_{il}$ preserves the larger increment and loses at most~$2s/32$ in background. Thus~$\Delta_y\Delta_w T(X)\ge15s/16$ and~$\D\gtrsim Q\asymp(Nb/R)b\log v_2\gtrsim(H_d/n)\log v_2$. Together with the bounds for~$B$ and~$I_1$ this proves~\eqref{eq:cynewcode-main}.
+
+\paragraph{Conclusion of the Cauchy lower bound.}
+For~$\delta=0$ we have~$B_1=0$ and use Lemma~\ref{lem:iid-baseline}. For~$\delta>0$ and~$u\ge1$ the minimum in~\eqref{eq:cycut-lower} is exactly~$B_1$. Suppose~$\delta>0$ and~$u<1$. We claim that for~$d\ge H^2$,
+\begin{equation}\label{eq:cynewcode-full}
+ \D\gtrsim 1\wedge\{I_1+B[1+\log_+(\delta/B)]\}.
+\end{equation}
+For~$H\ge n$ the bound~$1\lesssim B\lesssim\delta$ and~\eqref{eq:lowcauchy} suffice in every dimension. For~$d\ge H^6$ use~\eqref{eq:cygate-main}. If~$d<H^6$ and~$H$ is bounded, then~$B\asymp1/n$ and~$B[1+\log_+(\delta/B)]\lesssim\log(en)/n\lesssim I_1$.
+
+It remains to consider large~$H<n$ with~$H/B_0\le d<H^6$. Here~$L\asymp\log(e+H)$ and~$B\asymp H/n$. At and above~$d=H^2$ we have~$H_d=H$ and~$v_2\asymp\delta/B$, so~\eqref{eq:cynewcode-main} gives~\eqref{eq:cynewcode-full}. For~$d<H^2$ put~$r=\sqrt d/H$. Then~$v_2\asymp(\delta/B)/r$ and~$|\log_+v_2-\log_+(\delta/B)|\le C+\log(1/r)$. Since~$r\log(1/r)\le1/e$,
+\begin{equation*}
+ B+\frac{\sqrt d}n[1+\log_+(n\delta/\sqrt d)]
+ \asymp B[1+r\log_+(\delta/B)]\,.
+\end{equation*}
+Thus~\eqref{eq:cynewcode-main} gives the factor~$\sqrt d/H$ on the logarithm below~$d=H^2$. Together with~\eqref{eq:cynewcode-full} this completes the proof of Lemma~\ref{lem:allocation-lower} at~$\alpha=1$ and supplies the lower bound in~\eqref{eq:mainrate} used in Section~\ref{sec:closing}.
+

@@ -1,0 +1,123 @@
+% !TeX program = pdflatex
+% Run pdfLaTeX until cross-references are stable.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm,top=23mm,bottom=24mm,headheight=14pt,headsep=6mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,bm,xcolor}
+% Layout uses Latin Modern with the standard pdfLaTeX spacing.
+\definecolor{ink}{RGB}{20,66,96}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true,bookmarksopen=false,bookmarksdepth=3]{hyperref}
+\hypersetup{
+  pdftitle={Sharp high-dimensional stable approximation on rectangles},
+  pdfauthor={},
+  pdfsubject={Research draft for independent review, version 1.1, December 2026},
+  pdfkeywords={stable laws, rectangle distance, Poisson approximation, anti-concentration}
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{math-unicode.tex}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\rho_{\mathcal R}}
+\newcommand{\D}{\mathcal D}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-3.1ex plus -.6ex minus -.2ex}{1.5ex plus .2ex}{\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.5ex plus -.6ex minus -.2ex}{1.1ex plus .2ex}{\normalsize\bfseries\raggedright}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}{-2ex plus -.4ex minus -.2ex}{.8ex plus .15ex}{\normalsize\itshape\raggedright}}
+% On a page crossing a section boundary use the short title.
+\newmarks\SectionRunID
+\def\paperhead{%
+  \edef\firstid{\topmarks\SectionRunID}%
+  \edef\lastid{\botmarks\SectionRunID}%
+  \ifx\firstid\lastid\leftmark\else Stable approximation on rectangles\fi}
+\def\ps@paper{\let\@mkboth\markboth
+\def\sectionmark##1{\marks\SectionRunID{\thesection}\markboth{\thesection\enspace ##1}{}}
+\def\subsectionmark##1{}
+\def\@oddhead{\normalfont\small\itshape\paperhead\hfil\normalfont\small\thepage}
+\let\@evenhead\@oddhead\let\@oddfoot\@empty\let\@evenfoot\@empty}
+\let\COriginalBibliography\thebibliography
+\def\thebibliography#1{\COriginalBibliography{#1}\marks\SectionRunID{R}\markboth{\refname}{\refname}}
+\makeatother
+\pagestyle{paper}
+% The first-page disclosure is typeset independently of the text block.
+\definecolor{notetitle}{RGB}{23,62,82}
+\definecolor{notebody}{RGB}{24,43,53}
+\definecolor{noterule}{RGB}{101,132,147}
+\AddToHookNext{shipout/background}{%
+  \put(23mm,-19.2bp){\makebox[\textwidth][l]{%
+    \color{notetitle}\sffamily
+    {\fontsize{10.25bp}{12bp}\selectfont\bfseries Statement on AI use}%
+    \hfill
+    {\fontsize{9.25bp}{11bp}\selectfont
+     Draft for independent review\enspace\textperiodcentered\enspace
+     Version 1.1\enspace\textperiodcentered\enspace December 2026}}}%
+  \put(23mm,-32.7bp){\color{notebody}\sffamily\fontsize{9.65bp}{11.65bp}\selectfont
+    I proposed the main mathematical ideas and guided the development of the proofs.}%
+  \put(23mm,-44.35bp){\color{notebody}\sffamily\fontsize{9.65bp}{11.65bp}\selectfont
+    Generative AI carried out the detailed derivations and drafted the manuscript.}%
+  \put(23mm,-51.865bp){\color{noterule}\rule{\textwidth}{0.53bp}}%
+}
+
+\begin{document}
+\lefthyphenmin=2
+\righthyphenmin=3
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\vphantom{Sgh}%
+ \raisebox{-0.633bp}[0pt][0pt]{\fontsize{15.5bp}{19bp}\selectfont
+   \spaceskip=.35em Sharp high-dimensional stable approximation on rectangles}\par}
+\end{center}
+
+\begin{abstract}
+For~$n,d\ge2$ we approximate normalized sums of~$n$ independent random vectors in~$\R^d$ by symmetric $\alpha$-stable laws with unit marginal scales, $0<\alpha<2$.
+We obtain matching bounds for the worst error on axis-parallel rectangles over targets and summands subject to a spectral mass bound and weak~$L^\alpha$ bounds on the coordinates and maximum norm of each summand.
+On dyadic annuli of radii~$r\ge R_0$ we allow the average law to differ from the target's L\'evy measure by at most~$K(R_0/r)^p$ against rescaled tests of unit $s$-H\"older norm, where~$p>\alpha$, $0<s\le1$ and~$R_0$ depends on the target.
+For~$K>0$ the supremum is unchanged if each summand takes only countably many values, even at each fixed admissible target.
+
+With exact average tails~$(K=0)$ and minimal spectral mass, the worst error vanishes uniformly in dimension for fixed~$\alpha<1$.
+For fixed~$1\le\alpha<2$ its order is~$1\wedge\sqrt{n^{1-2/\alpha}\log(ed)}$.
+At~$\alpha=1/2$, changing only signs can separate the laws of the maxima of the normalized sums by order~$n^{-1}[1+\log\min\{n,\log(ed)\}]$ in Kolmogorov distance, with the same average law and a common joint law of the absolute coordinates.
+
+A Poisson interpolation cancels first differences and leaves two insertions from the same summand.
+Expanding a rectangle by~$h$ increases its stable probability by at most~$C_\alpha h$ times the probability of its complement, even for singular targets.
+\par\smallskip
+\noindent\textit{Keywords.}\enspace Stable laws, rectangle distance, Poisson approximation, anti-concentration.
+\par\noindent\textit{2020 Mathematics Subject Classification.}\enspace Primary 60F05. Secondary 60E07, 60E15.
+\end{abstract}
+
+\input{sections/01-problem-and-results.tex}
+\input{sections/02-rate-proof.tex}
+\input{sections/03-anti-concentration.tex}
+\input{sections/04-coupling.tex}
+\input{sections/05-lower-bounds.tex}
+\input{sections/06-cauchy-lower-bounds.tex}
+\input{sections/07-uncentered-sums.tex}
+\input{sections/08-truncated-smoothing.tex}
+\input{sections/09-dyadic-replacement.tex}
+\input{sections/10-centered-point-process.tex}
+\input{sections/11-large-jump-weights.tex}
+\input{sections/12-centered-comparison.tex}
+\input{sections/13-cauchy-minimal-mass.tex}
+\input{sections/14-cauchy-jumps.tex}
+\input{sections/15-boundary-counts.tex}
+\input{sections/16-return-to-summands.tex}
+\input{sections/17-local-truncation.tex}
+\input{sections/18-low-dimensional-cauchy.tex}
+\input{sections/19-sharp-cauchy-bound.tex}
+\input{references.tex}
+
+\end{document}

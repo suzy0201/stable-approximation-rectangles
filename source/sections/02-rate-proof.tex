@@ -1,0 +1,127 @@
+\section{Proof of the rate theorem}\label{sec:closing}
+
+Fix the parameters of Theorem~\ref{th:rate} as in~\eqref{eq:parameters} and use the centering in~\eqref{eq:maincenter}.
+For each lower bound we may choose a target and its rows.
+The upper bounds must hold uniformly over all targets with~$\Lambda\le\lambda$ and independent rows satisfying~\eqref{eq:mainweak} and~\eqref{eq:mainann} for that target.
+
+\subsection{Lower bounds for all indices and the upper bound for \texorpdfstring{$\alpha\ne1$}{alpha unequal to one}}
+
+Lemma~\ref{lem:iid-baseline} gives~$\D\gtrsim I_\alpha$ with identically distributed summands. For~$\alpha\ne1$, Lemma~\ref{lem:allocation-lower} gives~$\D\gtrsim1\wedge B_\alpha$, in some ranges by the first bound alone. At~$\alpha=1/2$ the sign example~\eqref{eq:low13} supplies the first term of~$B_{1/2}$ for all admissible~$(\lambda,H,K)$, even when~$\delta=0$.
+Indeed, the example has actual mass~$\Lambda=1$, hence the same~$R_0$ for every~$\lambda$, and satisfies the exact average tail condition with row tail constant~$b_{1/2}$.\par
+We use only the separation lower bound in~\eqref{eq:low13}. The matching upper bound for the maxima in Section~\ref{sec:main} follows from the theorem.
+
+At~$\alpha=1$, Lemma~\ref{lem:iid-baseline} supplies~$I_1$ in~\eqref{eq:cycut-lower} and settles the lower bound at~$\delta=0$, where~$B_1=0$.
+For~$\delta>0$ take~$u$ from~\eqref{eq:mainQ}.
+If~$1\le u<u_0$, with~$u_0$ as in~\eqref{eq:cytree-result}, then~$B_1\le W(u_0)\min\{\delta,B\}$, so~\eqref{eq:lowcauchy} suffices.
+For~$u\ge u_0$ the nested partitions in~\eqref{eq:cytree-result} give~$\D\gtrsim1\wedge[\delta W(u)]$, and~$B_1\le\delta W(u)$.
+
+For~$\delta>0$ and~$u<1$, \eqref{eq:cynewcode-full} gives the lower bound when~$d\ge H^2$. The construction in~\eqref{eq:cygate-main} uses~$d\ge H^6$ to fit the labels in~\eqref{eq:cygate-bud}. The bound~\eqref{eq:cynewcode-main} holds in every dimension. After the reductions in Section~\ref{sec:cynewcode} the binary construction is needed only when both $H_d=H\wedge\sqrt d$ and $n\delta/H_d$ are large and $n\delta/H_d\le H_d^2$.
+
+Still with~$\delta>0$ and~$u<1$, suppose~$d<H^2$.
+For~$H\ge n$, we have~$1\lesssim B\lesssim\delta$ by the parameter estimates in Section~\ref{sec:cygate}, so~\eqref{eq:lowcauchy} gives a constant lower bound.
+For bounded~$H$ the dimension is bounded as well, so~$B\asymp1/n$ and~$B_1\lesssim\log(en)/n\lesssim I_1$ by~\eqref{eq:maincent}.
+
+It remains to consider large~$H<n$. Then~$H/B_0\le d<H^2$ gives~$L\asymp\log(e+H)$ and~$B\asymp H/n$.
+Put~$r=\sqrt d/H<1$. In~\eqref{eq:cynewcode-main} we have~$H_d=\sqrt d$, so~$H_d/n\asymp rB$. Hence
+\[
+ \big|\log_+(n\delta/H_d)-\log_+(\delta/B)\big|\le C+\log(1/r).
+\]
+Multiplying by~$rB$ makes the error~$O(B)$ since~$r\log(1/r)\le1/e$.
+Thus the sum of~$B$ and the term with coefficient~$H_d/n$ in~\eqref{eq:cynewcode-main} is comparable to~$B[1+r\log_+(\delta/B)]=B_1$.
+
+The arrays and targets for the two lower bounds may differ. Taking the larger bound gives
+\begin{equation*}
+ \D\gtrsim I_\alpha\vee(1\wedge B_\alpha)
+ \ge \tfrac12[1\wedge(I_\alpha+B_\alpha)]\,.
+\end{equation*}
+
+For the upper bound with~$\alpha\ne1$, fix any admissible array and target.
+Since~$\dist(S_n,Z)\le1$, we may assume~$I_\alpha+B_\alpha$ small.
+For~$0<\alpha<1/2$, the direct bound~\eqref{eq:rawrough} uses~$U_\alpha=2/n+\delta\kappa$.
+Now~$I_\alpha\ge1/n$ and~$B_\alpha=\delta\kappa$, so~$U_\alpha\le2I_\alpha+B_\alpha$.
+
+For~$1/2\le\alpha<1$ use Lemma~\ref{lem:uncentered-rectangles}, which includes the exceptional case~\eqref{eq:mainspecial}. Sometimes the direct comparison~\eqref{eq:rawrough} still suffices. For example, if~$1/2<\alpha<1$ and~$\delta=0$, then~$\lambda=1$ and~$na=a^{1-\alpha}=n^{-q}\le\psi(a)$. Thus~\eqref{eq:mainraw} gives~$I_\alpha\ge n^{-q}$ and
+\begin{equation*}
+ U_\alpha=n^{-1}+n^{-q}\le2n^{-q}\le2I_\alpha\,.
+\end{equation*}
+For the finer comparison, Sections~\ref{ah:sec:hprep}--\ref{ah:sec:hrestore} keep the larger Poisson jumps available to smooth the replacement on smaller annuli.
+
+For~$1<\alpha<2$ apply Lemma~\ref{lem:finite-mean-upper} to the centered sum.
+Its proof recovers the sum by projection in Section~\ref{sec:cgproj} for~$d\ge n^{(\alpha-1)/40}$ and by splitting the rows in Section~\ref{sec:ctrans} for smaller~$d$.
+Taking the joint supremum and using~$\D\le1$ proves the upper bound in~\eqref{eq:mainrate} for~$\alpha\ne1$.
+
+\subsection{The upper bound at the Cauchy index}\label{sec:cauchy-deduction}
+
+Take~$\alpha=1$. For~$1\le\lambda\le2$, \eqref{eq:cylinear-main} gives~$\D\lesssim I_1+\delta W(u)$. At~$\delta=0$ we set the entire second term to zero, which proves the bound without defining~$u$.
+
+\paragraph{Positive excess and \texorpdfstring{$u\ge1$}{u at least one}.}
+\hypertarget{cauchy-cap}{Put~$v_0=n\delta/L$} and~$a_0=\log(e+v_0)$. By~\eqref{eq:mainQ}, $m_*\ge n\kappa=uv_0a_0$. Since~$z/\log(e+z)$ increases for~$z>0$,
+\begin{equation*}
+ B\ge\frac{\delta u a_0}{\log(e+uv_0a_0)}
+ \gtrsim\frac{\delta u}{1+\log u}\gtrsim\delta W(u)\,.
+\end{equation*}
+Indeed, $e+uv_0a_0\le ua_0(e+v_0)$ bounds the denominator by~$a_0+\log a_0+\log u$. Also~$W(u)\le1+\log u$ and~$(1+\log u)^2\lesssim u$. Thus~\eqref{eq:maincy} gives~$B_1\asymp\delta W(u)$, so~\eqref{eq:cylinear-main} suffices for~$\lambda\le2$. For~$\lambda\ge2$ we have~$\delta=1$ and hence~$B_1\gtrsim1$.
+
+\paragraph{Positive excess and \texorpdfstring{$u<1$}{u below one}.}
+Use~\eqref{eq:cy5huge} for~$d\ge H^2$ and~\eqref{eq:cy5low} for~$d<H^2$. Together they give, uniformly in the spectral mass,
+\begin{equation}\label{eq:uniform-cauchy-route}
+ \D\lesssim I_1+B\left[1+\left(1\wedge\frac{\sqrt d}{H}\right)\log_+(1/B)\right]\,.
+\end{equation}
+For~$\lambda\ge2$ this is the desired bound since~$\delta=1$. For~$1<\lambda<2$ we need~$\log_+(\delta/B)$ in place of~$\log_+(1/B)$. This reduces the logarithm by~$\min\{\log_+(1/B),\log(1/\delta)\}$.
+
+Write~$E=I_1+B$. In Section~\ref{sec:cy4transfer} take~$c_0=10^{-3}$ and~$A_0=10$. Fix its scale constant~$C_3$ large and the row tail coefficient~$\pi$ small enough also for Sections~\ref{sec:cylarge} (with~$C_0=2$), \ref{sec:cy4large} and~\ref{sec:cy5low}. Choose a common sufficiently large~$C_b$ and put~$b=C_bH/n$. Then take~$H_0$ large and~$\varepsilon_*$ small enough for all the estimates below, including Lemma~\ref{lem:cauchy-small-excess}. These choices depend only on~$p,s,B_0$.
+
+We have~$\D\lesssim I_1$ by~\eqref{eq:cybounded-main} if~$H\le H_0$ and by~\eqref{eq:cy4tiny-main} if~$L\le10^{-3}\log(en)$. \hypertarget{cauchy-E}{If~$E\ge\varepsilon_*$}, then~$\D\le1\le E/\varepsilon_*$ and~$B\le B_1$ by~\eqref{eq:maincy}. Thus for~$u<1$ it remains to treat
+\begin{equation}\label{eq:cauchy-route-range}
+ 1<\lambda<2,\qquad L>10^{-3}\log(en),\qquad H>H_0,\qquad E<\varepsilon_*\,.
+\end{equation}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{.98\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\multicolumn{3}{@{}l}{\hypertarget{cauchy-table}{\textbf{Cauchy upper bounds.}}\enspace Use the first applicable row with~$E=I_1+B$ and~$b=C_b H/n$.}\\[3pt]
+\hline
+Range & Upper bound for~$\D$ up to a constant & Source\\
+\hline
+$\delta=0$ & $I_1$ & \eqref{eq:cylinear-main}\\
+$1<\lambda<2,\ u\ge1$ & $I_1+\delta W(u)$ & \eqref{eq:cylinear-main}\\
+$\lambda\ge2,\ u\ge1$ & $1$ & \hyperlink{cauchy-cap}{$B_1\gtrsim1$}\\
+$\lambda\ge2,\ u<1$ & $I_1+B_1$ & \eqref{eq:uniform-cauchy-route}\\
+\hline
+\multicolumn{3}{@{}l}{\textit{For~$1<\lambda<2$ and~$u<1$}}\\
+$H\le H_0$ & $I_1$ & \eqref{eq:cybounded-main}\\
+$L\le10^{-3}\log(en)$ & $I_1$ & \eqref{eq:cy4tiny-main}\\
+$E\ge\varepsilon_*$ & $1$ & \hyperlink{cauchy-E}{$B\le B_1$}\\
+\hline
+\multicolumn{3}{@{}l}{\textit{Under~\eqref{eq:cauchy-route-range} with~$u<1$}}\\
+$d\ge H^2,\ E<H^{-10}$ & $I_1+HL/n$ & \eqref{eq:cy4main}\\
+$d\ge H^2,\ E\ge H^{-10}$ & $I_1+B[1+\log_+(\delta/B)]$ & \eqref{eq:excess-many}\\
+$d<H^2,\ \delta\ge\sqrt b$ & $I_1+B[1+(\sqrt d/H)\log_+(1/B)]$ & \eqref{eq:uniform-cauchy-route}\\
+$d<H^2,\ \delta<\sqrt b,\ I_1>bL$ & $I_1+HL/n$ & \eqref{eq:cy4main}\\
+$d<H^2,\ \delta<\sqrt b,\ I_1\le bL$ & $I_1+b+(\sqrt d/n)[1+\log_+(\delta/b)]$ & \eqref{eq:excess-few}\\
+\hline
+\end{tabular*}
+\end{center}
+
+Assume~\eqref{eq:cauchy-route-range} and~$u<1$. Then~$H<n$, since~$n\le H\le B_0d$ would give~$B=L/\log(e+n)\gtrsim1$. As~$I_1<1$, \eqref{eq:maincent} gives~$I_1^2\ge V_*L\ge vL\ge\lambda L/n$. In both dimension ranges we use the preliminary bound~$\D\lesssim I_1+HL/n$ from~\eqref{eq:cy4main}. The two refinements~\eqref{eq:excess-many} and~\eqref{eq:excess-few} recover~$S_n$ by Lemma~\ref{lem:cauchy-projected-recovery} with the identity projection~$P$ and no common shift~$(c=0)$. The choice of cutoff depends on the range.
+
+\paragraph{The case \texorpdfstring{$d\ge H^2$}{d at least H squared}.}
+If~$E<H^{-10}$, then~$HL/n\le HI_1^2\le I_1$, so the preliminary bound suffices. Otherwise~$E\ge H^{-10}$ gives the conclusion of~\eqref{eq:cy4trans-e} with~$A_0=10$. This allows recovery at the fixed cutoff~$b$. In~\eqref{eq:cylarge-main} take~$C_0=2$ and add the same independent compensated Poisson sum of jumps of radius at most~$b$ to both sides. Averaging over translations cannot increase the rectangle distance. This compares~$T_P(b)$ with~$Z$ at cost~$O(I_1+B\ell_D)$, where~$\ell_D=1+\log((1\vee(\delta/B))\wedge(1\vee H))\le1+\log_+(\delta/B)$. By~\eqref{eq:cy4trans-main}, $\D\lesssim E+I_1+B\ell_D$. This gives~\eqref{eq:excess-many},
+\[
+ \D\lesssim I_1+B[1+\log_+(\delta/B)]=I_1+B_1\,.
+\]
+
+\paragraph{The case \texorpdfstring{$d<H^2$}{d below H squared}.}
+Since~$H/B_0\le d<H^2$, we have~$L\asymp\log(e+H)$ and~$B\asymp H/n\asymp b$. If~$\delta\ge\sqrt b$, then~$\delta/B\gtrsim B^{-1/2}$, so~$\log_+(1/B)\le C+2\log_+(\delta/B)$ and~\eqref{eq:uniform-cauchy-route} suffices. If~$I_1>bL$, use~\eqref{eq:cy4main} with~$HL/n=bL/C_b<I_1$.
+
+This leaves~$0<\delta<\sqrt b$ and~$I_1\le bL$, precisely the remaining conditions in~\eqref{eq:cyfinal-small}. Section~\ref{sec:cyfinal} estimates~\eqref{eq:cy5target} afresh with the identity projection. In~$T_P(h)$ the reference rows supply the jumps above~$h=b\vee\{I_1\log(e+H)/L\}$ and the independent compensated Poisson sum supplies those of radius at most~$h$. The scale~$h_c=b+I_1$ serves only as a threshold for increments.
+
+The gain in the logarithm comes from the active rows in~\eqref{eq:cyfinal-active}. In the remaining overlap term of case (ii), the weighted increments on the winning face satisfy~$Y_j>Z_j\ge h_c$. If the ratio of the larger to the smaller lies in~$[k,2k)$, the larger increment is at least~$kh_c$ and at most the norm of its input~$y$. In Section~\ref{sec:cyfinal} the tail bound for these rows and Cauchy--Schwarz give the factor~$\min\{1,\sqrt{\delta/(kh_c)}\}$ in the overlap estimate. Summing over~$k=1,2,4,\ldots$ costs~$O(1+\log_+(\delta/b))$ since~$h_c\ge b$ and the terms beyond~$\delta/h_c$ decrease geometrically.
+
+At~$h$ we can apply~\eqref{eq:cy4trans-main} directly to~$S_n$ without the extra hypothesis~\eqref{eq:cy4trans-e}. Section~\ref{sec:cy4transfer} uses~$H'=nh/C_b$ only as a tail bound, keeping the class, coupling and~$I_1$ fixed. Thus~\eqref{eq:excess-few} gives
+\begin{equation*}
+ \D\lesssim I_1+b+\frac{\sqrt d}{n}[1+\log_+(\delta/b)]\asymp I_1+B_1\,.
+\end{equation*}
+Indeed, $|\log_+(\delta/b)-\log_+(\delta/B)|\le|\log(B/b)|\lesssim1$, and~$\sqrt d/n=(\sqrt d/H)(H/n)\le H/n$, so~$B$ absorbs the error. Combining these bounds with~$\D\le1$ proves~\eqref{eq:mainrate}.\hfill$\square$
+

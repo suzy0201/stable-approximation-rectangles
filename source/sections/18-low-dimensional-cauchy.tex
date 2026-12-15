@@ -1,0 +1,524 @@
+\section{The low-dimensional Cauchy comparison}\label{sec:part-18}
+
+For~$d\le H^2$ the coefficient of the logarithm in~\eqref{eq:cy5huge} can be too large by a factor~$H/\sqrt d$. The gain comes from two jumps drawn independently from the same row. After accounting for the proxy errors, we multiply the two proxy tails on each possible winning face and sum over faces just once.
+
+\subsection{The comparison path for \texorpdfstring{$d\le H^2$}{d at most H squared}}\label{sec:cy5low}
+\begin{lemma}[Overlap in small dimensions]\label{thm:cy5low}
+Fix~$\alpha=1$, $p>1$, $0<s\le1$ and a sufficiently large~$B_0$. There is a constant~$C=C(p,s,B_0)$ such that for all integers~$n,d\ge2$ and all~$(\lambda,H,K)$ satisfying~\eqref{eq:parameters} with~$d\le H^2$,
+\begin{equation}\label{eq:cy5low}
+ \D(n,d,\lambda,H,K)\le C\left[1\wedge
+ \left\{I_1+B\left[1+\frac{\sqrt d}{H}\log_+(1/B)\right]\right\}\right]\,.
+\end{equation}
+\end{lemma}
+We first reduce the comparison to rows above a common cutoff and a compensated Poisson sum below it. The radial tails of the rows determine the order in which we introduce them. For rows with small tails we use a weighted count to bound local increments. For the others we keep the face that wins at the radial root and estimate the two increments there. Section~\ref{sec:cy5local} completes the proof.
+
+\subsubsection{Parameters and projection}
+Write~$L=\log(ed)$. For bounded~$H$ use~\eqref{eq:cy4main} and~$I_1\gtrsim1\wedge\sqrt{L/n}$. For large~$H$, $H/B_0\le d\le H^2$ gives~$L\asymp\log(e+H)$. If~$H\ge n$ then~$B=L/\log(e+n)\gtrsim1$. Hence assume~$H<n$.
+
+Fix~$\pi\le1/2$ small enough for the counting bounds and all contractions~$C\pi<1/2$ below. Their coefficients depend only on fixed dilations, retention and empty-row bounds, independently of moment orders. Choose~$C_b$ as in Section~\ref{sec:cy4transfer}, then take~$H$ sufficiently large. Put
+\begin{equation*}
+ b=C_b H/n,\qquad h=b\vee\{I_1\log(e+H)/L\},\qquad
+ F=I_1+b+\frac{\sqrt d}{n}\big(1+\log_+(1/b)\big)\,.
+\end{equation*}
+Since~$\sqrt d/n\le H/n\asymp B\asymp b$ and~$|\log(b/B)|\lesssim1$, $F$ is comparable to the expression in braces in~\eqref{eq:cy5low}. We may assume~$F$ small and use ramp width~$w=F$. If~$I_1>bL$, then~$HL/n=bL/C_b<I_1$ and~\eqref{eq:cy4main} suffices. In the remaining case
+\begin{equation}\label{eq:cy5param}
+ \begin{gathered}
+ I_1\le b \log(ed),\qquad n\lambda\lesssim H^2 \log(ed),\qquad \log(en)\lesssim \log(ed),\\
+ \lambda/H\lesssim b \log(ed),\qquad 1/(nb^2)\lesssim \log(ed)\,.
+ \end{gathered}
+\end{equation}
+Since~$F$ is small, the minimum in~\eqref{eq:maincent} gives~$I_1=\sqrt{V_*L}+t_*L$. Thus~$\lambda L/n\le I_1^2\le b^2L^2$, giving~$n\lambda\lesssim H^2L$. Divide by~$nH$ for the bound on~$\lambda/H$. Since~$\lambda\ge1$, we have~$1/(nb^2)\lesssim L$ and~$\log(en)\le3L$ for large~$H$ by~$H\le B_0d$. In particular~$L\ge10^{-3}\log(en)$. Also~$h\asymp b+I_1$ and~$h\ge t_*$ since~$I_1\ge t_*L$.
+
+First compare~$S^V=\sum_i V_i$ with~$Z$, using the exact aggregate intensity~\eqref{eq:ir-reference}. For~$b\le H^{-0.05}$ take~$P$ to be the identity and~$c=0$. Otherwise write the finite constraints as~$\ell_f x\le t_f$. If there are none the event is certain. Set
+\begin{equation*}
+ J=\log(ed)/B^4,\qquad R_1=B^{-1},\qquad
+ w_f=\begin{cases}1,&t_f\le J,\\ J/t_f,&t_f>J,\end{cases}
+ \qquad (Px)_f=w_f\ell_f x\,.
+\end{equation*}
+To define~$A_s$ change only the far thresholds~$t_f>J$, setting them to~$J+s$. The original event is~$Px\in A_0$. Put~$m=\nu_P\{\|z\|>J\}$.
+
+Suppose~$m\ge B^{-1}$. A candidate is a point with a projected component above~$u_1=4J\sqrt m$. By symmetry and homogeneity its intensity satisfies
+\begin{equation*}
+ \sqrt m/8=\tfrac12 mJ/u_1\le\nu_P\{z:\max_f z_f>u_1\}\le mJ/u_1=\sqrt m/4\,.
+\end{equation*}
+Every candidate has original radius above~$r_0$. The probability of none is at most~$e^{-c\sqrt m}$ by independence of the rows for~$S^V$ and the Poisson formula for~$Z$.
+
+Sum over all candidates. For each one fix its value and its first witnessing face, leaving the other rows unrestricted. All thresholds are at most~$J$, so the remaining sum must cancel at least~$u_1/2$. Omit the candidate row from~$S^V$. On this face the aggregate marginal tail bounds the probability of any remaining component above~$u_1/8$ in modulus by~$C/u_1$, and integration against~$2r\,dr$ up to this cutoff bounds the truncated second moment sum by~$Cu_1$. The truncated means sum to zero over all rows by symmetry. The mean after deletion is bounded in modulus by~$C\sqrt{u_1}$ by Cauchy--Schwarz. Chebyshev's inequality bounds the cancellation probability by~$C/u_1$. For~$Z$ use Mecke's identity and the marginal Cauchy tail. Summing over candidates bounds both rectangle probabilities by~$e^{-c\sqrt m}+C\sqrt m/u_1\lesssim B$.
+
+For~$m<B^{-1}$ put~$c_f=1-w_f$. With one independent standard Cauchy variable~$U$, in both cases $Z'=PZ+cU$ has unit marginal scales and L\'evy measure~$\nu'=\nu_P+\nu_c$. Keep both signs to preserve the radius, with at most~$4d$ faces including repetitions. Then
+\begin{equation}\label{eq:cy5ell}
+ \ell'=1+\nu_P\{\|z\|>1\}\lesssim\lambda,\qquad
+ \ell'/H\lesssim H^{-0.04},\qquad
+ \ell'\lesssim H^{0.26}\quad (b>H^{-0.05})\,,
+\end{equation}
+where the first bound follows by contraction. For the identity use~$\ell'/H\lesssim bL$ from~\eqref{eq:cy5param}. In the other case~$m<B^{-1}$ gives~$\ell'=1+Jm\le1+L/B^5\lesssim H^{0.26}$. Let the rows~$U_i$, the compensated sum and~$U$ in the following display be mutually independent. It suffices to show
+\begin{equation}\label{eq:cy5target}
+ \dist\left(\sum_i U_i+\Pi_{\nu_P,\le h}+cU,Z'\right)\lesssim F,\qquad
+ U_i\sim\operatorname{Ber}(\xi_i),\quad \xi_i=\mathcal L(PV_i)|_{\{\|z\|>h\}}\,.
+\end{equation}
+To see the reduction, suppose~\eqref{eq:cy5target} holds. In~\eqref{eq:cy4trans-main} take~$S=S^V$, $c_0=10^{-3}$ and~$A_0=10$. We have~$L\ge c_0\log(en)$ and~$E=I_1+B\lesssim F$. Both parts of~$T_P(h)$ use the projected cutoff~$h$, so the additional hypothesis for the fixed cutoff~$b$ is unnecessary. We obtain~$\dist(PS^V+cU,PZ+cU)\lesssim F$.
+
+To remove~$cU$ in the projected case we need only bound the probability of crossing a far threshold while satisfying the other far constraints at their upper levels. If there are no far faces this probability is zero. Otherwise restrict~$PZ$ to the far faces and divide by~$J$. The thresholds are now one, the radial tail coefficient at most~$m$ and each coordinate coefficient at most~$C/J$. With~$\epsilon=B/L$, the compensated sum of jumps of radius~$\le\epsilon$ has coordinate variances~$\le C\epsilon/J$. Its norm exceeds~$1/4$ with probability~$\le4d e^{-c/\epsilon}\lesssim B$ by Bernstein's inequality.
+
+Fix the small jumps outside this exception. Each central threshold~$t$ lies in~$[3/4,5/4]$. Dilating the remaining jumps by~$a=1+10R_1/J$ carries a violation at the lower thresholds past the upper ones, since~$a(t-2R_1/J)>t+2R_1/J$ for small~$B$. For the rescaled far-face intensity~$\mu$ the image is~$a\mu|_{>a\epsilon}$. The lost mass below~$a\epsilon$ equals the excess above it. The absolute difference from~$\mu|_{>\epsilon}$ has total mass
+\begin{equation*}
+ 2\mu\{\|z\|>1\}\frac{a-1}{a\epsilon}
+ \lesssim \frac{R_1m}{J\epsilon}\le B\,.
+\end{equation*}
+Use the same Poisson points for the common part of the two intensities. The chance of any point in the two remainders is bounded by their total mass. The dilation thus bounds the difference of the two far-face probabilities by~$O(B)$, including the small-jump exception. This gives~$\PP(PZ\in A_{2R_1}\setminus A_{-2R_1})\lesssim B$ even when the near and far faces are dependent.
+
+On~$\{|U|\le R_1\}$ only far faces move, by at most~$R_1$. Apply the projected comparison on~$A_{\pm R_1}$ and remove the common term at both ends. Since~$\PP(|U|>R_1)\lesssim B$,
+\begin{equation*}
+ \PP(PZ\in A_{-2R_1})-CF\le\PP(PS^V\in A_0)
+ \le\PP(PZ\in A_{2R_1})+CF\,.
+\end{equation*}
+Including the large-$m$ and identity cases gives~$\dist(S^V,Z)\lesssim F$ over all original rectangles.
+
+Now restore~$S_n$ in the original coordinates. Put~$D_i=Y_i-V_i$, $D_i^>=D_i\ind_{\{\|D_i\|>T_*\}}$ with~$T_*$ as in~\eqref{eq:cent-mom}. Apply~\eqref{eq:ir-transfer} to the independent pairs~$(V_i,V_i+D_i^>-\E D_i^>)$. We have~$\PP(\|V_i\|\le b)\ge1-\pi$ and~$D_0\le2\sum_i\E\|D_i^>\|\lesssim I_1$.
+
+The centered small differences have norm at most~$2T_*$ each and total variance at most~$CV_*$ on each coordinate by~\eqref{eq:cent-mom}. Bernstein's inequality with exponent~$C'L$ and a union bound give a norm bound~$C(\sqrt{V_*L}+t_*L)=CI_1$ for their sum except with probability~$O(n^{-12})$, since~$\log(en)\lesssim L$. Enlarge and shrink by~$CI_1$ and apply Theorem~\ref{th:ac}. By~\eqref{eq:cent-id} this yields~$\dist(S_n,Z)\lesssim\dist(S^V,Z)+I_1+B$.
+
+\subsubsection{Source labels and grouping the rows}
+We now prove~\eqref{eq:cy5target}. Write~$\nu$ for the working intensity~$\nu'$. For each row restrict the joint law of~$(Y_i,V_i)$ to~$\|PV_i\|>h$ and then condition on~$z=PV_i$. Use the single vector mark~$W_i$ of Lemma~\ref{lem:projected-mark-tails} for all faces of this point. Integrals against~$\xi_i$ average over this mark given~$z$ and retain the mass of the restricted law. In identities between location measures, $\xi_i$ denotes the marginal in~$z$. Put~$q_i(r)=\xi_i\{\|z\|>r\}$ and~$p_i=q_i(h)$. Using~\eqref{eq:cent-proxy} for the marks, we obtain
+\begin{gather}
+ \sum_i\xi_i=\nu_P|_{\{\|z\|>h\}},\quad q_i(r)\le\pi b/r\quad (r\ge h),\quad
+ \sum_i p_i\lesssim\ell'/h,\qquad
+ \frac{\log(en)}{n}\sum_i p_i\lesssim I_1,\label{eq:cy5tails}\\
+ \begin{gathered}
+ \|W_i(z)\|\le2\|z\|,\quad
+ e_i(z)=\|z-W_i(z)\|,\quad
+ \xi_i\{|W_{i,j}|>r\}\lesssim1/(nr)\quad (r>0)\,,\\
+ \sum_i\int_{\|z\|>r}e_i(z)\,\xi_i(dz)\lesssim K_n r^{1-p}\quad (r\ge h)\,.
+ \end{gathered}\label{eq:cy5errors}
+\end{gather}
+Contraction, $h\ge b\ge r_0$ and~\eqref{eq:ir-reference} give the exact image above~$h$ and the row tail for large~$C_b$. By~\eqref{eq:cy5param} and~\eqref{eq:cy5ell}, $\ell'\log(en)/(nh)\lesssim\lambda L/(nh)\le I_1^2/h\lesssim I_1$.
+For the integral in~\eqref{eq:cy5errors} sum over original dyadic annuli~$(u,2u]$ with~$u>r/2$ as in the argument following~\eqref{eq:cy4err}. Retained pairs contribute at most twice their original distance. Residual reference endpoints contribute at most their radius even for partners in different bands. The cost on each annulus is~$O(K_nu^{1-p})$, summable since~$p>1$. At~$r=h\ge t_*$ the sum is~$O(I_1)$ since~$K_nt_*^{1-p}\le t_*L$.
+
+Restriction and thinning preserve~\eqref{eq:cy4count-proxy} and~\eqref{eq:cy4palm-ass} on the original marked rows. For the latter use~$n\ge L/I_1^2$ and the error bound following~\eqref{eq:cy4palm-ass}. With the Poisson remainder supplying the missing intensity, each positive marginal tail is~$b_1/(2r)$. Thus Sections~\ref{sec:cy4count}, \ref{sec:cy4plus} and~\ref{sec:cy4palm} apply to the original points throughout the interpolation.
+
+We separate the rows whose radial tails are large at some scale. Put
+\begin{equation*}
+ \epsilon=0.00005,\qquad
+ \sigma_i=1\wedge\left(H^\epsilon\sup_{h\le r\le n^8}r q_i(r)/b\right),
+ \qquad \mathcal A=\{i:\sigma_i=1\},\qquad b'=bH^{-\epsilon}\,.
+\end{equation*}
+Call rows in~$\mathcal A$ active. Rounding~$r$ down to the grid~$h,2h,\ldots$ loses at most a factor two in~$rq_i(r)$. The supremum need not be attained. Bound the grid maximum by the sum, then add over rows at each of the~$O(\log(en))$ grid points, using~$\sum_i q_i(r)\lesssim\ell'/r$. By~\eqref{eq:cy5ell},
+\begin{equation*}
+ \sum_i\sigma_i\lesssim H^\epsilon \ell'\log(ed)/b,\qquad
+ \#\mathcal A/n\lesssim H^{-0.03},\quad p_i\le\pi\sigma_i\,.
+\end{equation*}
+Indeed~$p_i\le\pi$ for active rows and~$p_i\le(b'/h)\sigma_i$ otherwise, with~$H^{-\epsilon}\le\pi$. Inactive rows satisfy~$q_i(r)\le b'/r$ for~$0<r\le n^8$, including~$r<h$. By the bounded ramp and~\eqref{eq:cy5tails}, pairs with either radius above~$n^8$ contribute~$O(\ell'/n^8)$ to the derivative. We discard them only in this integral. All observations remain in the background.
+
+\subsubsection{Order of interpolation}
+On the joint space of point and proxy take independent rows of laws~$\operatorname{Ber}(\beta_i(t))$ with~$\beta_i(t)\le\xi_i$. Use independent Poisson remainders~$\xi_i-\beta_i(t)$ and the independent component~$\nu_c|_{>h}$. Given a Poisson location, draw its label according to the remaining intensities. The combined marked intensity is fixed. On locations the Poisson intensity is~$\nu-\sum_i\beta_i(t)$. Add points above~$h$ directly, keeping smaller jumps and compensation fixed.
+
+Within each source the row and its Poisson remainder use the same output~$z'$, equal to~$z$ except on the first stage below. Let~$T$ be the sum of outputs plus offsets and use the ramp~$f_w$ of Section~\ref{sec:cy4root}. In~$T_i^-$ delete only the Bernoulli row~$i$, keeping even its own Poisson remainder. Along a linear path only finite measures vary. The Poisson derivative uses~$-\dot\beta_i$ at the full sum, whereas the row derivative uses~$\dot\beta_i$ at the deleted sum. Conditioning on row~$i$ gives, against~$\dot\beta_i(dy)$,
+\begin{equation*}
+ \E\Delta_{y'} f_w(T_i^-)-\E\Delta_{y'} f_w(T)
+ =-\int\E\Delta_{y'}\Delta_{z'}f_w(T_i^-)\,\beta_i(t)(dz)
+\end{equation*}
+which yields, after integration and summation over the rows,
+\begin{equation}\label{eq:cy5path}
+ \frac d{dt}\E f_w(T)
+ =-\sum_i\iint \E\Delta_{y'}\Delta_{z'}f_w(T_i^-)
+                 \,\dot\beta_i(dy)\beta_i(t)(dz)\,.
+\end{equation}
+The two insertions have independent marks under this product measure. Its second factor is the entire current row measure, including any mass already present at~$t=0$. At the endpoints the derivatives are one-sided. Since the deleted law is the full law conditioned on an empty row, its nonnegative integrals are at most~$(1-\pi)^{-1}$ times the corresponding full integrals.
+
+When~$b\le H^{-0.05}$ set
+\begin{equation*}
+ h_0=bH^{-0.0002},\quad h_1=bH^{0.0006},\quad
+ R_2=H^{-0.033},\quad R_*=H^{-0.022},\quad \Delta=H^{-0.008}\,.
+ \end{equation*}
+Otherwise set~$h_0=h_1=b+I_1$ and~$R_2=0$. The thresholds~$h_0,h_1$ will be used for increments. The radius~$R_2$ separates the two bands of active jumps. Write~$\xi_i$ as the sum of~$\rho_i=\xi_i|_{\{\|z\|\le R_2\}}$ and~$\tau_i=\xi_i-\rho_i$. Run each stage from~$t=0$ to~$t=1$. The last column gives the measure in~\eqref{eq:cy5path} on the varying rows.
+\begin{equation*}
+\renewcommand{\arraystretch}{1.25}
+ \begin{array}{l|cc|c|c}
+ &\multicolumn{2}{c|}{\beta_i(t)}&\text{output}&\dot\beta_i\otimes\beta_i\\
+ &i\in\mathcal A&i\notin\mathcal A&&\\ \hline
+ \text{lower band}&t\rho_i&0&z'&t\rho_i^{\otimes2}\\
+ \text{upper band}&\rho_i+t\tau_i&0&z&\tau_i\otimes\rho_i+t\tau_i^{\otimes2}\\
+ \text{remaining rows}&\xi_i&t\xi_i&z&t\xi_i^{\otimes2}
+ \end{array}
+\end{equation*}
+The paths run from~$Z'$ to the reference law in~\eqref{eq:cy5target}. Omit the lower stage if~$R_2=0$. Otherwise switch to modified outputs at its start and back at its end. At each switch the marked configuration stays fixed, but the law of the sum may change. We apply~\eqref{eq:ir-transfer} at both endpoints.
+
+The upper stage starts with~$\beta_i(0)=\rho_i$ on active rows. The term~$\tau_i\otimes\rho_i$ can therefore contribute even at~$t=0$ and is already ordered by radius. Only~$t\tau_i^{\otimes2}$ needs a symmetry factor of at most two in the absolute bound. Above~$R_2$ at most a fraction~$t$ of the intensity has passed to rows. We retain
+\begin{equation*}
+ \|y\|\ge\|z\|,\qquad \|y\|>R_2,\qquad
+ \bigg(\nu-\sum_i\beta_i(t)\bigg)\bigg|_{\{\|w\|>R_2\}}
+ \ge (1-t)\nu|_{\{\|w\|>R_2\}}\,.
+\end{equation*}
+Only this stage needs~\eqref{eq:cy5joint-neg}.
+
+\subsubsection{The outputs on the lower band}
+Here~$P$ is the identity and~$c=0$. We modify all points of~$\nu_P$ in~$(h,R_2]$, including Poisson points. A point keeps its own source and proxy even when its output vanishes. Use the conditional law of~$(i,W_i)$ given~$z$ under~$\sum_i\xi_i$ to define the sets
+\begin{equation*}
+ B_j=\{z:\|z\|>h,\ |z_j|>0,\
+       \PP(1000e_i(z)\ge|z_j|\mid z)\ge1/2\},\qquad
+ U_j^0=\bigcup_{m\ge0}2^{-m}B_j\,.
+\end{equation*}
+Choose measurable versions. For the actual mark on this band let
+\begin{equation*}
+ z'_j=z_j\ind_{\{|z_j|>1000 e_i(z),\ z\notin U_j^0\}}\,.
+\end{equation*}
+Elsewhere~$z'=z$. On the band~$|z'_j|\le |z_j|\wedge 2|W_{i,j}|$.
+
+Suppose~$h<\|z\|\le R_2$ and~$z'_j>0$. Then~$z\notin U_j^0$. Every~$q=2^kz$, $k\ge0$, also lies outside~$U_j^0$, since a further dilation into~$B_j$ would put~$z$ in~$U_j^0$. Thus a fresh draw from the combined receiving intensity retains~$q_j$ with probability at least~$1/2$ given~$q$ in the band. Above~$R_2$ retention is automatic, even for a starting point above~$R_2$. Homogeneity preserves null sets under the countably many dilations.
+
+The proxy test removes at most~$1000e_i(z)$ in norm per point. For the other test, homogeneity gives
+\begin{align*}
+ &\int_{\|z\|>h}\max_j |z_j|\ind_{\{2^mz\in B_j\}}\,\nu_P(dz)\\
+ &\qquad=\int_{\|q\|>2^mh}\max_j|q_j|\ind_{\{q\in B_j\}}\,\nu_P(dq)
+ \lesssim K_n(2^mh)^{1-p}\,.
+\end{align*}
+For the inequality choose the first face attaining a positive maximum at~$q$. Its failure probability is at least~$1/2$, hence~$|q_j|\le2000\E(e_i\mid q)$. Apply~\eqref{eq:cy5errors} and sum over~$m$. Since~$p>1$, the expected sum of removed norms is~$O(K_nh^{1-p})=O(I_1)$.
+
+At both endpoints couple outputs on the same marked points. Independently thin the finite Poisson process on the band into blocks of mass at most one. These blocks and the rows give independent pairs of sums, independent of the unchanged Poisson background. Empty blocks and rows give zero for both outputs and have probabilities at least~$e^{-1}$ and~$1-\pi$, respectively. Thus~\eqref{eq:ir-transfer} applies in either direction with radius zero and~$D_0\lesssim I_1$. Each switch gives at most a fixed multiple of the current rectangle error plus~$CI_1$.
+
+\paragraph{Boundary events and output scores.}
+Compute~$D_j,V_j,U_j,\mathcal M_k$ and their versions with~$v$ from the original points and scores~$T^{\rm raw}$. The tests for maximizing faces use the outputs. In particular, a point with zero output can still contribute to~$D_j$ and~$V_j$. For dyadic~$0<\eta\le1$ put~$\mathfrak I[g]=\int\E g(\mathcal X,v)\,\nu'(dv)$. The original configuration has full intensity with~$u_0=1$ and~$b_0=0$. The local estimates of Section~\ref{sec:cy4short} give, for~$0<r\le1$,
+\begin{equation}\label{eq:cy5mask}
+ \mathfrak I[\ind_{\mathcal M_k}(1+Q^++r\widehat N_r^+)]\le C_N\eta^N,\qquad
+ \mathfrak I[\ind_{\mathcal M_k}Z]\le C_N\eta^N\|Z\|_2
+\end{equation}
+where~$Z\ge0$ has conditional law given the background independent of~$v$. Start on~$\mathcal M_k$ and keep~$v$ fixed. For an insertion, deletion or replacement let~$q,u$ be the incoming and outgoing raw points, with zero for an absent point. Using the scales before the change, require
+\begin{equation*}
+ |q_j|\vee|u_j|\le\eta\epsilon_k U_j^+\qquad\text{on every face}\,.
+\end{equation*}
+The raw score, denominator and largest component then change by at most~$2\eta\epsilon_kU_j^+$. Faces below~$-D_j^+$ stay negative. Elsewhere~$U_j^+=D_j^+$, so the allowance~$20\epsilon_k$ in Section~\ref{sec:cy4mask} gives~$\mathcal M_{k+1}$ in one step with the same witness.
+
+\subsection{Counting candidates before and after modification}\label{sec:cy5elig}
+We count points with a positive output large enough on a nearly maximizing face. At the upper threshold~$h_1$ the expected weighted mass of candidates is~$O_{\delta_0}(s)$ for dilation factor~$s\ge1$ and fixed threshold multiplier~$\delta_0>0$. At~$h_0$ we allow a loss and later sharpen the count for a selected set of rows. First we need only the radial tails. By~\eqref{eq:cy5param}, \eqref{eq:cy5ell} and the grid bound on~$\sum_i\sigma_i$,
+\begin{align}
+ &\sum_i\sigma_i\lesssim\frac{\ell'H^\epsilon \log(ed)}b,\qquad
+ \frac{\sum_i\sigma_i}{nh_1}\lesssim H^{-0.0003},\qquad
+ I_1/h_1\lesssim1,\label{eq:cy5eligpar}\\
+ &\frac{\sum_i\sigma_i}{nh_0}+\frac{I_1}{h_0}
+       \lesssim H^{0.0003}.\label{eq:cy5eligparlow}
+\end{align}
+Indeed for~$b\le H^{-0.05}$ we have~$\ell'\lesssim\lambda\lesssim nI_1^2/L\lesssim HbL$. Thus~$\sum_i\sigma_i/(nh_j)$ is at most~$CH^{-0.00055}L^2$ for~$j=1$ and~$CH^{0.00025}L^2$ for~$j=0$. Use~$I_1\le bL$ for the other terms. For~$b>H^{-0.05}$ use~$h_0=h_1=b+I_1$ and~$\ell'\lesssim H^{0.26}$ to get~$\sum_i\sigma_i/(nh_j)\lesssim H^{-0.68995}L$ for both thresholds.
+
+\subsubsection{The two counting bounds}
+Use marked rows~$\gamma_i\le\xi_i$ and Poisson remainder~$\sum_i(\xi_i-\gamma_i)+\nu_c|_{>h}$ above~$h$. Write~$T'$ for the output scores. With modified outputs, only active Bernoulli rows can be occupied, and their points have radii in~$(h,R_2]$. Apply the same output map to row and Poisson points in this band and leave all other points unchanged. Keep the full Poisson remainder, including inactive sources and points above~$R_2$. For both outputs~$\mathcal M_k$ uses the raw points and~$v$.
+
+For a fixed nonempty family of faces put
+\begin{equation*}
+ m(x)=\max_j(a_jx_j+c_j),\qquad 0<a_j\le1,\qquad
+ g_j(x)=m(x)-a_jx_j-c_j\,.
+\end{equation*}
+Let~$j_m(x)$ be its first maximizer. For~$\delta_0>0$, $\tau\in\{h_0,h_1\}$ and dilation parameter~$s\ge1$ set
+\begin{equation*}
+ E_{s,\tau}(x,w')=\{\exists j:\ s a_jw'_j\ge\delta_0 \tau,\quad
+                             g_j(x)\le4s a_jw'_j\}\,.
+\end{equation*}
+Use~$D(h_1)=1$ and take~$D(h_0)=H^{0.0004}$ if~$b\le H^{-0.05}$, $D(h_0)=1$ otherwise. We claim
+\begin{equation}\label{eq:cy5eligfree}
+ \E\sum_i\sigma_i\int \ind_{E_{s,\tau}(T',w')}\,\xi_i(dw)
+ \lesssim_{\delta_0} sD(\tau)\,.
+\end{equation}
+With~$\mathcal M_k$ imposed the maximum~$m$ may depend on~$v$, still independently of the background and candidate. Then
+\begin{equation}\label{eq:cy5eligmask}
+ J_k(s)=\mathfrak I\left[\ind_{\mathcal M_k}
+     \sum_i\sigma_i\int \ind_{E_{s,\tau}(T',w')}\,\xi_i(dw)\right]
+ \lesssim_{N,\delta_0} (k+1)^2\eta^N sD(\tau)\,.
+\end{equation}
+The bounds are uniform as the slopes tend to zero. We can restrict the additional sources in either count to active rows by positivity, keeping the full receiving intensity~$\nu'$. By monotonicity we round~$s$ up to a power of two, at a cost of at most two in the final bound.
+
+\subsubsection{Preserving the witness under dilation}
+Choose the first witness~$j$ for a source point~$w$ and dilate the raw point to~$q=32s w$. By homogeneity,
+\begin{equation*}
+ \mu_s(dq)=\frac1{32s}\sum_i\sigma_i\,\xi_i\{w:32s w\in dq\}
+ \le\nu_P(dq)\le\nu'(dq)\,.
+\end{equation*}
+Mark observations independently with probability~$d\mu_s/d\nu'$ at their location~$q$. Given~$q$, draw an extra source and proxy from the conditional image law independently of the receiving label. The density~$(d\mu_s/d\nu_P)(d\nu_P/d\nu')$ uses~$d\nu_P/d\nu'$ only once.
+
+Fix the background. Given the image location, first draw the source mark and determine its witness~$j$. At this point the integrand uses no receiving label. For a nonnegative function~$g$ supported on images with~$w'_j>0$, Section~\ref{sec:cy5low} gives
+\begin{equation*}
+ \int g(q)\,\nu_P(dq)
+ \le 2\int g(q)\,\PP_{\nu_P}(q'_j=q_j\mid q)\,\nu_P(dq)\,.
+\end{equation*}
+Apply this inequality with the image density and the source test included in~$g$, averaging over the source marks. Retention thus costs at most two on the combined measure. Only now split the receiving intensity into rows and Poisson remainder and test the old row value. A lower bound on retention for each part may fail. With a common component all outputs are original and retention is automatic. Keep the factor~$32s$ from~$\mu_s$ outside these receiving integrals.
+
+Discard sources with~$e_i(w)>\delta_0\tau/(64s)$. By~\eqref{eq:cy5errors} their mass is at most~$C_{\delta_0}sI_1/\tau$, to be multiplied by the current event mass. For the remaining sources,
+\begin{equation*}
+ |q_l|\ge\delta_0 \tau\quad\Longrightarrow\quad |W_{i,l}|\ge\delta_0 \tau/(64s)\,.
+\end{equation*}
+Let~$N_j$ count marked observations passing the error test with~$|q_j|\ge\delta_0\tau$, and put~$N_*=\max_jN_j$. By the proxy tail,
+\begin{equation*}
+ \E N_j\le\frac{C_{\delta_0}}{32s}\sum_i\sigma_i\frac{s}{n\tau}
+ \lesssim_{\delta_0}\frac{\sum_i\sigma_i}{n\tau}\,.
+\end{equation*}
+The Poisson and independent row contributions give, for~$t>0$,
+\begin{equation*}
+ \log\E e^{tN_j}\le (e^t-1)\E N_j,\qquad
+ \PP(N_*>u)\le4d\exp\big((e^t-1)\max_j\E N_j-tu\big)\,.
+\end{equation*}
+At~$h_1$ take~$t=0.0001\log H$. By~\eqref{eq:cy5eligpar} the tail is~$\lesssim_{\delta_0}H^{2-0.0001u}$, whose integral against~$2u\,du$ above~$u=30000$ is bounded. At~$h_0$ for~$b\le H^{-0.05}$ take~$t=1$ and use~\eqref{eq:cy5eligparlow}, giving~$\|N_*\|_2\lesssim_{\delta_0}L+H^{0.0003}$. Thus~$\|N_*\|_2\lesssim_{\delta_0}D(\tau)$.
+
+For the old values let~$B_l$ indicate that row~$l$ is occupied in the new configuration. Splitting a large component between proxy and error gives
+\begin{equation*}
+ Z=\sum_l B_l\sup_j\gamma_l\{|u_j|\ge\delta_0 \tau\}
+ \lesssim_{\delta_0}\frac{\sum_l B_l}{n\tau}
+             +\frac{\sum_l\int e_l\,d\xi_l}{\tau}\,.
+\end{equation*}
+Since~$\|\sum_lB_l\|_2\lesssim1+\sum_l p_l$, $p_l\le\pi\sigma_l$ and~$1/(nh_0)\lesssim1$, \eqref{eq:cy5eligpar}--\eqref{eq:cy5eligparlow} give~$\|Z\|_2\lesssim_{\delta_0}D(\tau)$. Replacing~$B_l$ by~$p_l$ in the same calculation gives
+\begin{equation}\label{eq:cy5eligold}
+ \sum_l p_l\sup_j\gamma_l\{|u_j|\ge\delta_0 \tau\}
+ \lesssim_{\delta_0} D(\tau)\,.
+\end{equation}
+The bounds~$N_*,Z$ omit the witness and retention tests, so their labels use no~$v$ and~\eqref{eq:cy5mask} applies.
+
+\subsubsection{Replacing an occupied row}
+Insert~$q$ in the Poisson process or replace the old value~$u$ in the receiving row, using~$u=0$ for Poisson points and empty rows. On~$\mathcal M_k$ first exclude~$|q_l|\vee|u_l|>\eta\epsilon_kU_l^+$ on any face~$l$.
+For~$q$ the excluded mass under the divided image is at most~$Q^+/(\eta\epsilon_k)$ by homogeneity. For~$u$ each receiving row has mass at most~$p_l\le1$, so the excluded rows cost at most~$\widehat N_{\eta\epsilon_k}^+$. Restoring the factor~$32s$ and using~$\epsilon_k^{-1}\lesssim(k+1)^2$ in~\eqref{eq:cy5mask} with one extra power of~$\eta$ gives~$C_N(k+1)^2s\eta^N$. Remaining replacements and deletions give~$\mathcal M_{k+1}$. Without the event omit this exclusion.
+
+If~$a_j u'_j\le16s a_jw'_j$, retention gives
+\begin{equation*}
+ m(T'+q'-u')-m(T')\ge12s a_j w'_j\ge12\delta_0 \tau\,.
+\end{equation*}
+At the new first maximizer~$j'$ this rise is at most~$|q_{j'}|+|u_{j'}|$, so one term exceeds~$\delta_0\tau$. Restore Poisson points by Mecke's identity. For receiving row~$l$, fix the other rows and the Poisson process and write~$\mathsf B_l=\operatorname{Ber}(\gamma_l)$. For any nonnegative integrand~$G$, with all tests and mark averages included, we use
+\[
+ \int\mathsf B_l(du)\int\gamma_l(dq)\,G(u,q)
+ =\int\mathsf B_l(dq)\,\ind_{\{q\ne0\}}\int\mathsf B_l(du)\,G(u,q)\,.
+\]
+Here~$q\ne0$ means that the new row is occupied, even if its output vanishes. On the right the new configuration fixes~$j'$ before the integration in~$u$. Dropping the tests on the old value except for its tail gives~$\gamma_l\{|u_{j'}|\ge\delta_0\tau\}$, with no division by the occupancy probability. The incoming term is bounded by~$N_*$ and the outgoing term by~$Z$. Applying~\eqref{eq:cy5mask} at level~$k+1$ gives~$C_{N,\delta_0}s\eta^N D(\tau)$ including the image factor.
+
+If~$a_j u'_j>16s a_j w'_j$, delete~$u$ and put~$x=T'-u'$, $j_0=j_m(x)$. Since~$m(x)\le m(T')+|u'_{j_0}|$,
+\begin{equation*}
+ g_j(x)\le4s a_j w'_j+a_j u'_j+|u'_{j_0}|\,.
+\end{equation*}
+Unless~$|u_{j_0}|\ge\delta_0\tau$, the right side is less than~$4a_ju'_j$ and~$E_{1,\tau}(x,u')$ holds. Both alternatives are tests on the deleted configuration and~$u$ alone. With~$32s$ outside, row~$l$ receives mass at most~$p_l$. The old value is nonzero on this branch, so integrate it against~$\gamma_l$. Apply empty-row domination to the deleted configuration. Use~\eqref{eq:cy5eligold} for the fixed face and~$p_l\le\pi\sigma_l$ for the candidate at scale one. We obtain
+\begin{equation*}
+ J_k(s)\le C_{N,\delta_0}(k+1)^2s\eta^N D(\tau)+C\pi s J_{k+1}(1)\,.
+\end{equation*}
+Iterate first at~$s=1$, where~$C\pi<1/2$ independently of~$k,\eta,N,\delta_0$. The cap~$\sum_i p_i$ and~\eqref{eq:cy5mask} bound~$J_k(1)$ uniformly in~$k$ for fixed parameters. Hence
+\begin{equation*}
+ J_k(1)\lesssim_{N,\delta_0}\eta^N D(\tau)
+ \sum_{l\ge0}(C\pi)^l(k+l+1)^2\lesssim_{N,\delta_0}\eta^N D(\tau)(k+1)^2\,.
+\end{equation*}
+Substitute the bound at~$k+1$ into the recursion to get~\eqref{eq:cy5eligmask} for general~$s$. For~\eqref{eq:cy5eligfree} run the replacement argument without any boundary event. The first moments of~$N_*,Z$ suffice, and the same deletion step gives a coefficient~$C\pi$ at~$s=1$.
+
+\subsection{Two weights for maximizing faces}\label{sec:cy5weight}
+Write~$T$ for the output scores and put
+\begin{equation*}
+ A_m(T,z')=\max\{a_j z'_j:\ z'_j>0,\ g_j(T)\le4a_j z'_j\}\,,
+\end{equation*}
+with empty maximum zero. For a row probability~$p$ use either of the weights
+\begin{equation*}
+ \psi_p(r)=p(r\wedge h_0)\qquad\text{or}\qquad
+ \psi_p(r)=b'\log(1+p(r\wedge1)/b')\,.
+\end{equation*}
+We use the first weight for positive directional derivatives below~$h_0$ after integrating out the other input. When varying the inactive rows, we use the second weight with their radial tail bound and the original outputs. For either weight,
+\begin{equation}\label{eq:cy5weight}
+ \mathfrak I\left[\ind_{\mathcal M_0}\sum_i\int
+      \psi_{p_i}(A_m(T,z'))\,\xi_i(dz)\right]
+ \le C_N\eta^N(b+I_1)\,.
+\end{equation}
+Both weights are nondecreasing, subadditive and bounded by~$r\wedge1$. Their caps are~$h_0\le b+I_1$ and~$b'\log(1+1/b')\lesssim b$ since~$\log(en)\lesssim\log H$. For~$p_i,p_l\le\pi$ we have~$p_l\psi_{p_i}(r)\le\pi\psi_{p_l}(r)$ by monotonicity for~$p_i\le p_l$ and by concavity in the probability with~$\psi_0=0$ otherwise. This includes~$p_l=0$, when both sides vanish.
+
+Replace~$\mathcal M_0$ by~$\mathcal M_k$ on the left of~\eqref{eq:cy5weight}. As in Section~\ref{sec:cy4mask}, choose the first witness~$j$ attaining~$A_0=A_m(T,z')>0$. Use all sources~$\sum_i\xi_i$ in the dilation~$q=32z$. The divided image is again dominated by~$\nu_P$, and we impose~$q'_j=q_j$ before splitting the receiving intensity as in Section~\ref{sec:cy5elig}. For violations of the coordinate restrictions on~$q,u$ the caps and~\eqref{eq:cy5mask} give~$C_N(k+1)^2\eta^N(b+I_1)$.
+
+If~$a_ju'_j>16A_0$ put~$x=T-u'$ and~$j_0=j_m(x)$. As in the count,
+\begin{equation*}
+ g_j(x)\le4A_0+a_ju'_j+|u'_{j_0}|
+ \quad\Longrightarrow\quad
+ A_0\le |u_{j_0}|\vee A_m(x,u')\,.
+\end{equation*}
+Indeed if~$|u_{j_0}|<A_0$ the right side of the first inequality is below~$4a_ju'_j$. For the fixed face use
+\begin{equation}\label{eq:cy5fixed}
+ r_i=\frac{C\log(en)}n+C\int e_i\,d\xi_i
+ \ \ge\ \sup_j\int(1\wedge |z_j|)\,\xi_i(dz),\qquad
+ \sum_i p_i r_i\lesssim I_1\,.
+\end{equation}
+Integrate~$p_i\wedge C/(nr)$ up to one and add the proxy error. Sum by~\eqref{eq:cy5tails} and~\eqref{eq:cy5errors}. With the dilation factor~$32$ outside, the receiving mass in row~$l$ is at most~$p_l$, leaving~$C\sum_l p_l r_l$ times the enlarged event mass for the fixed face. For the candidate use~$p_l\psi_{p_i}\le\pi\psi_{p_l}$ and empty-row domination, giving~$C\pi$ times the integral at level~$k+1$.
+
+Otherwise the new first maximizer~$j'$ satisfies
+\begin{equation*}
+ 12 A_0\le |q_{j'}|+|u_{j'}|
+ \le32|W_{i,j'}|+32 e_i(z)+|u_{j'}|\,.
+\end{equation*}
+Use subadditivity and integrate the error on the original event before replacement, giving~$C_N\eta^N I_1$. Integrating the old value against~$\operatorname{Ber}(\gamma_l)$ with the new winner fixed gives at most~$\sum_l B_l r_l$, of~$L^2$ norm at most
+\begin{equation*}
+ C\left[\frac{\log(en)}n\left(1+\sum_l p_l\right)+\sum_l\int e_l\,d\xi_l\right]
+ \lesssim b+I_1
+\end{equation*}
+by~\eqref{eq:cy5tails} and~\eqref{eq:cy5errors}.
+
+Attach extra source labels as in Section~\ref{sec:cy5elig} with source measure~$\sum_i\xi_i$ and dilation~$32$. Write~$Y_j$ for the sum of~$\psi_{p_i}(32|W_{i,j}|)$ over marked observations. Its mean is the source integral divided by~$32$. We claim~$\|\max_jY_j\|_2\lesssim b+I_1$.
+
+For the first weight the truncated proxy moments give~$\E Y_j\lesssim\log(en)\sum_i p_i/n\lesssim I_1$. Each summand lies in~$[0,h_0]$, so~$\log\E e^{s_0Y_j}\le s_0e^{s_0h_0}\E Y_j$. For~$b\le H^{-0.05}$ take~$s_0=1/h_0$ and use~$h_0L\lesssim b$. Otherwise~\eqref{eq:cy5ell} gives~$\E Y_j\lesssim H^{-0.74}L$ since~$nh\ge C_bH$. Take~$s_0=\log H/(4h_0)$, so~$H^{1/4}\E Y_j\lesssim b$ and~$L/s_0\lesssim b+I_1$.
+
+For the second weight take~$s_0=1/(64b')$. With~$x=p_i|W_{i,j}|/b'$ the exponential minus one is at most~$(1+x)^{1/2}-1\lesssim x\wedge\sqrt x$. The tail of~$x$ under~$\xi_i$ is bounded at~$u>0$ by~$p_i(1\wedge C/(nb'u))$. Integrating this tail for~$x\wedge\sqrt x$ over the three intervals cut out by~$1/(nb')$ and~$1$, with~$nb'=C_bH^{1-\epsilon}$, gives
+\begin{equation*}
+ b'\sum_i\int\left\{\exp[s_0\psi_{p_i}(32|W_{i,j}|)]-1\right\}\xi_i(dz)
+ \lesssim \frac{\log(e+nb')}{n}\sum_i p_i\lesssim I_1\,.
+\end{equation*}
+Here~$L/s_0\lesssim b$. For either weight the Poisson formula and independence give~$\max_j\log\E e^{s_0Y_j}\lesssim s_0(b+I_1)$. For~$u>0$ the probability that the maximum exceeds~$C(b+I_1)+(\log(4d)+u)/s_0$ is at most~$e^{-u}$ for large enough~$C$. Integration gives the claimed~$L^2$ bound since~$L/s_0\lesssim b+I_1$. These sums omit the witness test and use no~$v$, so~\eqref{eq:cy5mask} gives~$C_N\eta^N(b+I_1)$. The caps and finite source mass bound the integrals uniformly in~$k$. Iteration from~$k=0$ with~$C\pi<1/2$ proves~\eqref{eq:cy5weight}.
+
+\subsubsection{The last interpolation stage}
+Only inactive rows vary. Their small radial tails now allow us to use the second weight. Integrating the tail of a single inactive row gives
+\begin{equation*}
+ \int_{\|z\|\le n^8}(r\wedge\|z\|)\,\xi_i(dz)
+ \le\int_0^r\left(p_i\wedge\frac{b'}u\right)\,du
+ \lesssim b'\log(1+p_i r/b')\,.
+\end{equation*}
+Order the inputs by~$\|y\|\ge\|z\|$. Here~$c$ is a fixed positive scalar with~$w\ll c\ll e_0$, unrelated to the coefficients~$c_f=1-w_f$. With row~$i$ deleted, use the large-displacement argument of Section~\ref{sec:cy4root-l} only if~$T_i^-\not\le e_0D$ or~$|y_j|\vee|z_j|\ge10cU_j$ for some~$j$.
+
+If both radii exceed~$c$, bound one row tail by~$b'/c\lesssim b'$ and integrate the other at the violating face or against~$Q$. Otherwise~$\|z\|\le c$ implies~$|z_j|<10cU_j$ on every face. In a band~$r<\|z\|\le2r$ the~$z$ mass is at most~$b'/r$. For~$\Delta_z f_w(T_i^-+y)$ keep the factor~$t$ in~\eqref{eq:cy5path}. Integration against~$t\xi_i(dy)$ restores the actual observation of row~$i$, counted by~$\widehat N_{c''}$ on the translated strip as in Section~\ref{sec:cy4root-l}. For~$\Delta_z f_w(T_i^-)$ the strip forces~$T_i^-\le e_0D$, so~$y$ must be large. Use empty-row domination and~$Q$. The full intensity version of~\eqref{eq:cy4shell} from Lemma~\ref{lem:cauchy-weighted-strip} permits arbitrary row restrictions as in Section~\ref{sec:cy4short} and gives per band
+\begin{equation*}
+ C(b'/r)(1\wedge r/w)(w+2r)\lesssim b'\,.
+\end{equation*}
+The total is~$O(b'\log(e/h))=O(b)$ since~$h\ge b$ and~$\log(en)\lesssim\log H$.
+
+For local increments use the radial substitution of Section~\ref{sec:cy4short}, keeping the order~$\|y\|\ge\|z\|$ and evaluating the derivative at the actual root. With~$u=0,y$ and~$x=T-r\ind$, the maximizing test on~$T$ has intercepts~$-a_jr$. Compute~$\mathcal M_0$ before this shift. At the winner~$j$ of~$m(x+u+t'z)$ we have~$a_jD_j\le1$ at the original root, so~$a_j|z_j|\le10c<1$. By convexity a negative slope has modulus at most~$1\wedge|z_{j_m(x+u)}|$ for~$t'>0$. For~$Z_j=a_jz_j>0$, take~$j_0=j_m(x)$. At the root~$a_j(x_j+u_j+t'z_j)\ge a_{j_0}(x_{j_0}+u_{j_0}+t'z_{j_0})$. Subtract the initial scores to get
+\begin{equation*}
+ g_j(x)\le(a_ju_j)_++Z_j+|u_{j_0}|+|z_{j_0}|\,,
+\end{equation*}
+the same comparison used later in~\eqref{eq:cy5det}. If either of the last two terms reaches~$Z_j$, its minimum with one bounds~$Z_j$, so we set this pair aside at the current root. For the negative slope fix~$y$ before integrating~$z$. In each case the fixed coordinate costs at most~$r_i$ and the other input has mass at most~$p_i$. Thus~\eqref{eq:cy5fixed} and~\eqref{eq:cy5mask} give~$C_N\eta^N I_1$ in all. For the remaining pairs both terms are below~$Z_j$.
+
+Only now enlarge to all candidates. If~$(a_ju_j)_+\le Z_j$, then~$g_j(x)\le4Z_j$. For~$A=A_m(x,z)$ integrate~$y$ first on~$\|y\|\ge\|z\|\ge A$. The slope times this mass is bounded by~$C\min\{p_i(A\wedge1),b'\}$.
+
+Otherwise~$u=y$, $Z_j<a_jy_j$ and~$g_j(x)\le4a_jy_j$. Integrate~$z$ first using~$Z_j\le A_m(x,y)\wedge1\wedge\|z\|$. With both radii at most~$n^8$, the integrated tail bound above and~$x\wedge1\lesssim\log(1+x)$ for~$x\ge0$ control both terms by the second weight in~\eqref{eq:cy5weight}. Summing~$C_N\eta^N(b+I_1)$ with the factor~$C/\eta$ over dyadic~$\eta$ for~$N>1$ gives~$O(b+I_1)$.
+
+\subsection{Conditioning on large Poisson jumps during the lower stage}\label{sec:cy5freeze}
+Assume~$b\le H^{-0.05}$. On the lower stage the bound at~$h_0$ loses a factor~$H^{0.0004}$. We will need a sharper count only for rows likely to hit a nearly maximizing face. To choose those rows before integrating either input, we use the points above~$R_*$. Since~$R_2<R_*$, these form a full Poisson process independent of the smaller points and rows.
+
+Fix~$v$ and~$s'\in[1,2]$. Let~$a$ be the offsets plus the sum of the points above~$R_*$, and~$T$ the output scores. Both exclude~$v$.
+
+\subsubsection{Mass meeting a nearly maximizing face}
+For a deterministic shift~$c$ set
+\begin{equation*}
+ J(a;c)=\{j:a_j+c_j\ge\max_l(a_l+c_l)-\Delta\},\qquad
+ \rho=\sum_{i\in\mathcal A}\rho_i,\qquad
+ P(a;c)=\rho\{z:\max_{j\in J(a;c)}|z_j|\ge h_0\}\,.
+\end{equation*}
+For each positive integer~$m$ we claim
+\begin{equation}\label{eq:cy5screen}
+ \|bP(a;c)\|_m\lesssim_m bK_0,\qquad K_0=8\Delta/h_0\,.
+\end{equation}
+
+For fixed~$c'>0$ split the component between proxy and error. By~\eqref{eq:cy5errors} and the active row count,
+\begin{equation*}
+ K_0^{-1}\sup_j\rho\{|z_j|\ge c'h_0\}
+ \lesssim_{c'}\frac{\#\mathcal A/n+I_1}{\Delta}
+ \lesssim_{c'} H^{-0.02}\,.
+\end{equation*}
+Symmetry and homogeneity give, for Borel~$B\subseteq\{\|q\|>R_*\}$,
+\begin{equation*}
+ \gamma(B):=\frac1{2K_0}\sum_{\pm}\rho\{z:\pm K_0 z\in B\}
+ \le\nu(B)\,.
+\end{equation*}
+Mark Poisson points above~$R_*$ independently with probability~$d\gamma/d\nu$. Let~$N_0$ be the maximum over~$j$ of the count of marked points with~$|q_j|>\Delta/(10m)$. For~$t=0.01\log H$,
+\begin{equation*}
+ \max_j\gamma\{|q_j|>\Delta/(10m)\}\lesssim_m H^{-0.02},
+ \qquad \PP(N_0>u)\le4d\exp(C_m H^{-0.02}(e^t-1)-tu)\,.
+\end{equation*}
+Since~$d\le H^2$, integration above~$u=300$ gives~$\|N_0\|_m\lesssim_m1$.
+
+For each~$z$ counted by~$P(a;c)$ choose the first witness and the sign of~$K_0z$ giving component~$\ge8\Delta$ there. The image lies above~$R_*$ and, divided by~$2K_0$, has mass~$p_0=P(a;c)/(2K_0)$ and is dominated by~$\gamma$. The sign depends on the background. For each fixed background take the~$m$-fold product of this restricted image. If one image exceeds~$\Delta/(10m)$ in modulus at another's witness, fix the other candidates and integrate this image last. The marginal bound gives at most~$C_m H^{-0.02}p_0^{m-1}$ for all such tuples.
+
+For every remaining tuple, inserting any nonempty subset lifts each of its witness scores above the old maximum by at least
+\begin{equation*}
+ 8\Delta-\Delta-(m-1)\Delta/(10m)>6\Delta\,.
+\end{equation*}
+Keep only the condition that every nonempty subset raises the maximum by more than~$6\Delta$. This condition uses just the images and the initial background. For each background the product of the chosen image measures is dominated by~$\gamma^{\otimes m}$. We may therefore use the multivariate Mecke identity for the independently marked process.
+
+At the new first maximizer some inserted point has absolute component~$>\Delta/(10m)$, since otherwise the rise would be at most~$\Delta/10$. Delete such a point. Each remaining nonempty subset still has the required property relative to the initial background. At each step there are at most~$N_0$ choices at the current first maximizer, since the counts can only decrease. Allowing~$m!$ orders gives
+\begin{equation*}
+ \E p_0^m\le C_m H^{-0.02}\E p_0^{m-1}+m!\E N_0^m\,.
+\end{equation*}
+Induction proves~\eqref{eq:cy5screen}.
+
+\subsubsection{The two endpoint families}
+For scores~$S$ put
+\begin{equation*}
+ J_{\rm near}(S)=\{j:S_j\ge\max_l S_l-H^{-0.012}\},\qquad
+ r_S(z')=\max_{j\in J_{\rm near}(S)}|z'_j|\,.
+\end{equation*}
+At the radial root~$S=T+(s/s')v$, where~$s\in[1,2]$ is the original radial parameter. The restrictions used here are
+\begin{equation}\label{eq:cy5freezepar}
+ \eta\ge H^{-0.002},\quad \eta/5\le\|v\|\le H^6,\qquad
+ \|T-a\|\le H^{-0.009},\quad |\max S|\le w+2R_2\,.
+\end{equation}
+Let~$\mathcal I=\{t\in[1,2]:a+(t/s')v\le(\Delta/10)\ind\}$. Under~\eqref{eq:cy5freezepar} it contains~$s$ since~$\max S+\|T-a\|\le w+2R_2+H^{-0.009}<\Delta/10$, using~$w\lesssim bL$. Divide~$[1,2]$ into~$\lceil H^{10}\rceil$ equal intervals. Round the endpoints of~$\mathcal I$ to the nearest grid points~$t_-,t_+$ and put
+\begin{equation*}
+ J=J(a;t_-v/s')\cup J(a;t_+v/s')\,.
+\end{equation*}
+Take~$J=\varnothing$ if the interval is empty. Under~\eqref{eq:cy5freezepar}, $J_{\rm near}(S)\subset J$. For~$j\in J_{\rm near}(S)$ move to the right endpoint for~$v_j\ge0$ and to the left otherwise. Moving to that endpoint cannot decrease the component. Rounding changes scores by at most~$H^{-4}$. The endpoint maximum is~$\le\Delta/10+H^{-4}$, so the deficit at~$j$ is at most
+\begin{equation*}
+ \Delta/10+2H^{-4}+H^{-0.009}+H^{-0.012}+w+2R_2<\Delta\,.
+\end{equation*}
+
+The large points and~$v,s'$ determine~$J$ before we integrate either input. In Section~\ref{sec:cy5local}, once the remaining points above~$R_*$ and~$v,s'$ are fixed, this same~$J$ contains~$J_{\rm near}(S)$ at every lower band root satisfying~\eqref{eq:cy5freezepar}. With empty maximum zero put
+\begin{equation*}
+ p_i(J)=\rho_i\{z:\max_{j\in J}|z_j|\ge h_0\},\qquad
+ \mathcal H=\{i\in\mathcal A:p_i(J)>H^{-0.003}\}\,.
+\end{equation*}
+For fixed~$v,s'$ apply~\eqref{eq:cy5screen} to every deterministic grid shift before choosing endpoints. Since~$bK_0=8H^{-0.0078}$, a union bound at threshold~$H^{-0.007}/2$ gives~$C_mH^{10-0.0008m}$. For fixed~$D>0$ take~$m>(10+D)/0.0008$. Except on an event of probability at most~$C_DH^{-D}$, the two endpoints give
+\begin{equation}\label{eq:cy5H}
+ b\sum_{i\in\mathcal A}p_i(J)\le H^{-0.007},\qquad
+ \#\mathcal H\le H^{-0.004}/b\,.
+\end{equation}
+If the first bound fails, set~$\mathcal H=\varnothing$. The probability estimate holds for each fixed~$v,s'$. We will integrate the exceptional probability separately at the radial root.
+
+\subsubsection{Dilating the selected points}
+Use a maximum~$m$ of Section~\ref{sec:cy5elig} on~$\mathcal F_m$, with~$1/2\le a_j\le1$, depending only on~$v,s'$ and deterministic parameters. Here~$a_j$ denotes a slope. To achieve this range group the original slopes by~$\beta/2<a_j\le\beta$ for dyadic~$\beta\le1$, then divide the affine functions in each group by~$\beta$. A winner still wins in its group. For dyadic~$1\le s_1\le H^{0.0015}$ set
+\begin{equation*}
+ E^J_{s_1}(T,z')=\{\exists j\in J\cap\mathcal F_m:
+ a_j z'_j\ge h_0,\quad g_j(T)\le4s_1a_j z'_j\}\,.
+\end{equation*}
+In~$\mathfrak I_*$ impose only the restrictions on~$\eta,\|v\|$ in~\eqref{eq:cy5freezepar}. The bounds on~$\|T-a\|$ and~$|\max S|$ are needed later to place the winner in~$J$. Here the threshold~$h_0$ applies to the increment itself, while~$s_1$ enlarges only the allowed deficit. We prove
+\begin{equation}\label{eq:cy5JH}
+ K_k(s_1):=\mathfrak I_*\left[\ind_{\mathcal M_k}
+   \sum_{i\in\mathcal H}\int\ind_{E^J_{s_1}(T,z')}\,\rho_i(dz)\right]
+ \le C_N (k+1)^2\eta^N s_1\,.
+\end{equation}
+At the first witness retain the component of~$q=32s_1z$ as in Section~\ref{sec:cy5elig}. The old row has radius at most~$R_2$. Since~$32s_1R_2/R_*\le32H^{-0.0095}<1$, insertion, replacement and deletion preserve the large points, hence also~$J,\mathcal H$. As before the violations of the raw coordinate restrictions contribute at most~$C_N(k+1)^2\eta^N s_1$.
+
+Suppose~$a_j u'_j\le16s_1a_j z'_j$. The maximum rises by at least~$12s_1a_j z'_j$. If the incoming point supplies at least half this bound at the new first maximizer~$j'$, then
+\begin{equation*}
+ |q_{j'}|\ge6s_1a_j z'_j
+ \ \Longrightarrow\ |z_{j'}|\ge3 z'_j/32
+ \ \Longrightarrow\ |W_{i,j'}|\ge h_0/16\,,
+\end{equation*}
+since~$a_j\ge1/2$ and the source witness has~$e_i(z)<z'_j/1000$.
+
+Condition on the Poisson process above~$R_*$ and fix~$v,s'$. This fixes~$J,\mathcal H$ while leaving the independent laws of the remaining rows and Poisson points unchanged. We have imposed no root or boundary condition in taking these laws. Mark the remaining observations using the image of~$\sum_{i\in\mathcal H}\rho_i$ divided by~$32s_1$, drawing the extra source labels independently of the receiving labels given the locations. Let~$N_1$ be the largest count over faces~$l$ of marked observations with~$|W_{i,l}|\ge h_0/16$. By~\eqref{eq:cy5H} and~$1/(nb^2)\lesssim L$, the conditional mean at each face is at most
+\begin{equation*}
+ C\#\mathcal H/(n s_1 h_0)\lesssim H^{-0.0038}\log(ed)\,.
+\end{equation*}
+Use the exponential count estimate of Section~\ref{sec:cy5elig} with parameter~$0.001\log H$. For sufficiently large~$C_D$, uniformly in~$v,s'$,
+\begin{equation*}
+ \E[(N_1-C_D)_+\mid\mathcal X|_{\{\|q\|>R_*\}},v,s']\lesssim_D H^{-D}\,.
+\end{equation*}
+The selection depends on~$v$, so the conditional~$L^2$ estimate in~\eqref{eq:cy5mask} need not apply to~$N_1$. Up to~$C_D$ use the event mass alone. For the excess drop the event and integrate the conditional bound over~$\|v\|\ge\eta/5$. For~$D>1+0.002(N+1)$ and~$\eta\ge H^{-0.002}$,
+\begin{align*}
+ \mathfrak I_*[\ind_{\mathcal M_k}N_1]
+ &\le C_D\mathfrak I_*[\ind_{\mathcal M_k}]
+       +C_D H^{-D}\nu\{\|v\|\ge\eta/5\}\\
+ &\lesssim_{D,N}\eta^N+H^{1-D}/\eta\lesssim_N\eta^N\,.
+\end{align*}
+
+If the old value supplies half the bound then~$|u'_{j'}|\ge6s_1h_0$. Fix the new configuration and integrate the old value as in Section~\ref{sec:cy5elig}. Its nonzero law is~$\gamma_l=t\rho_l$ on active rows. Since~$|u'_{j'}|\le2|W_{l,j'}|$, its tail is at most~$C/(ns_1h_0)$ without conditioning on occupancy. Weight each marked receiving point by this bound. Their conditional expected number is at most~$\#\mathcal H/(32s_1)$, so the conditional mean of the weighted sum and the individual weight are bounded respectively by
+\begin{equation*}
+ \frac{C\#\mathcal H}{ns_1^2h_0}
+ \lesssim H^{-0.0038}\log(ed),\qquad
+ \frac C{nh_0}\lesssim H^{-0.9998}\,.
+\end{equation*}
+For a weight~$0\le x\le1$, convexity gives~$e^{tx}-1\le x(e^t-1)$ for~$t>0$. The same exponential estimate and truncation at~$C_D$ give~$C_N\eta^N$ before the image factor~$Cs_1$.
+
+It remains to treat~$a_j u'_j>16s_1a_j z'_j$ in receiving row~$l$. After deletion either~$|u'_{j_0}|\ge h_0$ at~$j_0=j_m(T-u')$ or~$E^J_1(T-u',u')$ holds with the original witness~$j$, by the comparison in Section~\ref{sec:cy5elig}.
+
+On the fixed face the old row contributes at most~$C/(nh_0)$. Apply empty-row domination. Drop the retention test but keep the image density for sources in~$\mathcal H$. Since deletion preserves~$\mathcal H$, the total receiving mass with this density for the common background and~$v$ is at most~$\#\mathcal H/(32s_1)$. By~\eqref{eq:cy5H} the contribution including the factor~$Cs_1$ is at most
+\begin{equation*}
+ C_N\eta^N\,\frac{H^{-0.004}}{bnh_0}\lesssim_N\eta^N\,.
+\end{equation*}
+
+Only successful selections contribute to the candidate term, since the source set is empty on failure. All receiving rows are active. After taking out~$32s_1$, a row~$l\in\mathcal H$ has receiving mass at most~$\pi$. For~$l\notin\mathcal H$ keep the original witness. Since~$j\in J$ and~$q_j\ge h_0$, the receiving mass is at most~$p_l(J)\le H^{-0.003}$. After empty-row domination the selected rows give the same integral at level~$k+1$ and scale one. For the others drop the restriction to~$J$ and apply~\eqref{eq:cy5eligmask} with~$s=1$, $\delta_0=1$ and~$\tau=h_0$. Thus
+\begin{equation*}
+ K_k(s_1)\le C_N(k+1)^2\eta^N s_1(1+H^{-0.003}H^{0.0004})
+              +C\pi s_1 K_{k+1}(1)\,.
+\end{equation*}
+At~$s_1=1$ the coefficient~$C\pi$ is below~$1/2$. The finite source mass and~\eqref{eq:cy5mask} bound~$K_k(1)$ uniformly in~$k$ for fixed parameters. Iterate at one and substitute the bound for~$K_{k+1}(1)$ to obtain~\eqref{eq:cy5JH}.
+

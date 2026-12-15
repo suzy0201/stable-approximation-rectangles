@@ -1,0 +1,472 @@
+\section{Replacement on dyadic annuli}\label{sec:part-9}
+
+For two jumps of size~$R$ from the same row, bounding a single increment leaves the power~$R^{1-2\alpha}$. It no longer decays on small annuli when~$\alpha\ge1/2$. To finish Lemma~\ref{lem:uncentered-rectangles}, we use~\eqref{ah:eq:step} on selected pairs in these annuli and the direct increment bound on the discarded pairs. At~$\alpha=1/2$ the cancellation in~$J_R$ saves the cost of counting all the small annuli. The larger radii will still contribute logarithms.
+
+For~$\lambda<2$ we separate the directions~$D$ poorly controlled by the first coordinate from~$G$ in~\eqref{eq:ir-colors}. For~$\lambda\ge2$ we use projected radii and the factor~$1/m_A$ in the strip bound. Recall that~$q=(1-\alpha)/\alpha$, $k=1\vee(n\kappa)$ and~$\mathcal E=I_\alpha+B_\alpha$ as in Section~\ref{ah:sec:hprep}. We continue to assume~$\mathcal E$ small.
+
+\subsection{Spectral mass bound below two}\label{ah:sec:bounded}
+Since~$m_A\asymp1$ for~$\lambda<2$, use ordinary ramps and~$m_0=1$. Choose~$J$ with~$J(1-\alpha)>2\alpha+2$, set~$J_0=4J+4$ in Section~\ref{ah:sec:bootstrap} and choose the exponent~$P>N+4$ for the resulting exponent~$N$.
+
+\subsubsection{Pairs of directions}
+For~$\alpha>1/2$ the extra terms in~\eqref{eq:rawrough} are~$O(n^{-q}+\delta\kappa^q)$, hence~$O(I_\alpha)$ if~$\delta=0$ or~$k$ is bounded. For~$\delta>0$ put~$Q=\delta/(\kappa G_\kappa)$. The two terms in the minimum in~\eqref{eq:mainhet} have ratio~$Q^{1-q}$, so bounded~$Q$ gives~$\delta\kappa^q\lesssim B_\alpha$. If~$\kappa=\delta$ then~$Q\le1$, so in the remaining case of large~$k,Q$ we have~$\kappa=H/n$. We use
+\begin{equation}\label{ah:eq:boundedscale}
+ \rho=(\delta/G_\kappa)^{1/\alpha},\qquad
+ B_\alpha=\delta\kappa\rho^{1-2\alpha}
+ =\kappa^{1/\alpha}G_\kappa Q^q,\qquad
+ b^\alpha=C_b\kappa[\log(e+\min\{Q,k\})]^P\,.
+\end{equation}
+Choose~$C_b$ large and then the lower bounds on~$Q,k$ large. Since~$(b/\rho)^\alpha=C_b\log^P(e+\min\{Q,k\})/Q$, we have~$r_0<b\ll\rho$ and~$bG_\kappa\lesssim B_\alpha$. For~$E\in\{G,D\}$ write~$\nu_{i,E}=\nu_i|_E$ without renormalization. Replace only~$\xi_i=\nu_{i,D}|_{\{\|z\|>b\}}$, leaving the full Poisson process in~$G$ independent.
+
+At~$\alpha=1/2$ even the~$G$ pairs can cost~$1/n$ on each band. We now replace points in both sets of directions. Put~$\bar\kappa=k/n=\kappa\vee n^{-1}$ and take
+\begin{equation*}
+ b_G=(C_b/n)^2,\qquad b_D=(C_b\bar\kappa)^2,\qquad
+ \xi_i=\nu_{i,G}|_{\{\|z\|>b_G\}}+
+       \nu_{i,D}|_{\{\|z\|>b_D\}}\,.
+\end{equation*}
+In both cases large~$C_b$ ensures~$\xi_i(\R^d)\le1/4$ by~\eqref{eq:ir-colors} and cutoffs above~$r_0$. Starting at~$Z$, double~$R$ from~$b$ or~$b_G$ and use~\eqref{ah:eq:der} with
+\begin{equation*}
+ J_R'=I_R,\qquad \beta_i=\xi_i|_{\{\|z\|\le R\}}+s\xi_i|_{I_R}\,.
+\end{equation*}
+The restriction in~$\xi_i$ allows~$b_D$ to fall inside a band. Stop first after a finite band~$I_R$. The probability of any point above~$2R$ in the remaining process or in the corresponding completed rows is~$O(R^{-\alpha})$ by the total tail bound. Keeping the lower points in the rows gives convergence to the endpoint in total variation.
+
+Separate~$\mathcal C_0=G\times G$ from~$\mathcal C_1=\{(y,z): y\in D\text{ or }z\in D\}$. Omit class one when~$\delta=0$. The parameters for the classes present are
+\begin{equation*}
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|cccccc}
+ a' & b_{a'} & \delta_{a'} & \kappa_{a'} & k_{a'} & G_{a'} & \tau_i\\ \hline
+ 0\quad(\alpha=1/2) & b_G & 1 & n^{-1} &1&\log(ed)&\nu_{i,G}\\
+ 1\quad(\alpha=1/2) & b_D &\delta&\bar\kappa&k&G_\kappa&\nu_i\\
+ 1\quad(\alpha>1/2) & b &\delta&\kappa&k&G_\kappa&\nu_{i,D}
+\end{array}
+\end{equation*}
+Put~$\rho_{a'}=(\delta_{a'}/G_{a'})^{1/\alpha}$ and~$P_{a'}=\delta_{a'}\kappa_{a'}$. In class~$a'$ we have~$R>b_{a'}/2$. For~$r\le R$, \eqref{eq:ir-colors} gives
+\begin{equation}\label{ah:eq:pair}
+ \sum_i\int_{I_R}\int_{I_r}\ind_{\mathcal C_{a'}}(y,z)\,\beta_i(dy)\xi_i(dz)
+ \le C P_{a'}r^{-\alpha}R^{-\alpha}\,.
+\end{equation}
+For mixed pairs use the row tail on~$G$ and the total tail on~$D$ in either order. This gives the coefficient~$C\delta/n$ in place of~$CP_1$. For two points in~$D$ use the row and total tails on~$D$, giving~$C\delta\kappa$. In~\eqref{ah:eq:dom} take~$\beta=\kappa_{a'}$ and use the row measure~$\tau_i$ in the table.
+
+\subsubsection{Large radii and smoothing errors}
+Let~$e_*$ be the supremal path error and fix~$0<c_*<1/256$. By~\eqref{eq:rowramp} the smaller increment contributes at most~$C(1+e_*/h)(r\wedge1)$. For~$R\ge c_*\rho_{a'}$, summing~\eqref{ah:eq:pair} with this bound leaves, apart from~$C(1+e_*/h)$,
+\begin{equation*}
+ P_{a'}R^{-\alpha}\sum_{r\le R}(r\wedge1)r^{-\alpha}
+ \lesssim P_{a'}R^{-\alpha}(1\wedge R)^{1-\alpha}\,.
+\end{equation*}
+For~$\alpha>1/2$ the sum in~$R$ is~$O(P_1\rho^{1-2\alpha})=O(B_\alpha)$. At~$\alpha=1/2$ every scale below one costs~$O(P_{a'})$ down to~$(b_{a'}/2)\vee(c_*\rho_{a'})$. Since~$\sqrt{b_{a'}}=C_b\kappa_{a'}$ and~$\sqrt{\rho_{a'}}=\delta_{a'}/G_{a'}$, counting these scales gives
+\begin{equation*}
+ C\sum_{a'} P_{a'}\left[1+\log_+
+    \big(\kappa_{a'}^{-1}\wedge(G_{a'}/\delta_{a'})\big)\right]\lesssim\mathcal E\,.
+\end{equation*}
+Indeed class zero gives the first summand of~$B_{1/2}$ up to constants. Class one gives the second for~$n\kappa\ge1$. If~$0<\delta<1$ and~$n\kappa<1$, then~$\bar\kappa=1/n$ and~$G_\kappa\le L=\log(ed)$, so
+\begin{equation*}
+ \frac{\delta}{n}\big[1+\log\min\{n,G_\kappa/\delta\}\big]
+ \le\frac{1+\log\min\{n,L\}+\delta\log(1/\delta)}n\lesssim B_{1/2}\,.
+\end{equation*}
+
+For~$b_{a'}/2<R<c_*\rho_{a'}$ put
+\begin{equation*}
+ Z_R=\begin{cases}
+ 1\vee\min\{\rho_{a'}/R,R/b_{a'}\}, &\alpha=1/2,\\
+ \min\{k,\rho/R\},&\alpha>1/2 ,
+ \end{cases}
+ \qquad \eta_R=Z_R^{-J},\qquad T_R=C_1\log(e+Z_R)\,.
+\end{equation*}
+By~\eqref{ah:eq:pair} the pairs with~$r<\eta_R R$ contribute at most~$C(1+e_*/h)P_{a'}R^{1-2\alpha}\eta_R^{1-\alpha}$. The remaining pair measure~$\Gamma$ satisfies
+\begin{equation*}
+ g_\Gamma\lesssim P_{a'}R^{-2\alpha}\eta_R^{-\alpha},\qquad
+ r\ge\eta_RR\ge R^{1+J}\,.
+\end{equation*}
+Here~$Z_R\le1/R$, so~$\eta_R^{-\alpha}\le R^{-J\alpha}$. Since~$P_{a'}\le\kappa_{a'}$ and~$J_0=4J+4$, both scale and mass bounds of Section~\ref{ah:sec:bootstrap} hold with~$m_0=1$. All replaced radii are at most~$2R$. Apply~\eqref{ah:eq:step} with~$T=T_R$, keeping~$\Gamma$ fixed under translations. Choose~$C_1$ so that~$T_R^N e^{-c_DT_R}\lesssim Z_R^{-J}$. The third term together with the discarded pairs is bounded by
+\begin{equation*}
+ C(1+e_*/h)P_{a'}R^{1-2\alpha} Z_R^{-J(1-\alpha)}\,.
+\end{equation*}
+At~$\alpha=1/2$ split at~$\sqrt{b_{a'}\rho_{a'}}$. The factor~$Z_R^{-J(1-\alpha)}$ decays geometrically from the lower endpoint up to the split and from the upper endpoint down to it. The sum is~$O((1+e_*/h)P_{a'})$. For~$\alpha>1/2$ use
+\begin{equation*}
+ Z_R^{-J(1-\alpha)}\le (R/\rho)^{J(1-\alpha)}+k^{-J(1-\alpha)},\qquad \delta\kappa b^{1-2\alpha}\lesssim\delta\kappa^q\le k^q n^{-q}\,.
+\end{equation*}
+The two sums are then bounded by~$C(1+e_*/h)(B_\alpha+n^{-q})$. Since~$T_R\lesssim\log(e+\rho_{a'}/R)$ and~$\rho_{a'}\le\delta_{a'}$, the second term of~\eqref{ah:eq:step} sums to at most
+\begin{equation*}
+ C\kappa_{a'}\rho_{a'}^{2-2\alpha}
+ \lesssim P_{a'}\rho_{a'}^{1-2\alpha}\lesssim\mathcal E\,.
+\end{equation*}
+
+\subsubsection{The weighted sum and cancellation at one half}
+Fix a band, a class and a time. In~\eqref{ah:eq:gam} label each output~$u=c'v$ by the row, directions, bands and source, with~$c'=\pm2$ for~$v=z$ and~$c'=\pm4R/r$ for~$v=y$. For~$D\times D$ take the coordinate mark~$W$ from~\eqref{ah:eq:proxy} in the original coordinates at~$v$, then put~$B=c'W$. The two signs use the same conditional law of~$W$ given the row and~$v$. On all other pairs put~$B=u$.
+
+Disintegrate this labeled measure over~$u$ to obtain~$\bar B(u)=\E[B\mid u]$. Before conditioning, the two signs of each source have equal mass and opposite mean contributions. Thus~$\int\bar B\,d\gamma=0$ even for asymmetric rows.
+
+Replace~$u$ by~$\bar B(u)$ in the Poisson sum in~\eqref{ah:eq:J}. The triangle inequality and the mean measure formula bound the change in~$J_R$ by~$\int w_R(u)\|u-\bar B(u)\|\,\nu(du)\le\int\E[\|u-B\|\mid u]\,\gamma(du)$. Only class one contributes. For source~$z$ the coefficient is bounded by~$C\sum_{r\le R}(r/R)\kappa_1r^{-\alpha}\lesssim\kappa_1R^{-\alpha}$. For source~$y$ use~$(r/R)|c'|=4$ and sum over disjoint~$I_r$ with the common coefficient~$C\kappa_1R^{-\alpha}$. On the small bands of class one
+\begin{equation*}
+ \sum_{R>b_1/2} T_R^N\kappa_1R^{-\alpha}\lesssim1\,.
+\end{equation*}
+Indeed~$T_R\lesssim\log(e+R/b_D)$ at~$\alpha=1/2$. Above one half,~$\rho/b\lesssim Q^{1/\alpha}$ gives~$T_R\lesssim\log(e+\min\{k,Q\})$, and~\eqref{ah:eq:boundedscale} has~$P>N$. Both source radii are at most one, so~\eqref{ah:eq:smallproxy} bounds the total weighted error by~$C I_\alpha$, uniformly in the times on all bands.
+
+By the density bound after~\eqref{ah:eq:gam}, $\|w_R(u)\bar B(u)\|\lesssim\kappa_{a'}R^{1-\alpha}$. We also have
+\begin{equation}\label{ah:eq:mean}
+ \int|\bar B_j(u)|\,\gamma(du)\lesssim(\delta_{a'}/n)R^{1-2\alpha}\,.
+\end{equation}
+Outside~$D\times D$ multiply~\eqref{ah:eq:pair} for class zero or the mixed bound for class one by~$(r/R)8R$ and sum. On~$D\times D$, we have~$\|W\|\le4r$ on~$I_r$, so integration of the row tail~$B_0/(nt^\alpha)$ up to~$4r$ gives~$\int_{I_r}|W_j|\,d\nu_i\lesssim r^{1-\alpha}/n$. The aggregate mass of the other point then gives, for sources~$z$ and~$y$ respectively,
+\begin{equation*}
+ C\frac rR\delta r^{-\alpha}\frac{R^{1-\alpha}}n,\qquad
+ C\frac rR\frac Rr\delta R^{-\alpha}\frac{r^{1-\alpha}}n\,.
+\end{equation*}
+Sum over~$r$ to obtain~\eqref{ah:eq:mean}.
+
+For~$\alpha>1/2$ we may sum the absolute jumps in each coordinate. Use~\eqref{ah:eq:benn} with~$V'=C(\delta/n)R^{1-2\alpha}$ and~$D'=C\kappa R^{1-\alpha}$ for the marked sum. Its total contribution is bounded by
+\begin{equation}
+ C\sum_{b\le R<c_*\rho}T_R^N\left[
+ \frac{\delta}{n}R^{1-2\alpha}+
+ \frac{\kappa R^{1-\alpha}\log(ed)}{\log(e+k R^\alpha \log(ed)/\delta)}
+ \right]\,.
+ \label{ah:eq:sum}
+\end{equation}
+In~\eqref{ah:eq:sum} the first terms sum to at most~$C n^{-q}\delta k^{q-1}\log^N(e+k)\lesssim n^{-q}$ since~$b^\alpha\gtrsim\kappa$ and~$T_R\lesssim\log(e+k)$. Write~$z=R/\rho$. Dividing the second sum by~$B_\alpha$ and using~$\log(ed)/G_\kappa\asymp\log(e+k)$ gives the bound
+\begin{equation*}
+ C\sum_{z\le c_*}z^{1-\alpha}\log^N(e+1/z)
+ \frac{\log(e+k)}{\log(e+k z^\alpha\log(e+k))}\,.
+\end{equation*}
+The quotient is bounded for~$z\ge k^{-1/(2\alpha)}$. Below this scale the geometric tail absorbs~$\log(e+k)$.
+
+At~$\alpha=1/2$ the mean bound~\eqref{ah:eq:mean} for the absolute jumps costs~$C\delta_{a'}/n$ on every small band. Summing it would restore a logarithm. Instead, on each band the signed jumps have integral~$\int w_R\bar B\,d\nu=\int\bar B\,d\gamma=0$. Sum them in each coordinate before taking the maximum norm. The compensated sum in~\eqref{ah:eq:signed-benn} is then the sum itself, with~$D=C\kappa_{a'}\sqrt R$ and~$V=C\delta_{a'}/n$. Summing the resulting bounds over the bands gives
+\begin{equation}\label{ah:eq:signed-sum}
+ C\sum_{R<c_*\rho_{a'}}T_R^N
+ \left[\sqrt{\kappa_{a'}\sqrt R\,(\delta_{a'}/n)\log(ed)}
+ +\frac{\kappa_{a'}\sqrt R\,\log(ed)}{\log(e+k_{a'}\sqrt R\,\log(ed)/\delta_{a'})}\right]\,.
+\end{equation}
+Here~$R>b_{a'}/2$. Put~$z=R/\rho_{a'}$. Since~$n\kappa_{a'}=k_{a'}$ and~$\log(ed)/G_{a'}\asymp\log(e+k_{a'})$, the two terms in brackets divided by~$P_{a'}$ satisfy
+\begin{equation*}
+ z^{1/4}\sqrt{\frac{\log(ed)}{G_{a'} k_{a'}}}\lesssim z^{1/4},\qquad
+ \frac{\sqrt z\, \log(ed)/G_{a'}}{\log(e+k_{a'}\sqrt z\, \log(ed)/G_{a'})}
+ \lesssim\begin{cases}\sqrt z,&z\ge k_{a'}^{-1},\\ z^{1/4},&z<k_{a'}^{-1}.\end{cases}
+\end{equation*}
+For~$z<k_{a'}^{-1}$ use~$z^{1/4}\log(e+k_{a'})\lesssim1$. Since~$T_R\lesssim\log(e+1/z)$, \eqref{ah:eq:signed-sum} is~$O(P_{a'})$ by summability of~$z^{1/4}\log^N(e+1/z)$ on dyadic scales. The logarithms counted at large radii remain.
+
+The ramp sandwich gives~$e_*\le Ch+C(1+e_*/h)\mathcal E$. Take~$h=C'\mathcal E$ to get~$e_*\lesssim\mathcal E$. At~$\alpha=1/2$ use the bounded mass endpoint in Section~\ref{sec:rawbase}. The cutoffs agree, so coupling to~$V_i$ and removing the residual Poisson sum adds~$O(\sqrt{b_G}+\delta\sqrt{b_D})=O(n^{-1}+\delta\bar\kappa)$, giving~$\dist(\sum_iV_i,Z)\lesssim\mathcal E$. Above one half this endpoint still contains the entire independent Poisson process in~$G$. We couple the small jumps in~$D$ in Section~\ref{ah:sec:globsmall} and restore~$G$ in Section~\ref{ah:sec:hrestore}.
+
+\subsection{Spectral mass bound at least two}\label{ah:sec:path}
+Here~$\delta=1$. Log-convexity and~$\Gamma(1)=\Gamma(2)=1$ give~$\Gamma(2-\alpha)\le1$. By the reflection formula, $b_\alpha^{-1}=\Gamma(2-\alpha)\sin(\pi(1-\alpha)/2)/(1-\alpha)\le\pi/2$.
+Thus~$H\ge2b_\alpha>1$ by~\eqref{eq:parameters}. If~$H\ge n$ then~$\kappa=1$ and~$B_\alpha\ge1$. In the remaining range~$H<n$, $\kappa=H/n$ and~$k=H$. Put
+\begin{equation*}
+ U=H/\lambda,\qquad Q=1/(\kappa G_\kappa),\qquad \rho=G_\kappa^{-1/\alpha},\qquad
+ F_\alpha^*=\kappa\rho^{1-2\alpha}=\kappa G_\kappa^{1-q}\,.
+\end{equation*}
+For bounded~$Q$, \eqref{eq:rawrough} suffices since~$B_\alpha\asymp\kappa^q$ for~$\alpha>1/2$ and at~$\alpha=1/2$ we have
+\begin{equation*}
+ 1+\log(1/\kappa)\lesssim1+\log\min(1/\kappa,G_\kappa),\qquad n^{-1}\log(en)\lesssim \kappa \log(e/\kappa)\,.
+\end{equation*}
+For~$\alpha>1/2$ the direct comparison also covers bounded~$U$ since~$I_\alpha\gtrsim(\lambda/n)^q=\kappa^qU^{-q}$. Take~$Q$ large and, only for~$\alpha>1/2$, take~$U$ large. Then~$F_\alpha^*\le\mathcal E$ and at~$\alpha=1/2$ we have~$\kappa(1+\log G_\kappa)\lesssim\mathcal E$.
+
+Use~$J,J_0,N,P$ from Section~\ref{ah:sec:bounded} and fix~$J'\ge2/(1-\alpha)$. Set
+\begin{equation*}
+ b^\alpha=\begin{cases}
+ C_b \kappa,&\alpha=1/2,\\
+ C_b \kappa \log^P(e+\min\{U,Q\}),&\alpha>1/2.
+ \end{cases}
+\end{equation*}
+Choosing~$C_b$ and then the lower bound on~$Q$ large gives~$r_0<b\ll\rho$ and~$\xi_i=\nu_i|_{\{\|z\|>b\}}$ of mass at most~$1/4$. In~\eqref{ah:eq:der} start at~$Z$ with~$R=b,2b,\ldots$ and let~$R_*$ be the first such radius at least~$c_*\rho$. Use~$J_R'=I_R$ up to but excluding~$R_*$, then take all radii above~$R_*$ together. Write~$W_s,W_s^{-i}$ for the full and deleted sums at~$\beta_i=\nu_i|_{\{b<\|z\|\le R\}}+s\nu_i|_{J_R'}$.
+
+\subsubsection{The strip along the path}
+Let~$e_*$ now be the supremal error on this path. If it vanishes, only the endpoint remains. Otherwise fix~$A$ and a time giving at least~$e_*/2$. Since the total intensity is~$\nu$, \eqref{eq:ir-witness} at zero for both laws gives~$me_*\lesssim1$ with~$m=m_A$. Fix~$\omega>0$ small enough that~$h=\omega me_*<1/128$. Keep the rectangle and this width in~$V_A$ fixed throughout the path. Each nonempty level has comparable mass after reweighting. The strip estimate following~\eqref{eq:ir-witness} gives~$C_\omega l/m$ for a projected increment of size~$l\le1/16$ after a translation of projected radius at most~$1/16$, at every time and also after deleting a row.
+
+\subsubsection{Discarded pairs}
+For~$R<R_*$ take~$\theta=1/(4J)$ and
+\begin{equation*}
+ Z_R=\begin{cases}
+ [\min\{\rho/R,R/b\}]^\theta,&\alpha=1/2,\\
+ \min\{U,\rho/R\},&\alpha>1/2,
+ \end{cases}
+ \quad \eta_R=Z_R^{-J},\qquad T_R=C_1\log(e+Z_R)\,.
+\end{equation*}
+Discard first~$r<\eta_R R$, then~$r_A(y)\le\eta_R r$, then~$r_A(z)\le\eta_R^{J'}R$. Both radii are at most~$2R<1/16$. For the first two parts use the row tail of~$z$ and~$\int_{\{r_A\le v\}}r_A\,d\nu\lesssim mv^{1-\alpha}$ for~$y$. The factor~$m$ cancels, leaving
+\begin{equation*}
+ C_\omega \kappa R^{-\alpha}
+ \left[(\eta_R R)^{1-\alpha}+
+             \sum_{r\le R}(\eta_R r)^{1-\alpha}\right]
+ \le C_\omega \kappa R^{1-2\alpha}\eta_R^{1-\alpha}\,.
+\end{equation*}
+For the third part use the row tail of~$y$ above~$\eta_R R$ and integrate in~$z$ to get
+\begin{equation*}
+ C_\omega\kappa(\eta_RR)^{-\alpha}(\eta_R^{J'}R)^{1-\alpha}
+ \lesssim_\omega \kappa R^{1-2\alpha}\eta_R^{1-\alpha}
+\end{equation*}
+since~$J'(1-\alpha)\ge2$. For the remaining measure~$\Gamma$, use~$r_A(y)>\eta_R^2R$ and the row tail of~$z$ to get
+\begin{equation}
+ g_\Gamma\le C m \kappa R^{-2\alpha}\eta_R^{-2\alpha},\qquad
+ r\ge \eta_R R\ge R^{1+J}\,.
+ \label{ah:eq:gtot}
+\end{equation}
+Since~$Z_R\le1/R$, the extra mass factor~$\eta_R^{-2\alpha}$ is at most~$R^{-2\alpha J}\le R^{-J_0}$. Section~\ref{ah:sec:bootstrap} therefore applies with~$m_0=m$. For each fixed~$a_1>\max(2\alpha-1,q)$ we have
+\begin{equation}\label{ah:eq:geom}
+ \sum_{b\le R<R_*}\kappa R^{1-2\alpha} Z_R^{-a_1}\lesssim_{a_1} F_\alpha^*+I_\alpha\,.
+\end{equation}
+At~$\alpha=1/2$ split at~$\sqrt{b\rho}$ and sum two geometric series. For~$\alpha>1/2$ bound~$Z_R^{-a_1}$ by~$(R/\rho)^{a_1}+U^{-a_1}$. The two sums are bounded by~$C_{a_1}F_\alpha^*$ and~$C\kappa^q U^{-a_1}\lesssim I_\alpha$, respectively. Taking~$a_1=J(1-\alpha)$ gives a total of~$O_\omega(\mathcal E)$.
+
+\subsubsection{Retained pairs}
+The restriction defining~$\Gamma$ uses only~$A,R,s$. Keep it fixed at every ramp level and under translation. Each nonempty level has mass comparable to~$m$ by the threshold comparison after~\eqref{eq:ir-witness}. Take~$\tau_i=\nu_i$, $\beta=\kappa$ in~\eqref{ah:eq:dom} and~$T=T_R$, $m_0=m$ in~\eqref{ah:eq:step}. Choose~$C_1$ large enough that~$T_R^N Z_R^{2\alpha J}e^{-c_DT_R}\lesssim Z_R^{-J(1-\alpha)}$. By~\eqref{ah:eq:gtot} and~\eqref{ah:eq:geom} the third terms sum to~$O(\mathcal E)$. The second sum is~$O(\kappa)$ since~$T_R\lesssim\log(e+\rho/R)$. We are left to prove, uniformly in the time on each band,
+\begin{equation}\label{ah:eq:Jtarget}
+ \frac1m\sum_{b\le R<R_*} T_R^N J_R\lesssim\mathcal E\,.
+\end{equation}
+
+\subsubsection{The last band}
+For the last band~\eqref{ah:eq:der} uses a submeasure of~$\nu_i(dy)\nu_i(dz)\ind_{\{\|z\|>R_*\}}$ in row~$i$. Apply~\eqref{eq:projected-pairs} with~$L=R_*$. For~$t>0$ the original cutoff gives~$\nu_i\{\|z\|>R_*,\,r_A(z)>t\}\lesssim\kappa(t\vee R_*)^{-\alpha}$. Splitting at~$R_*$ and including~$O_\omega(\kappa)$ for a large projected point gives
+\begin{equation*}
+ C_\omega\kappa\left(1+\frac{R_*^{1-2\alpha}}{1-\alpha}
+ +\int_{R_*}^{1/16}t^{-2\alpha}\,dt\right)
+ \lesssim_\omega
+ \begin{cases}
+ \kappa[1+\log(1/\rho)],&\alpha=1/2,\\
+ \kappa\rho^{1-2\alpha},&\alpha>1/2\,.
+ \end{cases}
+\end{equation*}
+Since~$R_*\asymp\rho$, the integral at~$\alpha=1/2$ costs a logarithm with~$\log(1/\rho)=2\log G_\kappa$. Large~$Q$ gives~$G_\kappa<1/\kappa$, so~\eqref{eq:mainhet} covers this cost. Above one half the bound is~$O_\omega(F_\alpha^*)$. Both are~$O_\omega(\mathcal E)$.
+
+\subsubsection{The weighted sum}
+Write~$x=R/\rho$ and~$J_1=JJ'+J$. At~$\alpha=1/2$ first consider~$x\le H^{-\epsilon}$ with~$0<\epsilon<1/[8(J_1+1)]$. Evenness of~$\gamma$ centers the sum in~\eqref{ah:eq:J}. By~$w_R\lesssim\kappa/\sqrt R$, its support and the marginal tails,
+\begin{equation*}
+ \int w_R(v)^2v_j^2\,\nu(dv)\lesssim \kappa^2\sqrt R,\qquad
+ \sup_v w_R(v)\|v\|\lesssim \kappa \sqrt R\,.
+\end{equation*}
+The absolute first moment in each coordinate is at most~$C\kappa R^{-1/2}\int_0^{8R}t^{-1/2}\,dt\lesssim\kappa$. Apply~\eqref{ah:eq:signed-benn} with~$D=C\kappa\sqrt R$ and~$V=C\kappa$, keeping the signs until the coordinate sums are formed. Bounding the logarithm in the denominator below by one and using~$\log(ed)/G_\kappa\asymp\log(e+H)$ gives
+\begin{equation*}
+ J_R\lesssim \kappa (R^{1/4}\sqrt{\log(ed)}+\sqrt R \log(ed))
+ \lesssim \kappa (x^{1/4}\sqrt{\log(e+H)}+x^{1/2}\log(e+H))\,.
+\end{equation*}
+As~$T_R\lesssim\log(e+1/x)$, summation up to~$H^{-\epsilon}$ absorbs any fixed power of~$\log(e+H)$ and contributes~$O(\kappa)$ to~\eqref{ah:eq:Jtarget}.
+
+On the remaining bands at~$\alpha=1/2$ and on all small bands at~$\alpha>1/2$ we may bound absolute contributions separately. In each case retain the row, source~$v_0$ and multiplier~$c'$ of each output~$v=c'v_0$ in~\eqref{ah:eq:gam}. Write~$v_0=W+E$ by~\eqref{ah:eq:proxy} in the original coordinates. Conditioning on~$v$ gives
+\begin{equation*}
+ w_R(v)|v_j|\le
+ w_R(v)\E[|c'||W_j|\mid v]+w_R(v)\E[|c'||E_j|\mid v]
+\end{equation*}
+with both terms set to zero where the density vanishes.
+
+\subsubsection{Contribution of the coordinate marks}
+Set~$\ell_R=\min\{\lambda,m Z_R^{J_1}\}$. The projected tails supply factors~$m\eta_R^{-\alpha}$ for~$y$ and~$m\eta_R^{-\alpha J'}$ for~$z$, the original tails~$C\lambda$. Thus the eligible masses are at most~$C\ell_R r^{-\alpha}$ and~$C\ell_R R^{-\alpha}$.
+
+The~$W$ term has jumps bounded by~$C\kappa R^{1-\alpha}$. By~$\int_{I_r}|W_j|\,d\nu_i\lesssim r^{1-\alpha}/n$, the coordinate means from~$z$ and~$y$ are bounded respectively by
+\begin{equation*}
+ C\frac rR\ell_R r^{-\alpha}\frac{R^{1-\alpha}}n,\qquad
+ C\frac rR\frac Rr\ell_R R^{-\alpha}\frac{r^{1-\alpha}}n\,.
+\end{equation*}
+Summing in~$r$ gives the coordinate bound~$V'=C(\ell_R/n)R^{1-2\alpha}$. Using~$D'=C\kappa R^{1-\alpha}$ and~$n\kappa=H$ in~\eqref{ah:eq:benn} gives
+\begin{equation}
+ C\sum_R\frac{T_R^N}m\left[
+ \frac{\ell_R}n R^{1-2\alpha}
+ +\frac{\kappa R^{1-\alpha}\log(ed)}{\log(e+H R^\alpha \log(ed)/\ell_R)}\right]\,.
+ \label{ah:eq:Wsum}
+\end{equation}
+At~$\alpha=1/2$ only~$x>H^{-\epsilon}$ remains. By~$\ell_R\le m x^{-J_1}$ the first terms of~\eqref{ah:eq:Wsum} sum to at most~$C H^{\epsilon J_1}\log^{N+1}(e+H)/n\lesssim\kappa$. For~$\alpha>1/2$ use~$\ell_R\le\lambda$, $T_R\lesssim\log(e+U)$ and~$b^\alpha\gtrsim\kappa$. The bound becomes~$C(\lambda/n)^q U^{q-1}\log^N(e+U)\lesssim I_\alpha$.
+
+Using~$\ell_R\le m x^{-J_1}$ and~$\rho^\alpha\log(ed)\asymp\log(e+H)$, the second sum divided by~$F_\alpha^*$ is at most
+\begin{equation*}
+ C\sum_{x\le c_*} x^{1-\alpha}\log^N(e+1/x)
+ \frac{\log(e+H)}{m\log(e+c H x^{\alpha+J_1}\log(e+H)/m)}\,.
+\end{equation*}
+For~$m\ge H^{1/4}$ bound the denominator's logarithm below by one. Otherwise it is comparable to~$\log(e+H)$ on~$x\ge H^{-1/[4(\alpha+J_1)]}$. The smaller scales absorb~$\log(e+H)$ by geometric decay.
+
+\paragraph{Error of the marks.}
+Here~$\lambda\ge2$, so the cutoff~$u$ in~\eqref{ah:eq:cut} is available. Before conditioning, fix a label~$a'$ recording~$(r,R)$, the choice of input ($y$ or~$z$) and the sign of~$c'$. For this label we integrate over both inputs and sum over all rows. Denote its part of~$\gamma$ by~$\gamma_{a'}$ and put~$w_{a'}=d\gamma_{a'}/d\nu$. Its share of the error term at~$v$ is~$w_{a'}(v)\E[|c'||E_j|\mid v,a']$, taken as zero where~$w_{a'}=0$. Indeed, the conditional probability of this label given~$v$ is~$w_{a'}(v)/w_R(v)$ where~$w_R(v)>0$. This accounts for overlapping images of different bands.
+
+For~$\|E\|>2u$ we have~$\|D_i\|>u$ and~$\|E\|\le2\min(\|D_i\|,\|v_0\|)$. Bound the expected sum of the norms using~$\|v_0\|\le1$, $(r/R)|c'|\le4$ and the row mass bound~$C\kappa r^{-\alpha}$ for the other point. By~\eqref{ah:eq:cut} the cost is at most~$C\kappa r^{-\alpha}I_\alpha$.
+
+For~$\|E\|\le2u$ both density estimates following~\eqref{ah:eq:gam} give~$w_{a'}\lesssim(r/R)\kappa r^{-\alpha}$. The factor~$r/R$ cancels the possible enlargement~$4R/r$ of a jump from~$y$. To estimate the mean, integrate over the source and use the aggregate coordinate tail of~$E$. The bounds for jump size and coordinate mean are respectively
+\begin{equation*}
+ C\kappa r^{-\alpha}u,\qquad C\kappa r^{-\alpha}\int_0^{2u}v^{-\alpha}\,dv
+ \lesssim\kappa r^{-\alpha}u^{1-\alpha}\,.
+\end{equation*}
+For~$u>0$ apply~\eqref{ah:eq:benn} to get~$C\kappa r^{-\alpha}\psi(u)\lesssim\kappa r^{-\alpha}I_\alpha$. For~$u=0$ this part vanishes.
+
+Every contributing band here has~$r\ge b$. Since~$R/b$ and~$R/r$ are powers of two, $r<b$ would imply~$2r\le b$, contrary to~$\|y\|>b$. For~$\alpha>1/2$, $r\ge\eta_RR$ gives~$R/r\le U^J$, while~$R<\rho$ and~$r\ge b$ give~$R/r\le\rho/b\lesssim Q^{1/\alpha}$. For fixed~$r$ there are at most~$C\log(e+\min\{U,Q\})$ possible bands~$R\ge r$. Also~$Z_R\le\min\{U,\rho/b\}$, so~$T_R\lesssim\log(e+\min\{U,Q\})$. Including~$T_R^N$ and summing the geometric series in~$r$ gives
+\begin{equation*}
+ C I_\alpha \kappa b^{-\alpha}\log^{N+1}(e+\min(U,Q))\lesssim I_\alpha\,.
+\end{equation*}
+At~$\alpha=1/2$, $Z_R\le(R/b)^{1/(4J)}$ gives~$r\ge R\eta_R\ge b(R/b)^{3/4}$. With~$R=2^jb$ the bound is
+\begin{equation*}
+ C I_{1/2}\sum_{R} T_R^N\sum_{R\eta_R\le r\le R} \kappa r^{-1/2}
+ \lesssim I_{1/2}\frac{\kappa}{\sqrt b}
+ \sum_{j\ge0}(1+j)^N 2^{-3j/8}\lesssim I_{1/2}\,.
+\end{equation*}
+This proves~\eqref{ah:eq:Jtarget}.
+
+\subsubsection{Endpoint of the interpolation}
+Since the stable ramp error is~$O(h/m)$, we have~$e_*/2\le C_\omega\mathcal E+C\omega e_*$. Fix~$\omega$ small and absorb. The endpoint has independent single-point rows above~$b$ and an independent Poisson process at radii at most~$b$. At~$\alpha=1/2$ the projected endpoint estimate of Section~\ref{sec:rawbase} gives~$\dist(\sum_iV_i,Z)\lesssim e_*+\sqrt b\lesssim\mathcal E$.
+
+\subsection{Coupling small jumps for \texorpdfstring{$1/2<\alpha<1$}{1/2 < alpha < 1}}\label{ah:sec:globsmall}
+Above one half the elementary endpoint estimate can cost~$b^{1-\alpha}$ even for bounded spectral mass. We reduce the cost by keeping the largest projected point in each row. We work at the endpoints of Sections~\ref{ah:sec:bounded} and~\ref{ah:sec:path} outside the range covered by~\eqref{eq:rawrough}. For~$\lambda<2$ use~$\tau_i=\nu_{i,D}$ with the full~$G$ process as independent background. For~$\lambda\ge2$ use~$\tau_i=\nu_i$. In both cases~$\kappa=H/n$, $k=H$ and
+\begin{equation*}
+ Q=\frac{\delta}{\kappa G_\kappa},\qquad
+ B_\alpha=\kappa^{1/\alpha}G_\kappa Q^q\le\mathcal E,\qquad
+ \frac{bG_\kappa}{B_\alpha}\lesssim Q^{-q}\log^{P/\alpha}(e+Q)\lesssim1\,.
+\end{equation*}
+For~$\lambda\ge2$ we also have~$b\log(1/\kappa)\lesssim\kappa$ since~$Q\le1/\kappa$ and~$1/\alpha>1$.
+
+\subsubsection{Removing the lowest radii}
+Remove the Poisson points of radius at most~$r_0$ in~$D$ for~$\lambda<2$ and in all directions for~$\lambda\ge2$. In the first case the removed sum is independent of the rest and has expected norm at most~$C\delta r_0^{1-\alpha}\lesssim n^{-q}$. Apply~\eqref{eq:ir-transfer} with this sum as one row, its replacement zero and the small-ball radius four times the expectation bound.
+
+For~$\lambda\ge2$ the absolute coordinate mean sums are~$O(a^{1-\alpha})$. Use~\eqref{ah:eq:globsmall-chord} with~$v=a$, $\eta=\mathcal E$. For the alternative bound sum the radii. Since~$r_0\lesssim a$, the log moment generating function at~$1/(Ca)$ is at most~$C a^{-1}\int_{\|z\|\le r_0}\|z\|\,\nu(dz)\lesssim\lambda a^{-\alpha}=n$. Thus
+\begin{equation*}
+ \left\|\sum_{\|z\|\le r_0}z\right\|
+ \lesssim \min\{\psi(a)+a\log(1/\mathcal E),na\}
+\end{equation*}
+outside probability~$O(\mathcal E+e^{-cn})$. Since~$\mathcal E\ge I_\alpha\ge a^{1-\alpha}$, we have~$a\log(1/\mathcal E)\lesssim a^{1-\alpha}$. The minimum is therefore~$O(I_\alpha)$ by~\eqref{eq:mainraw}. Test the two sums on nested rectangles and use~\eqref{eq:actwosided} at~$Z$.
+
+Write~$S$ for the sum after this removal, so~$\dist(S,Z)\lesssim\mathcal E$. Split the remaining small Poisson points independently by the row intensities. Row~$i$ of~$S$ consists of a single point of nonzero law~$\tau_i|_{\{\|v\|>b\}}$ and an independent Poisson process of intensity~$\tau_i|_{\{r_0<\|v\|\le b\}}$. The desired sum~$S'$ has rows~$\operatorname{Ber}(\tau_i)$ and the same background.
+
+\subsubsection{Keeping the largest projected point}
+For fixed~$A$ take
+\begin{equation*}
+ (P_A v,m)=
+ \begin{cases}
+ (v,\delta),&\lambda<2,\\
+ ((w_f\ell_f v)_f,m_A),&\lambda\ge2 .
+ \end{cases}
+\end{equation*}
+Write~$\bar\nu_i$ for the image of~$\tau_i$ under~$P_A$ with zero removed. Its sum over the rows has tail at most~$Cmr^{-\alpha}$ above~$r$, by~\eqref{eq:ir-colors} for~$\lambda<2$ and by the tail of~$r_A$ otherwise. Domination by the corresponding homogeneous measure excludes positive radial atoms.
+
+Keep the point of largest radius in each nonempty projected row. Its nonzero law~$\gamma_i$ is dominated by~$\bar\nu_i$. As~$\bar\nu_i$ has mass at most one, the mass of~$\bar\nu_i-\gamma_i$ is at most the empty probability. In an empty row divide this residual measure by the empty probability and complete at zero. Skip the insertion if this probability is zero. Independent choices give~$P_A S'$. For fixed~$A$ lift the coupling by sampling the original sums conditionally on their projections. The coupling may depend on~$A$, while the marginal laws of~$S,S'$ stay fixed.
+
+At most one radius per projected row exceeds~$b$. Thus omitted and inserted points have radii at most~$b$ and each collection has mean measure~$\bar\nu_i-\gamma_i$. On~$I_r=\{r<\|z\|\le2r\}$, with~$Q_i(r)=\bar\nu_i\{\|z\|>r\}$,
+\begin{equation}\label{ah:eq:globsmall-loss}
+ (\bar\nu_i-\gamma_i)|_{I_r}\le Q_i(r)\bar\nu_i|_{I_r},
+ \qquad \sum_i Q_i(r)\lesssim m r^{-\alpha}\,.
+\end{equation}
+To count omissions, test on a subset of~$I_r$. An omitted point there requires a competitor above~$r$. For a Poisson candidate use~\eqref{eq:acmecke} to remove the candidate first. The remaining process and the independent single point have expected count~$Q_i(r)$ above~$r$. For a single-point candidate only the independent process can compete, with expected count at most~$Q_i(r)$. Integrate these bounds over the candidate.
+
+\subsubsection{Coordinate errors}
+After the matching, restrict the law of~$(Y_i,V_i)$ to~$V_i$ in the directions of~$\tau_i$ and disintegrate over~$z=P_AV_i\ne0$. Use the resulting kernel~$K_i(z,\cdot)$ under the combined intensity~$\bar\nu_i$. A point of original radius above~$b$ may project into a small band. We draw the auxiliary mark using only~$i,z$, even in this case.
+
+Draw marks~$(Y,V)$ independently at distinct points and share the mark at a common point. Conditional on both projected configurations and the matching, the marks at either endpoint have the product law of the kernels at that endpoint. This law depends only on its own configuration, so the initial single point and Poisson process remain independent after marking. The marked mean measure of both omissions and insertions in row~$i$ is~$(\bar\nu_i-\gamma_i)(dz)\,K_i(z,dY\,dV)$. Write~$D=\|V-Y\|$ in the mark bounds only and put
+\begin{equation*}
+ W=P_AY\,\ind_{\{\|P_A(Y-V)\|\le\|z\|/2\}},\qquad E=z-W\,.
+\end{equation*}
+By~\eqref{ah:eq:proxy}, $\|W\|\le2\|z\|$, $\|E\|\le2\min(D,\|z\|)$ and~$\bar\nu_i\{|W_j|>s\}\le B_0 n^{-1}s^{-\alpha}$, writing~$\bar\nu_i$ also for the marked measure.
+
+For~$\lambda<2$ replace only the points of radius at most~$b$ in the rows with~$\tau_i=\nu_{i,D}$ in~$S,S'$ by~$W$, obtaining~$S_0,S'_0$. Keep the same independent Poisson process in~$G$ unchanged in both sums. At either endpoint the small points in these rows have combined intensity~$\sum_i\tau_i|_{\{\|z\|\le b\}}$, so~\eqref{ah:eq:smallproxy} bounds the sum of the expected norms of the changes by~$C I_\alpha$.
+
+In the transfer from~$S$ to~$S_0$, take radius zero in~\eqref{eq:ir-transfer}. Each starting row is empty with probability at least~$3/(4e)$ since its large point has probability at most~$1/4$ and its Poisson intensity has mass at most one. In the transfer from~$S'_0$ to~$S'$ take radius~$2b$, since~$\|W\|\le2b$ on the small points and the final large point has probability at most~$1/4$. This gives
+\begin{equation*}
+ \dist(S_0,Z)\lesssim\dist(S,Z)+I_\alpha,\qquad
+ \dist(S',Z)\lesssim\dist(S'_0,Z)+I_\alpha+b\,.
+\end{equation*}
+
+For~$\lambda\ge2$ common marks cancel. Dominate the absolute errors on omitted and inserted points separately by the nonnegative sums over the full starting and final collections. Each has independent single-point rows, with an independent Poisson process at the start, and marked intensity~$\bar\nu_i$ in row~$i$.
+
+On~$\|z\|\le b<1$ we have~$\|E\|\le2(1\wedge D)$ and~$\|E\|>2u$ implies~$D>u$. Thus the sum of error norms exceeding~$2u$ has mean~$O(I_\alpha)$ by~\eqref{ah:eq:cut} and jumps at most~$2b$. The exponential bound at~$1/(2b)$ gives~$O(I_\alpha+b\log(1/\kappa))$ outside probability~$O(\kappa)$. For smaller errors the coordinate tails and~\eqref{ah:eq:cut} give
+\begin{equation*}
+ \sum_i\int |E_j|\ind_{\{\|E\|\le2u\}}d\bar\nu_i\lesssim u^{1-\alpha},\qquad
+ \psi(u)+u\log(1/\mathcal E)\lesssim I_\alpha\,.
+\end{equation*}
+Indeed, integrate the coordinate tail to~$2u$ and use~$u^{1-\alpha}\lesssim I_\alpha\le\mathcal E$ for the logarithmic term. Apply~\eqref{ah:eq:globsmall-chord} with~$v=u$, $\eta=\mathcal E$ if~$u>0$. At~$u=0$ this part is zero.
+
+For~$W$ on~$\|z\|\le a$ integrate the row tail up to~$2a$ and sum over~$i$ to obtain coordinate means of order at most~$a^{1-\alpha}$. Apply~\eqref{ah:eq:globsmall-chord} with~$v=a$, $\eta=\mathcal E$. The count at either end is dominated by~$n$ plus a Poisson variable of mean at most~$n$, hence is~$O(n)$ outside probability~$e^{-cn}\lesssim n^{-q}$. Using also~$\|W\|\le2a$ gives~$O(\min\{\psi(a),na\})$.
+
+\subsubsection{Exponential moments of omitted and inserted points}
+Set~$r_{\min}=r_0$ for~$\lambda<2$ and~$r_{\min}=a$ otherwise. Sum only over~$r=2^{-j-1}b$, $j\ge0$, with~$2r>r_{\min}$, restricting~$I_r$ to~$(r_{\min},b]$. For either collection and a fixed coordinate~$f$ let~$U_i$ sum~$|W_f|$ over its points in the band of row~$i$. For~$0\le tr\le c_1\log(e+nr^\alpha)$ we have
+\begin{equation}\label{ah:eq:globsmall-mgf}
+ \sum_i\log\E e^{tU_i}
+ \le \sum_i\E(e^{tU_i}-1)
+ \le C t e^{Ctr} V_r,\qquad V_r=\frac mn r^{1-2\alpha}\,.
+\end{equation}
+For inserted points use~\eqref{ah:eq:globsmall-loss}, $|W_f|\le4r$ and~$\int_{I_r}|W_f|\,d\bar\nu_i\lesssim r^{1-\alpha}/n$.
+
+For omissions in row~$i$ let~$S_i^r$ sum~$|W_f|$ over the starting band and~$N_i^r$ count all starting points above~$r$. Even on the last band~$nr^\alpha>2^{-\alpha}nr_{\min}^\alpha\ge1$, since~$nr_0^\alpha=R_0^\alpha\ge2^\alpha$ in the first case and~$na^\alpha=\lambda\ge2$ in the second. For small~$c_1$ we have
+\begin{equation*}
+ \log\E e^{tS_i^r}\le C tr e^{4tr}/(nr^\alpha)\le C,\qquad
+ \E[N_i^r e^{tS_i^r}]\le C e^{4tr}Q_i(r)\,.
+\end{equation*}
+For the first bound use convexity on~$[0,4r]$ and the coordinate integral above. With~$x=nr^\alpha\ge1$, the resulting bound is at most~$C c_1\log(e+x)(e+x)^{4c_1}/x$, uniformly bounded for~$c_1\le1/8$. For the second integrate the single point and apply~\eqref{eq:acmecke} to the Poisson count. Each point adds at most~$4r$ to~$S_i^r$.
+
+Now~$e^{tU_i}-1\le t U_i e^{tS_i^r}$. Removing an omitted Poisson point by~\eqref{eq:acmecke} leaves a competitor above~$r$, so the remaining count bounds the indicator. For an omitted single point condition on it and use the Poisson count alone. Reinsertion adds at most a factor~$e^{4tr}$, giving
+\begin{equation*}
+ \E(e^{tU_i}-1)\le Ct e^{8tr} Q_i(r)\int_{I_r}|W_f|\,d\bar\nu_i\,.
+\end{equation*}
+Summing by~\eqref{ah:eq:globsmall-loss} proves~\eqref{ah:eq:globsmall-mgf}.
+
+For~$\lambda<2$ the exponential in~\eqref{ah:eq:shelltail} alone is constant in~$n$ at fixed~$d,j,z$. We also need the probability of lying in a strip. The displacement depends on the same rows as the sum, so we estimate the two events jointly. With~$S_0$ including the independent process in~$G$, put~$e_0=\dist(S_0,Z)\lesssim\mathcal E$ and use the signed maximum
+\begin{equation*}
+ A_v=\left\{\left|\max_f(\ell_f S_0-t_f)\right|\le v\right\}\,,\qquad v\ge0\,.
+\end{equation*}
+If each modified starting row lies within~$b_0$ with probability at least~$c$, then for nonnegative functions~$U_i$ of the respective coupled rows,
+\begin{equation}
+ \E\left[\ind_{A_v}\exp(t\textstyle\sum_i U_i)\right]
+ \le C_c(v+b_0+e_0)\exp\left(C_c\textstyle\sum_i\E(e^{tU_i}-1)\right),\qquad t\ge0\,.
+ \label{ah:eq:shellmgf}
+\end{equation}
+Expand the product of~$1+(e^{tU_i}-1)$. For the term indexed by~$J$ fix the entire coupled rows in~$J$. The remaining sum, including the background, must hit a translated strip. Restore independent copies of the modified starting rows in~$J$. With probability at least~$c^{|J|}$ all lie within~$b_0$, moving the unweighted maximum by at most~$|J|b_0$.
+
+For arbitrary positive weights, subtracting the strict lower sublevel from the closed upper one compares strips with error at most~$2e_0$ as in Section~\ref{sec:rawbase}. Here~\eqref{eq:actwosided} for the unweighted maximum gives conditional probability at most~$C c^{-|J|}(v+|J|b_0+e_0)$. Use~$1+|J|\le2^{|J|}$ and independence across rows. After factoring out~$C(v+b_0+e_0)$, the sum is bounded by~$\prod_i[1+(2/c)\E(e^{tU_i}-1)]$. Bound each factor by its exponential majorant.
+
+\subsubsection{Summing the bands}
+Write~$\widehat m=m/\delta$, equal to~$1$ or~$m_A$, respectively. Set
+\begin{equation*}
+ L_j=\begin{cases}
+ \log(ed)+j+1,&\lambda<2,\\
+ \log(ed)+\log(1/\kappa)+j+1,&\lambda\ge2.
+ \end{cases}
+\end{equation*}
+For either collection let~$Z_j$ be the maximum of the coordinate sums on band~$j$. Take~$t=c_2/r$ in~\eqref{ah:eq:globsmall-mgf} and, for~$\lambda<2$, use~\eqref{ah:eq:shellmgf} with~$b_0=2b$. The moment cost in the exponent is at most~$CV_r/r$. With~$h_j=C_2(V_r+rL_j)$ and~$C_2$ large, a union bound over at most~$2d$ coordinates gives, for~$z\ge1$,
+\begin{equation}\label{ah:eq:shelltail}
+ \begin{aligned}
+ \PP\{Z_j>zh_j,\ A_v\}&\le C(v+b+e_0)e^{-2zL_j} &&(\lambda<2),\\
+ \PP\{Z_j>zh_j\}&\le Ce^{-2zL_j} &&(\lambda\ge2).
+ \end{aligned}
+\end{equation}
+The last band has~$r_{\min}/2<r\le r_{\min}\asymp a$. Since~$na^\alpha=\lambda$, summing over the retained bands gives
+\begin{equation*}
+ \sum_rV_r\lesssim(m/n)a^{1-2\alpha}\lesssim \widehat m I_\alpha,\qquad \sum_jr(L_j-\log(ed))\lesssim B_\alpha\,.
+\end{equation*}
+The first sum uses~$1-2\alpha<0$ and~$(m/n)a^{1-2\alpha}=(m/\lambda)a^{1-\alpha}$. The second uses~$\sum_j r(j+1)\lesssim b\lesssim B_\alpha$ and, for~$\lambda\ge2$, $b\log(1/\kappa)\lesssim\kappa\le B_\alpha$. If~$\max(\widehat m,Q)\ge k^{1/4}$, then
+\begin{equation*}
+ \frac{b \log(ed)}{\widehat m B_\alpha}
+ \lesssim\frac{\log(e+k)\log^{P/\alpha}(e+Q)}{\widehat m Q^q}\lesssim1\,.
+\end{equation*}
+Hence~$\sum_j h_j\lesssim\widehat m\mathcal E$.
+
+If~$\widehat m,Q<k^{1/4}$ put~$\ell=\log(e+k)$. Retain these choices for~$r<b/\ell^2$, where~$\sum r\log(ed)\lesssim b\log(ed)/\ell^2\lesssim B_\alpha$. On the other bands~$b^\alpha\gtrsim\kappa$ and~$\kappa G_\kappa=\delta/Q$ give
+\begin{equation*}
+ nr^\alpha\gtrsim k/\ell^{2\alpha},\qquad
+ \frac{r\log(ed)}{V_r}=\frac{nr^{2\alpha}\log(ed)}{m}
+ \gtrsim\frac{k\ell}{\widehat m Q\ell^{4\alpha}}\gtrsim k^{1/3}\,.
+\end{equation*}
+Take~$t=c_3\ell/r$. This is allowed in~\eqref{ah:eq:globsmall-mgf} for small~$c_3$ since~$\log(e+nr^\alpha)\gtrsim\ell$. The exponent is at most~$C\ell e^{Cc_3\ell}k^{-1/3}\log(ed)\lesssim\log(ed)$. Hence~$h_j=C_2 rL_j/\ell$ gives~\eqref{ah:eq:shelltail}. Summing now costs~$\sum r\log(ed)/\ell\lesssim bG_\kappa\lesssim B_\alpha$ for the dimension term, as required.
+
+For~$\lambda<2$ put~$h_0'=b+e_0+\sum_{\rm both\ collections}\sum_j h_j\lesssim\mathcal E$. Common marks and the shared~$G$ process cancel in~$S_0-S'_0$. A crossing with displacement at most~$h_0'$ implies~$A_{h_0'}$. With displacement in~$(2^l h_0',2^{l+1}h_0']$ it implies both~$A_{2^{l+1}h_0'}$ and~$Z_j>2^lh_j$ for some collection and band, since the displacement is at most the sum of all~$Z_j$. By~\eqref{ah:eq:shelltail} the crossing probability is bounded by
+\begin{equation*}
+ C(h_0'+e_0)+C\sum_{l\ge0}\sum_j(2^{l+1}h_0'+b+e_0)e^{-2^{l+1}L_j}\lesssim h_0'\,.
+\end{equation*}
+Thus~$\dist(S'_0,Z)\lesssim e_0+h_0'$, and restoring the final marks gives~$\dist(S',Z)\lesssim\mathcal E$.
+
+For~$\lambda\ge2$ sum~\eqref{ah:eq:shelltail} at~$z=1$. The extra~$\log(1/\kappa)$ in~$L_j$ makes the exceptional probability~$O(\kappa)$. Including the coordinate errors gives
+\begin{equation}\label{ah:eq:globsmall-prob}
+ \PP\{r_A(S-S')>C m\mathcal E\}\le C\mathcal E\,.
+\end{equation}
+Put~$l=Cm\mathcal E$ as in~\eqref{ah:eq:globsmall-prob}. If~$l\le1/8$, the remaining crossings satisfy~$|V_A(S)|\le l$. Comparing nested sublevels and applying Theorem~\ref{th:ac} to~$Z$ gives
+\begin{equation*}
+ \PP\{|V_A(S)|\le l\}\le \PP\{|V_A(Z)|\le l\}+2\dist(S,Z)\lesssim\mathcal E\,.
+\end{equation*}
+If~$l>1/8$ use~\eqref{eq:achit} for the original laws of~$S,S'$. Both aggregate intensities are~$\nu|_{\{\|z\|>r_0\}}$ with~$r_0<b<1$, so symmetry supplies the positive score tail above two. Each single-point row puts mass at most~$q_i(2)\le q_i(b)\le1/4$ above two. Both hitting probabilities are at most~$C/m\lesssim\mathcal E$. Taking the supremum over~$A$ gives~$\dist(S',Z)\lesssim\mathcal E$.
+
+\subsection{Restoring the remaining directions and the sample}\label{ah:sec:hrestore}
+In Section~\ref{ah:sec:globsmall} with~$\lambda\ge2$ the sum~$S'$ already has the law of~$\sum_i V_i$. The two paths at~$\alpha=1/2$ also gave the full reference bound at their endpoints. It remains to restore~$G$ only on the path of Section~\ref{ah:sec:bounded} with~$\lambda<2$ and~$1/2<\alpha<1$.
+
+On this path remove from~$S'$ the independent sum~$T$ of~$G$ jumps of radius at most~$r_0$. Since~$\E\|T\|\lesssim r_0^{1-\alpha}\lesssim n^{-q}$, Markov's inequality allows~$B=4\E\|T\|$ in~\eqref{eq:ir-transfer}. Thus~$\dist(S'-T,Z)\lesssim\dist(S',Z)+n^{-q}\lesssim\mathcal E$.
+
+The fixed intensity is now~$\sum_i\nu_i=\nu|_{\{\|z\|>r_0\}}$. For~$0\le t\le1$ let~$W_t$ be the sum of independent rows~$\operatorname{Ber}(\beta_i)$ with~$\beta_i=\nu_{i,D}+t\nu_{i,G}$ and an independent Poisson process of intensity~$(1-t)\sum_i\nu_{i,G}$. Only finite mass varies, with~$\dot\beta_i=\nu_{i,G}$.
+
+To differentiate, omit only row~$i$ in~$W_t^{-i}$, keeping all Poisson points. The row derivative inserts~$z$ at this sum and the Poisson derivative subtracts the same increment at~$W_t$. Conditioning on the current row as in~\eqref{ah:eq:der} gives
+\begin{equation*}
+ \frac d{dt}\E f(W_t)=-\sum_i\iint\E\Delta_y\Delta_z f(W_t^{-i})\,\beta_i(dy)\nu_{i,G}(dz)\,.
+\end{equation*}
+The measure in~$y$ includes~$\nu_{i,D}$ even at~$t=0$. Thus~$W_0$ has law~$\mathcal L(S'-T)$ and~$W_1$ has independent rows of laws~$\operatorname{Ber}(\nu_i)$.
+
+By~\eqref{eq:ir-colors} each current row lies within~$B_*=C(n^{-1}+\kappa)^{1/\alpha}$ with probability at least~$3/4$. This time we use the small-ball probability instead of an atom at zero. For~$h\ge B_*$ use the deleted-row estimate in Section~\ref{ah:sec:hprep} with~$e_*$ the supremal error on this path. Apart from~$C(1+e_*/h)$ the smaller increment contributes at most
+\begin{equation*}
+ \sum_i\iint(\|y\|\wedge\|z\|\wedge1)\,\nu_i(dy)\nu_{i,G}(dz)
+ \le \frac Cn\int_0^1\max(t,r_0)^{-2\alpha}\,dt\lesssim n^{-q}
+\end{equation*}
+by the row tail on~$G$ and the aggregate tail. The integral is~$O(r_0^{1-2\alpha})$ since~$\alpha>1/2$. Both terms of the minimum in~\eqref{eq:mainhet} dominate~$\kappa^{1+q}$ by~$\delta\ge\kappa$. Thus~$B_*\lesssim\mathcal E$. Take~$h=C'\mathcal E$ in~$e_*\le C\mathcal E+Ch+C(1+e_*/h)n^{-q}$ and absorb.
+
+We can now return to the sample. Outside the cases already settled by~\eqref{eq:rawrough}, both paths give~$e_V=\dist(\sum_iV_i,Z)\lesssim\mathcal E$. For~$\alpha>1/2$ the preceding bound on~$B_*$ holds for either spectral mass range. At~$\alpha=1/2$ use~$B_\alpha\ge\delta\kappa\ge\kappa^2$ to obtain~$B_*\lesssim n^{-1}+\kappa^{1/\alpha}\lesssim\mathcal E$.
+
+Apply the transfer of Section~\ref{sec:rawstandard} in the ordinary case, including~$K=0$, and that of Section~\ref{sec:rawspecial} in the exceptional case. In either case~$\dist(S_n,Z)\lesssim e_V+B_*+I_\alpha\lesssim\mathcal E$. Together with the direct comparison and the bound one outside the small range, this proves Lemma~\ref{lem:uncentered-rectangles} and supplies the upper bound in Theorem~\ref{th:rate} for~$1/2\le\alpha<1$.
+

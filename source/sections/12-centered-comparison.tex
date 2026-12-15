@@ -1,0 +1,529 @@
+\section{Comparison and recovery of the centered sum}\label{sec:part-12}
+
+We finish the proof of Lemma~\ref{lem:finite-mean-upper} for~$1<\alpha<2$ and small~$\mathcal E=I_\alpha+B_\alpha$. Restoring a deleted row will control~$J_*$ in~\eqref{eq:cg-mixed}. This gives~\eqref{eq:cgclose-large} with the small jumps still in the background. To recover the centered sum we use a high probability bound for~$d\ge n^{\varepsilon_0}$ and split the rows at random for~$d<n^{\varepsilon_0}$, where~$\varepsilon_0=(\alpha-1)/40$.
+
+\subsection{Comparison of the large marks}\label{sec:cgclose}
+
+Fix~$0<\tau\le1$ and the measures of Section~\ref{sec:cgflux}. Here~$P$ is the threshold vector and~$Z$ has L\'evy measure~$\nu^+$. For~$0<t<1$ with~$\sigma=(1-t)^{1/\alpha}\ge e_*$ we need~$J_*\lesssim_\pi\mathcal C_t$ in~\eqref{eq:cg-mixed}. Starting with~$J_{0,*}=J_*$, we successively enlarge the cutoffs in~\eqref{eq:cg-J} and prove
+\begin{equation*}
+ J_{k,*}\le C_\pi(k+1)^M\mathcal C_t+C\pi J_{k+1,*}\,,
+\end{equation*}
+where~$M$ is fixed and~$C$ is independent of~$k,\pi,C_b,C_*$.
+
+Moving the base point when we delete a row produces a mixed difference and a term from moving the cutoff. We will bound both the mixed difference and the convex remainder in the cutoff term using the next, wider cutoff. Differentiating the cutoff in these bounds would introduce a growing factor in front of~$J_{k+1,*}$. We use its slope only in the additive error, where~\eqref{eq:cgclose-Q} controls the clipped linear term.
+
+\subsubsection{Enlarging the cutoffs}
+In~\eqref{eq:cglocal-mask} of Section~\ref{sec:cglocal} interpolate linearly between the breakpoints
+\begin{equation*}
+ l_0=\epsilon,\quad b_0'=2\epsilon,\qquad
+ l_{k+1}=b_k'+2\Delta_k,\quad b_{k+1}'=l_{k+1}+2\Delta_k,\qquad
+ \Delta_k=\frac{\epsilon}{1000(k+1)^2}\,.
+\end{equation*}
+Write~$\chi_{\iota,k}$ for the cutoff and~$J_k(w),J_{k,*}$ for the quantities in~\eqref{eq:cg-J}, keeping~$S$ fixed. The slopes are~$O((k+1)^2)$. Since~$b_k'=2\epsilon+4\sum_{j<k}\Delta_j<3\epsilon$, the counting bound gives~$J_{k,*}\le C\rho(\R^{p'})$ uniformly in~$k$. Put
+\begin{equation*}
+ L_\gamma(x,u)=\{\exists j:\ |u_j|\ge\gamma[D_j\vee(-T_j(x))_+]\}\,.
+\end{equation*}
+Outside~$L_\gamma(x,u)$, for~$0<\gamma\le1$, the faces with~$T_j(x)\ge-D_j$ move by at most~$\gamma D_j$ and all lower scores stay below~$-(1-\gamma)D_j$. If~$\gamma\le\Delta_k$ and either endpoint contributes, each witness at that endpoint thus has score at least~$-(b_k'+\gamma)D_j$ at~$x$. Also~$m_D(x)\le b_k'+\gamma$. Since~$b_k'+\gamma\le l_{k+1}$,
+\begin{equation*}
+ \chi_{\iota,k}(x)+\chi_{\iota,k}(x+u)>0
+ \quad\Longrightarrow\quad \chi_{\iota,k+1}(x)=1\,.
+\end{equation*}
+Ignore labels with an empty witness set, whose cutoff vanishes. Let~$A_\iota(x)$ contain the first winner of each of the at most four maxima in the fixed tie order. The change of each maximum lies between the changes of the scores of its two endpoint winners, in units of~$D_j$. Each cutoff factor is bounded by one, so for every~$u$,
+\begin{equation*}
+ |\Delta_u\chi_{\iota,k}(x)|\le C(k+1)^2
+ \sum_{j\in A_\iota(x)\cup A_\iota(x+u)} |u_j^c|\,.
+\end{equation*}
+The difference is at most one, so we clip at one. For~$u=y/\sigma$ this gives~$u^c=y^c/\sigma$.
+
+Take~$\gamma=\Delta_k/10$. For~$\gamma'\in\{\gamma,\gamma/(1+\gamma)\}$ the event~$L_{\gamma'}$ is~$\mathcal L$ with~$d_0=\gamma'$ and~$C_0'=1/\gamma'$. Repeating the proof of~\eqref{eq:cg-cost} with these parameters costs only a polynomial in~$k+1$. We keep~$S$ fixed in~\eqref{eq:cg-J}. Indeed~$\delta\asymp\gamma$ and~$C_0\asymp1/\gamma$ in~\eqref{eq:cgone-main}, where the proof gives~$C_q\tau_0^{-\alpha}$ with~$\tau_0\asymp\gamma$. At the initial point dilation by~$2/\gamma$ gives~$M_1$ in~\eqref{eq:cgcount-cross}. The density is at most~$CB/(\gamma\sigma)$ on the required radii, so the integral with~$\mathcal P^q$ is at most~$C_{\pi,q}\gamma^{-1-\alpha}(B/\sigma)\sigma^{-\alpha}$ at either endpoint.
+
+Without~$\mathcal P$, use multiplier~$O(1/\gamma)$ and width comparable to~$\gamma\sigma$ in~\eqref{eq:cgweights-flux}. Including the fixed-coordinate estimate gives~$C_\pi\gamma^{-\alpha-4}e_* /(t\sigma)$. Interpolation gives~$C_k\mathcal C_t$ with~$C_k=C_\pi(k+1)^M$ for a fixed exponent~$M$, increased as needed.
+
+\subsubsection{Cancellation of the linear term}
+Write~$\langle\cdot\rangle$ for integration in~$\beta$ and suppress~$\iota$. For~$h_\iota=\Psi_\iota\wedge1$ put
+\begin{equation*}
+ A_k(x,v)=\langle\chi_k(x)\Delta_v h_\iota(x)\rangle,\qquad
+ G_k(x)=\langle\chi_k(x)g(x)\rangle\,.
+\end{equation*}
+
+For the quadratic error enlarge the interval on which the cutoff is one. Here~$\chi^+$ has breakpoints~$5\epsilon,10\epsilon$. Its positive set still satisfies the count bound of Section~\ref{sec:cgcost}, and outside~$L_\gamma(x,u)$ it equals one at both endpoints whenever either~$\chi_k$ contributes. Indeed the relevant maxima at~$x$ are within the bounds just proved and their witnesses move by at most~$\gamma$ in normalized units. Put
+\begin{equation*}
+ P_j^*(x)=\left\langle\ind_{\{\chi^+(x)>0\}}
+   \big(\ind_{\{j\in A_\iota(x)\}}+D_j|g_j(x)|\big)\right\rangle,\qquad
+ Q(x,v)=\sum_jP_j^*(x)(v_j^c)^2\,.
+\end{equation*}
+Since~$\sum_jD_j|g_j|\le1$, the counting estimates give~$\sup_x\E(\|G_k(x)\|_1+\|P^*(x)\|_1)\le C$. For~$w_i=w\in\mathcal W$ or~$0\le w_i\le p_i h$ we have
+\begin{equation}\label{eq:cgclose-Q}
+ \sum_i\int w_i(z)\E[Q(x_i^-,z/\sigma)+Q(x_i^-+z/\sigma,z/\sigma)]\,\rho_i(dz)
+ \le C_\pi e_* /(t\sigma)\,.
+\end{equation}
+Independence of~$x_i^-$ and~$U_i$ and the mass~$\PP(U_i=0)\ge1-\pi$ give domination by~$(1-\pi)^{-1}$ times the law of~$x$, also jointly with the independent stable process. In the first term replace~$x_i^-$ by~$x$ this way before summing over~$i$. The deterministic integral in~\eqref{eq:cgweights-sq} divided by~$\sigma^2$ then gives~$O_\pi(e_*/\sigma)$ after averaging~$\|P^*(x)\|_1$. In the second term restore~$U_i$ using~$t\rho_i$ off zero. The square vanishes at zero, so we obtain
+\begin{equation*}
+ \frac{1}{t\sigma^2}\E\sum_j P_j^*(x)\sum_i w_i(U_i)|U_{ij}^c|^2\,.
+\end{equation*}
+Given the rows and~$D_0$, average~$\|P^*(x)\|_1$ over the independent stable process and use the expected maximum in~\eqref{eq:cgweights-sq}.
+
+Fix a deterministic~$w\in\mathcal W$ common to all rows. On~$S(x,v)$ the upper truncation is inactive for contributing labels. Clipping the linear term contributes~$O_\pi(e_*/\sigma)$ by~\eqref{eq:cgweights-tail} and the bound on~$\E\|G_k(x)\|_1$. Off~$S$ both truncated terms are bounded by~$C\mathcal P(x)$ and active cutoffs require~$m_D(x)\le3\epsilon$. Thus~\eqref{eq:cg-cost} gives
+\begin{equation}\label{eq:cgclose-start}
+ J_k(w)\le\int w(z)\E[A_k(x,v)-G_k(x)\cdot v^c]\,\rho(dz)+C_k\mathcal C_t,
+ \qquad v=z/\sigma\,.
+\end{equation}
+Split~$\rho=\sum_i\rho_i$ and move only~$A_k$ to~$x_i^-$. Leave the negative term at~$x$ so that after restoring row~$i$ the two linear terms share the factor~$G_k(x)$. We estimate the cost of moving~$A_k$ below. For~$x'$ outside~$L_\gamma(x',v)\cup L_\gamma(x'+v,v)$,
+\begin{equation}\label{eq:cgclose-end}
+ A_k(x',v)\le G_k(x'+v)\cdot v^c+C_k[Q(x',v)+Q(x'+v,v)]\,.
+\end{equation}
+If~$\chi_k(x')>0$, then~$h_\iota(x')=\Psi_\iota(x')$, so~$\Delta_v h_\iota(x')\le\Delta_v\Psi_\iota(x')\le g_\iota(x'+v)\cdot v$ by convexity.
+Whenever either cutoff contributes, $\chi^+=1$ at both endpoints. By the support calculation for~\eqref{eq:cglocal-locality}, $g_j(x'+v)\ne0$ requires~$T_j(x'+v)\ge-100D_j$, hence~$|v_j|\le100\gamma D_j$. On~$|v_j|>1$ we have~$(v_j^c)^2=1$, so~$D_j|g_j|$ in~$P_j^*$ covers the clipping error. Moving the cutoff to~$x'+v$ uses its difference bound, $|g\cdot v^c|^2\le\sum_j|g_j|(v_j^c)^2$ and Young's inequality. This proves~\eqref{eq:cgclose-end}.
+
+Since~$D_j\vee(-T_j)_+$ changes by at most~$|v_j|$, we have~$L_\gamma(x',v)\subseteq L_{\gamma/(1+\gamma)}(x'+v,v)$ and likewise with endpoints exchanged. On the exceptional sets~\eqref{eq:cg-cost} bounds each term at its nonzero cutoff endpoint by~$C_k\mathcal C_t$ after integration.
+
+With~$x'=x_i^-$ in~\eqref{eq:cgclose-end}, restore row~$i$ using~$\PP(U_i\in dz)=t\rho_i(dz)$ off zero. The factor~$v^c=z^c/\sigma$ vanishes at zero. The negative term in~\eqref{eq:cgclose-start} is still at~$x$. Since~$\E[w(U_i)U_i^c]=t\int w(z)z^c\,\rho_i(dz)$, the two linear terms combine to give
+\begin{equation*}
+ \frac{1}{t\sigma}\E\left[G_k(x)\cdot
+ \sum_i\{w(U_i)U_i^c-\E[w(U_i)U_i^c]\}\right]\,.
+\end{equation*}
+The centered sum depends only on the rows, but~$G_k(x)$ can depend on them too. Given the rows and~$D_0$, bound the scalar product by the product of the maximum norm and~$\|G_k(x)\|_1$. Average the latter over the independent stable process. Then~\eqref{eq:cgweights-lin} bounds the expression in absolute value by~$C_\pi e_* /(t\sigma)$.
+
+\subsubsection{Changing the base point}
+Put~$x'=x_i^-$, $u=y/\sigma$, $v=z/\sigma$. Since only a nonzero~$U_i$ changes the base point, integrate
+\begin{equation}\label{eq:cgclose-del}
+ A_k(x'+u,v)-A_k(x',v)
+\end{equation}
+in expectation against~$t w(z)\rho_i(dy)\rho_i(dz)$, summed over~$i$. Write~$m_u=1\wedge\|u\|$ and~$m_v=1\wedge\|v\|$. On~$L_\gamma(x',u)$ each term is bounded by~$m_v\mathcal P$ at its own endpoint. At~$x'+u$ use~$L_{\gamma/(1+\gamma)}(x'+u,u)$. First integrate out~$z$. Since~$m_v w(z)\le h_\sigma$, the remaining weight is at most~$p_i h_\sigma\le p_i h(y)$. Deletion domination and~\eqref{eq:cg-cost} with the row weights in~\eqref{eq:cgweights-extra} give~$C_k\mathcal C_t$ for the two endpoints.
+
+Outside~$L_\gamma(x',u)$ any contributing label has~$m_D(x')\le4\epsilon$ and~$\chi_{k+1}(x')=1$. Order the bands as~$r\le R$ only to form~$U,V$ of Section~\ref{sec:cgcost}, multiplying the smaller-scale displacement by~$4/\theta$ and the other by two, where~$\theta=(r\wedge\sigma)/(R\wedge\sigma)$. Keep~$u$ as the shift and~$v$ as the increment in~\eqref{eq:cgclose-del}.
+
+Suppose either enlarged displacement fails~$S(x',\cdot)$. For each contributing label the two increments of~$h_\iota$ have modulus at most~$m_v$, giving a bound of~$2m_v$ for the difference of the products. Alternatively, moving the base point changes the increment by at most~$2m_u$ and the cutoff by at most~$C(k+1)^2m_u$. The band of smaller scale gives~$\min(m_u,m_v)\le2(r\wedge\sigma)/\sigma\le2\theta$. Summing over labels gives
+\begin{equation*}
+ |A_k(x'+u,v)-A_k(x',v)|\le C_k\mathcal P(x')\min(m_u,m_v)
+ \le C_k'\mathcal P(x')\,\theta\,.
+\end{equation*}
+After deletion domination the factor~$\theta$ gives the measures in~\eqref{eq:cgweights-push}. We retain the exceptional event for the corresponding output and apply~\eqref{eq:cg-cost}.
+
+When both satisfy~$S$, remove the upper truncations as in Section~\ref{sec:cgmixed}. Then~\eqref{eq:cgclose-del} equals
+\begin{equation*}
+ \left\langle\chi_k(x'+u)\Delta_u\Delta_v\Psi_\iota(x')
+ +\Delta_u\chi_k(x')\,[R_\iota(x',v)+g_\iota(x')\cdot v]\right\rangle\,.
+\end{equation*}
+For the mixed difference and the term with~$R_\iota$ we use only the size of the cutoff. We have
+\begin{equation*}
+ \chi_k(x'+u)\le\chi_{k+1}(x'),\qquad
+ |\Delta_u\chi_k(x')|\le\chi_{k+1}(x')\,.
+\end{equation*}
+Lemma~\ref{lem:local-convex-differences} with~$\Psi=G=\Psi_\iota$ bounds the absolute value of the mixed difference by~$C\theta$ times the sum of four nonnegative remainders. For each displacement~$W\in\{\pm U,\pm V\}$ keep only~$S(x',W)$, using invariance under sign reversal. Bound~$w(z)$ by one and apply deletion domination. The indicator of~$S(x,W)$ stays with its remainder in~$J_{k+1}$, so we may take~$k_i=1$ in~\eqref{eq:cgweights-push} for each band order. Since~$\theta=a_{rR}$, the normalization in~\eqref{eq:cgweights-density} gives~$Ct\pi J_{k+1,*}$.
+
+For~$\Delta_u\chi_k(x')R_\iota(x',v)$ we have~$S(x',v)$ since~$v$ is either~$\theta U/4$ or~$V/2$ according to the band order. Keep~$w(z)$ and integrate out~$y$ using~$p_i\le\pi$. After deletion domination this gives another~$Ct\pi J_{k+1,*}$.
+
+For the linear term, first bound the error of replacing~$v$ by~$v^c$. Use~$|\Delta_u\chi_k(x')|\le\chi_{k+1}(x')$, drop the event restrictions and integrate out~$y$. The bound~$p_i\le\pi$ and deletion domination leave the common weight~$w$ in~\eqref{eq:cgweights-tail}. Since~$\sum_j D_j|g_j|\le1$ and the expected cutoff sum is bounded, the error is~$O_\pi(e_*/\sigma)$. For the product with~$v^c$ we keep both variables. We are outside~$L_\gamma(x',u)$, so on contributing labels~$\chi^+=1$ at both~$x'$ and~$x'+u$. Squaring the cutoff difference bound with at most eight winners gives
+\[
+ \langle|\Delta_u\chi_k(x')|^2\rangle
+ \le C(k+1)^4[Q(x',u)+Q(x'+u,u)]\,.
+\]
+On the same labels, $|g_\iota(x')\cdot v^c|^2\le\sum_j D_j|g_{\iota,j}(x')|(v_j^c)^2$ by weighted Cauchy--Schwarz. Both~$m_u,m_v$ are positive on the integration domain. Using Young's inequality with weight~$m_u/m_v$ on the squared scalar product gives
+\begin{equation*}
+ \left\langle|\Delta_u\chi_k(x')|\,|g_\iota(x')\cdot v^c|\right\rangle
+ \le C_k\left[
+ \frac{m_u}{m_v}Q(x',v)+\frac{m_v}{m_u}\{Q(x',u)+Q(x'+u,u)\}\right].
+\end{equation*}
+In the first term integrate in~$y$. For~$\sigma>B$ the row tail gives
+\[
+ \int m_u\,\rho_i(dy)
+ \le \frac{Bp_i+\pi B^\alpha\int_B^\sigma s^{-\alpha}\,ds}{\sigma}
+ \le \frac{\alpha}{\alpha-1}\pi h_\sigma\,.
+\]
+For~$\sigma\le B$ the integral is~$p_i\le\pi$ and~$h_\sigma=1$. Since~$m_v\ge h_\sigma$, the first weight left in~$z$ is bounded by~$C_\alpha\pi w(z)$. In the other two terms integration in~$z$ gives weight at most~$p_i h_\sigma/m_u=p_i h(y)$ as in~\eqref{eq:cgweights-extra}. Thus~\eqref{eq:cgclose-Q} controls all three terms.
+
+\subsubsection{Integration over time}
+This proves the recursion stated at the start of Section~\ref{sec:cgclose}. Only the additive error involves cutoff slopes or losses from the exceptional sets. After factoring out~$\pi$, the coefficient of~$J_{k+1,*}$ involves only fixed geometric constants and~$(1-\pi)^{-1}\le4/3$. Choose~$C\pi<1/2$ once, before fixing~$C_b,C_*$. Iteration and the uniform finite bound on~$J_{k,*}$ give
+\begin{equation*}
+ J_*=J_{0,*}\le C_\pi\mathcal C_t\sum_{k\ge0}(C\pi)^k(k+1)^M\lesssim_\pi\mathcal C_t\,.
+\end{equation*}
+
+Write~$\Pi_\mu$ for a compensated Poisson sum. At time~$t$ take the independent sum
+\begin{equation*}
+ \bar X=\sum_i U_i+\Pi_{(1-t)\rho}+\Pi_{\nu^+-\rho},\qquad
+ U_i\sim\operatorname{Ber}(t\rho_i)\,.
+\end{equation*}
+At~$t=0$ this sum has law~$\mathcal L(Z)$, and at~$t=1$ only the rows and~$\Pi_{\nu^+-\rho}$ remain. The middle sum has zero drift by symmetry of~$\rho$. Apply~\eqref{eq:ir-derivative} to the rectangle indicator with the background law and total compensation fixed, deleting only~$U_i$. In the resulting expectation split~$\Pi_{\nu^+-\rho}$ into independent parts in proportions~$t,1-t$. The first is~$D_0$. The second combines with~$\Pi_{(1-t)\rho}$ to give intensity~$(1-t)\nu^+$, hence a copy of~$\sigma Z$ independent of~$D_0$ and the rows.
+
+The embedding~$v\mapsto(v,-v)$ preserves the radial cutoff and uses at most~$4d$ faces. For~$0<t<1$, averaging over~$\sigma Z$ gives the derivative of the rectangle probability as
+\begin{equation*}
+ -t\sum_i\iint \E\Delta_{y/\sigma}\Delta_{z/\sigma}F(x_i^-)\,\rho_i(dy)\rho_i(dz)\,.
+\end{equation*}
+Assume~$e_*<1$, since the distance is at most one. For~$0<t\le1-e_*^\alpha$ we have~$\sigma\ge e_*$. By~\eqref{eq:cg-mixed} and the bound for~$J_*$ the derivative is at most~$C_\pi t\mathcal C_t$ in absolute value. The factor~$t$ cancels the cost~$1/t$ of restoring the row. With~$\xi=\alpha/q$ and~$q>\alpha/(\alpha-1)$,
+\begin{equation*}
+ \int_0^{1-e_*^\alpha}t\mathcal C_t\,dt
+ \le e_*\int_0^1(1-t)^{-(1+\xi)/\alpha}dt
+ =\frac{\alpha e_*}{\alpha-1-\xi}\,.
+\end{equation*}
+
+\paragraph{The last time interval.}
+Average the thresholds with a common shift over~$[0,e_*]$ or~$[-e_*,0]$. For the maximum excess~$M$, the resulting upper and lower ramps are
+\begin{equation*}
+ 1-\frac{(M-a')_+-(M-a'-e_*)_+}{e_*},\qquad a'=0,-e_*\,.
+\end{equation*}
+On the initial time interval the estimate for rectangles is uniform in the thresholds and therefore applies to both averages. On~$1-e_*^\alpha<t\le1$ the scale~$\sigma$ is too small for that argument. We use convexity of the two positive parts in the original units.
+
+Put~$\bar X_i^-=\bar X-U_i$. For a convex $1$-Lipschitz function~$\Psi$ choose a measurable subgradient~$g$, $\|g\|_1\le1$, and write~$D_z(x)=\Delta_z\Psi(x)-g(x)\cdot z$. Replace~$a_{rR}$ by~$r/R$ in~\eqref{eq:cgweights-push} and denote the normalized densities and their nonnegative minorants by~$\mathcal W_\infty$. For~$w\in\mathcal W_\infty$,
+\begin{equation*}
+ w(z)\|z\|\le B,\qquad
+ \E\Big\|\sum_i\{w(U_i)U_i-\E[w(U_i)U_i]\}\Big\|\lesssim_\pi e_*\,.
+\end{equation*}
+Fix the kernels generating a normalized density~$f\ge w$ and restrict them to~$r\le R\le2^mB$. Denote the resulting density by~$f_m$. Section~\ref{sec:cgweights} allows us to take~$\sigma'>\max\{e_*,2^{m+4}B\}$. Then~$a_{rR}=r/R$ and every output has norm at most~$8R<\sigma'$. Increasing~$m$ only adds nonnegative terms, so~$f_m\uparrow f$ almost everywhere with respect to~$\rho$, with~$f_m(z)\le B/\|z\|$. Apply~\eqref{eq:cgweights-lin} to~$w\wedge f_m$ and pass to the limit by dominated convergence, since~$\rho_i\ll\rho$, the number of rows is fixed and~$w(z)\|z\|\le B$. Put
+\begin{equation*}
+ J_\infty(w)=\int w(z)\E D_z(\bar X)\,\rho(dz),\qquad
+ J_\infty^*=\sup_{w\in\mathcal W_\infty}J_\infty(w)\le2B\rho(\R^{p'})\,.
+\end{equation*}
+For~$r\le R$ Lemma~\ref{lem:local-convex-differences} with~$G=\Psi$ and~$\theta=r/R$ gives
+\begin{equation*}
+ |\Delta_y\Delta_z\Psi(x)|\le C(r/R)
+ [\delta_{2z}^2\Psi(x)+\delta_{4Ry/r}^2\Psi(x)]\,.
+\end{equation*}
+Split each symmetric difference into two nonnegative remainders and sum over both orders. Deletion domination gives
+\begin{equation*}
+ \sum_i\iint\E|\Delta_y\Delta_z\Psi(\bar X_i^-)|\,\rho_i(dy)\rho_i(dz)
+ \le C\pi J_\infty^*\,.
+\end{equation*}
+In~$J_\infty(w)$ move only~$\Delta_z\Psi(\bar X)$ to~$\bar X_i^-$ under~$\rho=\sum_i\rho_i$. The error is at most~$Ct\pi J_\infty^*$ since~$w\le1$. Use~$\Delta_z\Psi(\bar X_i^-)\le g(\bar X_i^-+z)\cdot z$ and restore the row to obtain
+\begin{equation*}
+ J_\infty(w)\le Ct\pi J_\infty^*
+ +\frac1t\E\left[g(\bar X)\cdot\sum_i\{w(U_i)U_i-\E[w(U_i)U_i]\}\right]
+ \le Ct\pi J_\infty^*+C_\pi e_*/t\,.
+\end{equation*}
+The coefficient of~$t\pi J_\infty^*$ is independent of~$\pi,C_b,C_*$. Hence the same sufficiently small~$\pi$ gives~$tJ_\infty^*\lesssim_\pi e_*$.
+
+Differentiate the bounded ramps by~\eqref{eq:ir-derivative} before splitting the mixed differences. The positive parts have integrable differences since~$\alpha>1$. Each contributes at most~$Ct\pi J_\infty^*\lesssim_\pi e_*$ before division by~$e_*$. After division the derivative is bounded by~$C_\pi$. Integration over the last interval costs~$O_\pi(e_*^\alpha)$ by continuity of the finite intensity interpolation up to~$t=1$. The two ramps bound the rectangle indicator from above and below even on the boundary. Removing them at the stable endpoint by~\eqref{eq:actwosided} in the proof of Theorem~\ref{th:ac} costs~$O(e_*)$. We obtain
+\begin{equation}\label{eq:cgclose-large}
+ \dist\left(\sum_i U_i+\Pi_{\nu^+-\rho},Z\right)
+ \lesssim_\pi e_*\,,
+\end{equation}
+where~$U_i\sim\operatorname{Ber}(\rho_i)$ and all summands are independent.
+
+\subsection{Projection and recovery in higher dimensions}\label{sec:cgproj}
+Let~$d\ge n^{\varepsilon_0}$ and~$\tau=1$. Return to the stable vector~$Z$ with L\'evy measure~$\nu$ and write~$P$ again for a projection. Put~$\widetilde V_i=V_i\ind_{\{V_i\notin\mathcal O\}}$ and~$\widetilde S^V=\sum_i\widetilde V_i$. We first compare this sum with~$Z$ one rectangle at a time. We return to the original space before transferring the bound to~$S_n$.
+For~$H/n>\delta/G_n$ use the identity, $c=0$, $Z'=Z$. For~$H/n\le\delta/G_n$ we have~$\mathcal O=\varnothing$ and choose~$P$ for each rectangle to control the mass in~\eqref{eq:cgflux-par}.
+
+\subsubsection{Projection with all directions retained}
+Write the finite constraints as~$\ell_f x\le t_f$. If there are none the assertion is immediate. Set
+\begin{equation*}
+ J=(L/\mathcal E)^8,\qquad \eta=(\mathcal E/L)^2,\qquad R=\mathcal E^{-1/\alpha},
+ \qquad w_f=\begin{cases}1,&t_f\le J,\\ J/t_f,&t_f>J,\end{cases}
+\end{equation*}
+where~$L=\log(ed)$. Put~$Px=(w_f\ell_f x)_f$ and~$m=\nu_P\{\|z\|>J\}$. This projection stays fixed throughout the comparison for this rectangle. It leaves near faces unchanged and brings all far faces~$t_f>J$ to a common threshold. Let~$A_s$ have thresholds~$J+s$ on the far faces and~$t_f$ elsewhere. The original event is~$Px\in A_0$. We will use~$R$ to bound a common scalar displacement and~$\eta$ to separate small jumps after dividing the far coordinates by~$J$.
+
+If~$m\ge1/\mathcal E$, the probabilities for the reference sum and the target are small because many individual jumps can violate a constraint. Take~$u=4Jm^{1/(2\alpha)}$. By symmetry the positive exceedance intensity is between half and all of the radial tail. Hence by homogeneity,
+\begin{equation*}
+ \nu_P\{z:\max_f z_f>u\}\asymp m(J/u)^\alpha\asymp\sqrt m\,.
+\end{equation*}
+These points have original radius above~$r_0$. By~\eqref{eq:ir-reference} the Poisson void probability and the product of the reference rows' avoidance probabilities are both at most~$e^{-c\sqrt m}$. Choose a witnessing face from each point alone. Since~$J<u/2$, a hit on~$A_0$ requires cancellation of at least~$u/2$ on that face.
+
+For~$PZ$, Mecke leaves the original law for the remaining sum. On the selected face its scale is at most one. Splitting the scalar jumps at modulus~$u/4$ gives probability~$O(u^{-\alpha})$ of a larger jump and variance~$O(u^{2-\alpha})$ for the compensated remainder. Chebyshev's inequality therefore bounds the cancellation probability by~$Cu^{-\alpha}$ per point.
+
+Given a point in row~$i$, the other rows retain their laws. On its witnessing face~$f$ the aggregate coordinate tail from~\eqref{eq:ir-reference} and~\eqref{eq:mainlevy} is bounded by~$Cr^{-\alpha}$ at radius~$r$. Thus the probability that any other row exceeds~$u/8$ in modulus is at most~$Cu^{-\alpha}$. Fix~$f$ and set~$R_k=(PV_k)_f\ind_{\{|(PV_k)_f|\le u/8\}}$. Under the original row laws, including that of row~$i$, aggregate symmetry gives~$\sum_k\E R_k=0$. Thus
+\begin{equation*}
+ \E\Big(\sum_{k\ne i}R_k\Big)^2
+ \le\sum_k\E R_k^2+(\E R_i)^2\lesssim u^{2-\alpha}
+\end{equation*}
+by integrating the aggregate tail up to~$u/8$. Here the residual mean of the other rows is~$-\E R_i$, with square at most~$\E R_i^2$. Chebyshev's inequality and summation over the expected number of violating points give
+\begin{equation*}
+ \PP(PS^V\in A_0)+\PP(PZ\in A_0)
+ \lesssim e^{-c\sqrt m}+\sqrt m\,u^{-\alpha}
+ \lesssim e^{-c\sqrt m}+J^{-\alpha}\lesssim\mathcal E\,.
+\end{equation*}
+
+This settles that rectangle. For~$m\le1/\mathcal E$,~\eqref{eq:cgproj-budget} and Section~\ref{sec:cgflux} give
+\begin{equation}\label{eq:cgproj-ell}
+ \ell'=1+\nu_P\{\|z\|>1\}=1+mJ^\alpha
+ \lesssim\min\{\lambda,N^{C_3}\},\qquad C_3=\beta(24\alpha+1)\,.
+\end{equation}
+Use one independent standard symmetric stable scalar~$U$ to restore all marginal scales,
+\begin{equation*}
+ c_f=(1-w_f^\alpha)^{1/\alpha},\qquad Z'=PZ+cU\,.
+\end{equation*}
+Indeed~$w_f^\alpha+c_f^\alpha=1$. The common term adds radial coefficient at most~$b_\alpha$ and vanishes on near faces. The scales of the far coordinates of~$PZ$ can be arbitrarily small, so we estimate their shell by dilation. Removing the common term on both sides of the comparison will require the bound
+\begin{equation}\label{eq:cgproj-shell}
+ \PP(PZ\in A_{2R}\setminus A_{-2R})\lesssim\mathcal E\,.
+\end{equation}
+If there are no far faces the shell is empty. Otherwise drop the near constraints and divide the far coordinates by~$J$. Their intensity~$\mu$ has radial and coordinate tail coefficients at most~$m$ and~$CJ^{-\alpha}$, respectively. For the compensated sum~$Y$ below radius~$\eta$, use~$J=\eta^{-4}$ to bound its coordinate variances. For compensated small jumps here and below, apply the exponential moment argument of Section~\ref{sec:centtransport} on annuli bounded away from zero, using the full small-jump variance in each coordinate. As the inner radius decreases to zero, the compensated sums converge in~$L^2$, so Fatou's lemma along an almost surely convergent subsequence gives the same bound for each sign. Bernstein's inequality with jump bound~$\eta$ gives
+\begin{equation*}
+ \max_j\operatorname{Var}(Y_j)\lesssim J^{-\alpha}\eta^{2-\alpha}\lesssim\eta,
+ \qquad \PP(\|Y\|>1/4)\le4d\exp(-c/\eta)\lesssim\mathcal E\,.
+\end{equation*}
+Fix~$Y$ with~$\|Y\|\le1/4$. The central thresholds~$1-Y_f$ lie in~$[3/4,5/4]$. Since~$R/J\le1/8$ for small~$\mathcal E$, the endpoints~$q_f^\pm=1-Y_f\pm2R/J$ lie in~$[1/2,3/2]$. For~$l=1+8R/J$ we have~$(l-1)q_f^-\ge4R/J$, so dilating the remaining sum by~$l$ sends every lower exceedance to an upper exceedance.
+
+Conditionally on~$Y$, the difference between the lower and upper exceedance probabilities is thus bounded by the change in the upper exceedance probability under dilation. The remaining sum is independent of~$Y$, with symmetric finite intensity~$\mu|_{\{\|z\|>\eta\}}$ and zero compensator. Dilation changes this intensity to~$l^\alpha\mu|_{\{\|z\|>l\eta\}}$. The loss on~$(\eta,l\eta]$ equals the gain above~$l\eta$. Coupling the common intensity bounds the conditional shell probability by
+\begin{equation*}
+ 2(1-l^{-\alpha})\mu\{\|z\|>\eta\}\le C(R/J)m\eta^{-\alpha}
+ \le C(\mathcal E/L)^{8-2\alpha}\mathcal E^{-1-1/\alpha}\lesssim\mathcal E\,.
+\end{equation*}
+This proves~\eqref{eq:cgproj-shell}.
+
+\subsubsection{Comparing the large marks}
+For the all-directions projections with~$m\le1/\mathcal E$ and for the identity with directions omitted, let~$T_P$ be the sum of independent~$\operatorname{Ber}(\xi_i)$ marks and the independent compensated jumps of~$\nu_P$ below~$b$. Then
+\begin{equation}\label{eq:cgproj-large}
+ \dist(T_P+cU,Z')\lesssim\mathcal E\,.
+\end{equation}
+With all directions retained,~\eqref{eq:cgproj-ell} gives the mass bound in~\eqref{eq:cgflux-par}. In~\eqref{eq:cgclose-large} take~$\nu^+=\nu_P+\nu_{cU}$, where~$\nu_{cU}$ is the L\'evy measure of~$cU$. By~\eqref{eq:ct-rare}, $\nu^+-\rho=\nu_P|_{\{0<\|z\|\le b\}}+\nu_{cU}$ supplies the projected small jumps and the entire common term.
+
+For~$H/n>\delta/G_n$, $\lambda<2$ gives~\eqref{eq:cgflux-par} for the identity. With~$\nu^+=\nu$ the background includes the omitted directions, so~\eqref{eq:cgclose-large} gives
+\begin{equation*}
+ \dist(T_P+\Pi_{\nu|_{\mathcal O}},Z)\lesssim\mathcal E\,.
+\end{equation*}
+Split the omitted process into~$m_0=1\vee\lceil\nu(\mathcal O)\rceil$ independent processes of intensity~$\nu|_{\mathcal O}/m_0$. Each intensity is symmetric, so each compensator vanishes and each sum is zero with probability at least~$e^{-1}$. In~\eqref{eq:ir-transfer} replace these sums by zero with radius~$B=0$ and background~$T_P$. Their total first moment is at most~$\int_{\mathcal O}\|z\|\,\nu(dz)\lesssim B_\alpha$ by~\eqref{eq:ct-omitted}, proving~\eqref{eq:cgproj-large}.
+
+\subsubsection{Retaining one point per row}\label{sec:ctmaxcoupling}
+We must replace each row and its small Poisson jumps by at most one point, preserving the reference law. Keeping the largest point preserves every large mark. We can make up the missing mass of small points on empty rows. For the same projections, of output dimension~$p'$, we show
+\begin{equation}\label{eq:cgproj-back}
+ \dist(P\widetilde S^V+cU,Z')\lesssim\mathcal E\,.
+\end{equation}
+Since~$P$ is a contraction and~$r_0\le b$, all original jumps of radius at most~$r_0$ project below or at~$b$. Split their projected compensated sum off from~$T_P$ as an independent background. Its jump bound is~$Ca$ and its coordinate variances are at most~$Ca^{2-\alpha}$. Let~$\zeta_i$ be the law of~$PV_i$ restricted to~$0<\|z\|\le b$. The remaining independent rows have the form
+\begin{equation*}
+ B_i+\sum_{z\in\Pi_i}z,\qquad B_i\sim\operatorname{Ber}(\xi_i),\qquad
+ \Pi_i\sim\operatorname{PPP}(\zeta_i),\qquad B_i\ \text{independent of }\Pi_i\,.
+\end{equation*}
+Indeed~$\sum_i\zeta_i$ is the symmetric image intensity from original radii above~$r_0$ and projected radii in~$(0,b]$. The finite sums can be taken without compensation because their aggregate drift vanishes, even for asymmetric~$\zeta_i$.
+
+Keep the point of largest norm in each nonempty row. Positive radii are diffuse by domination by~$\nu_P$. A nonzero~$B_i$ always wins. A Poisson point wins when~$B_i=0$ and no larger point occurs. With~$p_i=\xi_i(\R^{p'})$, Mecke gives the winner's nonzero law
+\begin{equation*}
+ \gamma_i(dz)=\xi_i(dz)+(1-p_i)\exp\big[-\zeta_i\{v:\|v\|>\|z\|\}\big]\zeta_i(dz)\,.
+\end{equation*}
+Given an empty row, insert a point with subprobability measure
+\begin{equation*}
+ \frac{\xi_i+\zeta_i-\gamma_i}{1-\gamma_i(\R^{p'})},\qquad
+ 1-\gamma_i(\R^{p'})=(1-p_i)e^{-\zeta_i(\R^{p'})}\ge3/(4e)\,.
+\end{equation*}
+This is possible since~$\gamma_i\le\xi_i+\zeta_i$ and~$(\xi_i+\zeta_i)(\R^{p'})\le1$. An empty row stays zero if no point is inserted. The resulting law is~$\mathcal L(P\widetilde V_i)$ and unconditionally
+\begin{equation*}
+ \E\sum_{\rm omitted}\delta_z=\xi_i+\zeta_i-\gamma_i
+ =\E\sum_{\rm inserted}\delta_z,\qquad
+ \operatorname{supp}(\xi_i+\zeta_i-\gamma_i)\subseteq\{\|z\|\le b\}\,.
+\end{equation*}
+
+Couple independently across rows and choose the winner by position alone. At row points of radius at most~$b$ use the kernel following Lemma~\ref{lem:projected-mark-tails}. Restrict the source's joint law before conditioning on the projected point. Draw independently at distinct points and once for each shared point. Integrating the same kernel against the two equal expected counting measures preserves their equality on marked points.
+
+At each endpoint subtract~$E_i^P\ind_{\{\|E_i^P\|>T_*\}}$ at its own marked points only. Each change has total first moment~$O(I_\alpha)$ by~\eqref{eq:cent-mom}. For the first application of~\eqref{eq:ir-transfer} start from~$T_P+cU$ and pass to its modified version. The independent background consists of the projected jumps from original radii at most~$r_0$ and~$cU$. Take radius zero since the probability of an empty row is at least~$3/(4e)$.
+
+After comparing the two modified sums we will apply~\eqref{eq:ir-transfer} from the modified reference sum to~$P\widetilde S^V+cU$, with just~$cU$ as independent background. Now take radius~$2b$. A modified small point is either~$z$ or~$W_i^P$ and the probability of no large point is~$1-p_i\ge3/4$. The radius costs~$O_\pi(\mathcal E)$ by~\eqref{eq:ct-bchoice}.
+
+The modified sums have equal means by equality of the expected marked counts. The common large marks cancel. Center each remaining collection and apply concentration under its own marginal law, without conditioning on the winner. Combine the resulting events by a union bound under the coupling. For the original small jumps, both collections of small errors and both collections of proxy marks from radii at most~$a$, Bernstein's inequality and the triangle inequality bound the combined norm by
+\begin{equation*}
+ C\big(\sqrt{a^{2-\alpha}L}+aL+\sqrt{V_*L}+T_*L\big)\lesssim I_\alpha
+\end{equation*}
+outside probability~$O(\mathcal E)$. The small errors use~\eqref{eq:cent-mom}. For the proxy marks integrate the coordinate tail in~\eqref{eq:cent-proxy} up to~$2a$, their norm bound, to get a sum of second moments at most~$Ca^{2-\alpha}$ per coordinate. Use failure probability~$e^{-C_1L}$ per coordinate and band with~$C_1>1+(\beta+2)/\varepsilon_0$. There are~$O(d)$ coordinates and~$O_\pi(1+\log n)$ bands since~$a\ge n^{-1/\alpha}$ and~$b\lesssim_\pi\mathcal E$. As~$L\ge\varepsilon_0\log n$, the total failure probability is~$O_\pi((1+\log n)n^{-\beta-2})=O_\pi(\mathcal E)$.
+
+\paragraph{One band.}
+For~$r=2^{-k-1}b$, $k\ge0$, a nonempty~$I_r=(r,2r]\cap(a,b]$ forces~$r>a/2$ and~$nr^\alpha\ge2^{-\alpha}\lambda$. Write
+\begin{equation*}
+ Q_i(r)=\PP(\|P\widetilde V_i\|>r)=p_i+\zeta_i\{\|v\|>r\},\qquad
+ \sum_iQ_i(r)\le\ell' r^{-\alpha}\,.
+\end{equation*}
+On~$I_r$ the unconditional expected measure of inserted points is at most~$Q_i(r)\zeta_i|_{I_r}$ since
+\begin{equation*}
+ 1-(1-p_i)\exp\big[-\zeta_i\{v:\|v\|>\|z\|\}\big]\le Q_i(r)\,.
+\end{equation*}
+Only inserted and omitted points contribute to the difference of the two proxy sums. For either collection separately let~$U_i$ now denote the row sum of proxy marks in coordinate~$j$ in this band. We use~$t$ here as an exponential parameter. For~$0\le tr\le c\log(e+nr^\alpha)$,
+\begin{equation}\label{eq:ct-mgf}
+ \log\E\exp\!\left(\pm t\sum_i(U_i-\E U_i)\right)
+ \le Ct^2e^{Ctr}V_r,\qquad V_r=(\ell'/n)r^{2-2\alpha}\,.
+\end{equation}
+For an inserted point~$|W_j|\le4r$. Integrating the tail in~\eqref{eq:cent-proxy} to~$4r$ gives~$\int_{I_r} W_j^2\,d\zeta_i\le Cr^{2-\alpha}/n$ with the conditional marks included. Since at most one point is inserted, $\E[U_i^2 e^{t|U_i|}]$ is bounded by~$e^{4tr}Q_i(r)$ times this integral.
+
+For omissions work in the original Poisson row. An omitted point of~$I_r$ requires a second point above~$r$. Let~$N_i$ count all points above~$r$, including any nonzero~$B_i$, and put~$S_i^r=\sum_{v\in\Pi_i\cap I_r}|W_j(v)|$. By Cauchy--Schwarz and~$\zeta_i(\R^{p'})\le1$, for~$c<1/8$,
+\begin{equation*}
+ \log\E e^{t S_i^r}\le te^{4tr}\int_{I_r}|W_j|\,d\zeta_i
+ \le Ctr e^{4tr}(nr^\alpha)^{-1/2}\le C\,.
+\end{equation*}
+The last bound uses~$nr^\alpha\ge2^{-\alpha}$ and~$4c<1/2$. The Bernoulli point contributes~$p_i\E e^{tS_i^r}$ to~$\E[N_i e^{tS_i^r}]$. One Poisson insertion contributes at most~$e^{4tr}\zeta_i\{\|v\|>r\}\E e^{tS_i^r}$. Thus~$\E[N_i e^{tS_i^r}]\le Ce^{4tr}Q_i(r)$.
+
+For the omitted sum Cauchy--Schwarz gives
+\begin{equation*}
+ U_i^2\le\ind_{\{N_i\ge2\}}N_i\sum_{v\in\Pi_i\cap I_r}W_j(v)^2\,,
+\end{equation*}
+and~$|U_i|\le S_i^r$. Inserting the point carrying~$W_j^2$ now leaves~$(N_i+1)\ind_{\{N_i\ge1\}}\le2N_i$ and contributes at most~$e^{4tr}$ in the exponential. Thus for both collections
+\begin{equation*}
+ \E[U_i^2e^{t|U_i|}]\le Ce^{8tr}Q_i(r)\int_{I_r}W_j^2\,d\zeta_i\,.
+\end{equation*}
+Apply~$\log\E e^{\pm tU_i}\mp t\E U_i\le t^2\E[U_i^2e^{t|U_i|}]/2$ and sum over independent rows. Using~$\sum_i Q_i(r)\le\ell' r^{-\alpha}$ with the uniform second moment bound~$Cr^{2-\alpha}/n$ gives~$C(\ell'/n)r^{2-2\alpha}=CV_r$, proving~\eqref{eq:ct-mgf}.
+
+\paragraph{Summation.}
+The inserted and omitted sums have equal means on each band. Taking~$t=c\min(\sqrt{L/V_r},1/r)$ in~\eqref{eq:ct-mgf} bounds each centered maximum by~$C(\sqrt{V_r L}+rL)$ outside the stated failure probability. Since~$\alpha>1$, the geometric sum of~$r^{1-\alpha}$ is controlled by the smallest scale. With~$\ell'\lesssim\lambda=na^\alpha$,
+\begin{equation*}
+ \sum_r\sqrt{V_r L}\lesssim\sqrt{\ell' L/n}\,a^{1-\alpha}
+ \lesssim\sqrt{a^{2-\alpha}L}\le I_\alpha\,.
+\end{equation*}
+If~$bL\le\sqrt{a^{2-\alpha}L}$, sum the linear terms directly. Otherwise use~\eqref{eq:cgflux-par} at~$B=b$. For~$r\ge b/\log^2(en)$ the lower bounds for~$nr^\alpha$ and~$r^2 L/V_r$ lose at most factors~$\log^{2\alpha}(en)$ and~$\log^{4\alpha}(en)$, respectively. Both quantities remain at least~$cn^{c_\alpha/2}$. Since~$\log(e+nr^\alpha)\gtrsim\log(en)$, we can choose a fixed~$c'>0$ so that~$t=c'\log(en)/r$ satisfies~$tr\le c\log(e+nr^\alpha)$ and~$Cc'<c_\alpha/2$, with~$c,C$ from~\eqref{eq:ct-mgf}. Then
+\begin{equation*}
+ \frac{t^2e^{Ctr}V_r}{L}
+ \lesssim (c')^2\log^2(en)(en)^{Cc'}n^{-c_\alpha/2}\lesssim1\,.
+\end{equation*}
+With the same failure probability the band maximum is therefore at most~$CL/t\lesssim rL/\log(en)$. The combined linear bound is
+\begin{equation*}
+ C\sum_{r<b/\log^2(en)}rL+C\sum_{r\ge b/\log^2(en)}rL/\log(en)
+ \lesssim bG_n\lesssim\mathcal E
+\end{equation*}
+by~\eqref{eq:ct-bchoice}. The modified sums thus differ by at most~$C\mathcal E$ outside probability~$O(\mathcal E)$. Starting from~\eqref{eq:cgproj-large}, apply the first row perturbation, expand and contract the rectangle by~$C\mathcal E$ and use~\eqref{eq:actwosided} at~$Z'$. The second perturbation gives~\eqref{eq:cgproj-back}.
+
+\paragraph{Removing the common variable.}
+For~$H/n\le\delta/G_n$ and~$m\le1/\mathcal E$, we have~$\widetilde S^V=S^V$. The scalar tail estimate used above gives~$\PP(|U|>R)\lesssim R^{-\alpha}=\mathcal E$. On~$|U|\le R$ the near faces do not move and the far thresholds move by at most~$R$ in each of the two comparisons. Hence
+\begin{align*}
+ \PP(PS^V\in A_0)
+ &\le\PP(PS^V+cU\in A_R)+C\mathcal E\\
+ &\le\PP(Z'\in A_R)+C\mathcal E
+ \le\PP(PZ\in A_{2R})+C\mathcal E\,.
+\end{align*}
+Using~$A_{-R}$ gives the lower bound~$\PP(PZ\in A_{-2R})-C\mathcal E$. Combine~\eqref{eq:cgproj-shell} with the direct bound for~$m\ge1/\mathcal E$ and take the supremum over the original rectangles. For~$H/n>\delta/G_n$,~\eqref{eq:cgproj-back} uses the identity. We have proved~$\dist(\widetilde S^V,Z)\lesssim\mathcal E$ in both cases.
+
+In the original space with all directions retained,~\eqref{eq:ir-reference} gives~$q_i(b)\lesssim H/(nb^\alpha)=C_b^{-\alpha}$, including for rectangles handled directly. With directions omitted,~\eqref{eq:ir-colors} gives~$q_{i,G}(b)\lesssim1/(nb^\alpha)\le C_b^{-\alpha}$. Thus~$\PP(\|\widetilde V_i\|\le b)\ge3/4$. Return to the original pairs. Write~$D_i=Y_i-V_i$ and~$D_i^{\mathrm{large}}=D_i\ind_{\{\|D_i\|>T_*\}}$. Replace~$\widetilde V_i$ by~$V_i+D_i^{\mathrm{large}}$ in~\eqref{eq:ir-transfer} with radius~$b$ and zero background. The total first moment of the change is at most~$\int_{\mathcal O}\|z\|\,\nu(dz)+\sum_i\E\|D_i^{\mathrm{large}}\|=O(\mathcal E)$ by~\eqref{eq:ct-omitted} and~\eqref{eq:cent-mom}. By~\eqref{eq:cent-id},
+\begin{equation*}
+ S_n=\sum_i(V_i+D_i^{\mathrm{large}})-\sum_i\E D_i^{\mathrm{large}}
+ +\sum_i\big[(D_i-D_i^{\mathrm{large}})-\E(D_i-D_i^{\mathrm{large}})\big]\,.
+\end{equation*}
+The subtracted mean has norm~$O(I_\alpha)$ and Bernstein bounds the last sum by~$CI_\alpha$ outside probability~$O(\mathcal E)$. Applying~\eqref{eq:actwosided} at~$Z$ gives~$\dist(S_n,Z)\lesssim\mathcal E$.
+
+\subsection{A linear transfer bound in low dimensions}\label{sec:ctrans}
+Let~$d<n^{\varepsilon_0}$ with~$\varepsilon_0=(\alpha-1)/40$. Now~$\log(ed)$ need not dominate~$\log n$, so the preceding concentration argument at this logarithmic scale need not give failure probability~$O(\mathcal E)$. We will use a bound on the expected norm of the total displacement. Conditioning on one group of rows will fix a width large enough to cover a crossing, leaving the other group independent for a strip estimate.
+
+In this subsection~$V_A(x)=\max_f(\ell_f x-u_f)$ is the unweighted maximum over a nonempty family of at most~$2d$ signed coordinate faces with arbitrary thresholds. For~$Z_t=t^{1/\alpha}Z$, $0<t\le1$, divide both the thresholds and the width by~$t^{1/\alpha}$ in~\eqref{eq:actwosided} to obtain
+\begin{equation*}
+ Q_h(S)=\sup_A\PP\{|V_A(S)|\le h\}\le Cht^{-1/\alpha}+2\dist(S,Z_t)\,.
+\end{equation*}
+Indeed the closed strip is the difference of~$\{V_A\le h\}$ and~$\{V_A<-h\}$. Compare the two probabilities separately, approximating the strict sublevel from below. If the inner rectangle is empty, any nonempty outer rectangle lies in a coordinate interval of length at most~$4h$, and the stable marginal density suffices.
+
+\subsubsection{Randomly splitting the rows}
+Let independent~$U_i$ satisfy~$\E U_i=0$ and~$\PP(\|U_i\|>r)\le C(d/n)r^{-\alpha}$. Select each index for~$I$ independently with probability~$1/2$, independently of the rows. Write~$S_J=\sum_{i\in J}U_i$. We need a strip estimate even when the faces can be chosen after seeing~$I$. For~$n^{-\beta}\le h\le1$ we claim
+\begin{equation}\label{eq:ctr-average}
+ \E_I Q_h(S_I)\le C\sup_A\PP\{|V_A(S_I)|\le2h\}\,.
+\end{equation}
+On the left the strip probability is computed for a fixed selection and the faces can depend on that selection. On the right the faces are fixed before averaging over~$I$. To pass from one order to the other we smooth the strip and bound the effect of changing one selection. Choose a nonincreasing~$C^2$ cutoff~$\chi$ equal to one on~$(-\infty,0]$ and zero on~$[1,\infty)$. For~$x_f=\ell_f x-u_f$ take
+\begin{equation*}
+ f_A(x)=\prod_f\chi((x_f-h)/h)-\prod_f\chi((x_f+2h)/h)\,.
+\end{equation*}
+Put~$p_A(J)=\E f_A(S_J)$ and~$F(J)=\sup_A p_A(J)$. The function~$f_A$ lies between the indicators of the~$h$ and~$2h$ strips. The latter strip is covered by translating all thresholds by~$h$ and by~$-h$ in the former. Hence~$Q_h(S_J)\le F(J)\le Q_{2h}(S_J)\le2Q_h(S_J)$. To control large centering shifts in the proof of~\eqref{eq:ctr-F}, we shall also prove~$(\E_I F(I)^2)^{1/2}\lesssim\E_I F(I)$.
+
+For~$i\notin J$,
+\begin{equation}\label{eq:ctr-relative}
+ |p_A(J\cup\{i\})-p_A(J)|\le c_nF(J),\qquad
+ c_n=C\frac{d^3}{nh^\alpha}\,.
+\end{equation}
+The first and second derivatives in direction~$v$ are bounded by~$Cd\|v\|/h$ and~$Cd^2\|v\|^2/h^2$ and vanish off the~$2h$ strip. Subtract the mean-zero term~$\nabla f_A(S_J)\cdot U_i$ before splitting by size. Given~$U_i$, the law of~$S_J$ is unchanged. For~$\|U_i\|\le h$ integrate the second derivative on the segment, using the translated strip bound~$2F(J)$ at every point. For a larger displacement bound the two endpoint values and the subtracted derivative separately, translating all thresholds at the shifted endpoint. Integrating the tail against~$2r/h^2$ below~$h$ and~$1/h$ above~$h$, with the tail at~$h$ for the endpoint terms, gives
+\begin{equation*}
+ \E\left[\frac{\|U_i\|^2}{h^2}\ind_{\{\|U_i\|\le h\}}
+ +\left(1+\frac{\|U_i\|}{h}\right)\ind_{\{\|U_i\|>h\}}\right]
+ \le Cd/(nh^\alpha)\,,
+\end{equation*}
+which proves~\eqref{eq:ctr-relative}.
+
+Integrating the row tail capped at one gives~$\E\|U_i\|\lesssim(d/n)^{1/\alpha}$, so~$\sup_J\E\|S_J\|\le Cn$. Covering~$[-C'n,C'n]$ in coordinate one by strips gives~$F(J)\ge ch/n\ge cn^{-3/2}$. For large~$n$ we have~$c_n<1/2$. By~\eqref{eq:ctr-relative} the change in~$F$ on adding~$i$ is at most~$c_nF(J)$. Thus a flip changes~$\log F$ by at most~$2c_n$ and~$p_A/F$ by at most~$2c_n/(1-c_n)$.
+For either function~$g$ of the independent fair choices, reveal the choices one at a time. Each increment of the conditional expectation takes two opposite values of magnitude at most~$2c_n$, conditionally on the past. Since~$\cosh x\le e^{x^2/2}$, iteration gives~$\E_I\exp\{s(g-\E_I g)\}\le\exp(2s^2nc_n^2)$ for all real~$s$.
+
+Restrict thresholds to~$[-n^6,n^6]$ on a grid of spacing~$n^{-6}$. On~$\|S_J\|\le n^6/2$ bringing more distant thresholds back to the endpoints leaves both products unchanged. Rounding the remaining thresholds changes each factor by at most~$Cn^{-6}/h$. The errors are at most
+\begin{equation*}
+ \PP(\|S_J\|>n^6/2)\le Cn^{-5},\qquad Cdn^{-6}/h=o(n^{-3/2})\,.
+\end{equation*}
+Thus the grid~$\mathcal G$ has size at most~$\exp(Cd\log n)$ and~$\max_{A\in\mathcal G}p_A(J)/F(J)\ge3/4$ for every~$J$. If all expected ratios were below~$1/2$, the exponential bound at deviation~$1/4$ and a union bound would give
+\begin{equation*}
+ 1\le|\mathcal G|\exp[-c/(nc_n^2)]=o(1)\,,
+\end{equation*}
+since~$nc_n^2\lesssim d^6 n^{1-\alpha}$ by~$h\ge n^{-\beta}$ and~$d^7 n^{1-\alpha}\log n\le n^{-33(\alpha-1)/40}\log n=o(1)$. Hence some fixed~$A_0$ satisfies~$\E_I[p_{A_0}(I)/F(I)]\ge1/2$.
+
+Put~$f_*=\exp(\E_I\log F(I))$. The bounded differences estimate for~$\log F$ gives~$\E_I(F(I)/f_*)^s\le\exp(Cs^2nc_n^2)$ for real~$s$. Taking~$s=2$ and~$s=-3$ and using~$nc_n^2=o(1)$ gives, for large~$n$,
+\begin{equation*}
+ \E_I F(I)^2\le C f_*^2,\qquad
+ \PP_I(F(I)<f_*/2)\le1/4\,.
+\end{equation*}
+Since the ratio is at most one, its expectation restricted to~$F(I)\ge f_*/2$ is at least~$1/4$. Hence~$\E_I p_{A_0}(I)\ge f_*/8$. This gives~\eqref{eq:ctr-average} with the stronger bound
+\begin{equation*}
+ (\E_I F(I)^2)^{1/2}\le C\E_I F(I)
+ \le C'\sup_A\PP\{|V_A(S_I)|\le2h\}\,.
+\end{equation*}
+For bounded~$n$ use~$F(J)\ge ch/n$ and, on the right, a single face through zero on~$\{I=\varnothing\}$, of probability~$2^{-n}$.
+
+\subsubsection{Thinning the reference rows}
+Let the independent~$V_i$ satisfy~$\sum_i\E V_i=0$ with row tails bounded by~$C(d/n)r^{-\alpha}$. Here~$t$ denotes a thinning probability. For independent Bernoulli selectors~$\eta_i(t)$ of mean~$t$, independent of the rows, put
+\begin{equation*}
+ V_{i,t}=\eta_i(t)V_i,\qquad S_t^V=\sum_i V_{i,t},\qquad D(t)=\dist(S_t^V,Z_t)\,.
+\end{equation*}
+Take~$h_*\ge n^{-\beta}$ and suppose
+\begin{equation}\label{eq:ctr-mean}
+ \E_I\left\|\sum_i(\ind_{\{i\in I\}}-1/2)\E V_i\right\|\le Ch_*\,.
+\end{equation}
+For independent pairs~$(V_{i,t},T_{i,t})$ set~$T_t=\sum_iT_{i,t}$ and~$R(t)=\dist(T_t,Z_t)$. We need only a bound on the norm of the total difference in expectation. In particular we need no small-ball bound on the individual~$T_{i,t}$. If~$\E\|T_t-S_t^V\|\le Ch_*$, then for each fixed~$\varepsilon>0$,
+\begin{equation}\label{eq:ctr-rec}
+ D(t)\le C_\varepsilon\{R(t)+t^{-1/\alpha}h_*\}+\varepsilon D(t/2)\,.
+\end{equation}
+
+Take~$h=C_0h_*$ with~$C_0$ large. For~$h>1$ increase~$C_\varepsilon$ and use~$D(t)\le1$. Otherwise draw~$I$ independently of the pairs. Apply the preceding estimates to~$U_i=V_{i,t}-\E V_{i,t}$. Since~$\|\E V_{i,t}\|\lesssim(d/n)^{1/\alpha}$, the row tail bound persists after centering. Use the bound one up to twice this mean bound and the original tail at half the radius thereafter. Only the sum of the row means is required to vanish, so the selected centered sum has the form
+\begin{equation*}
+ S_I=\sum_{i\in I}V_{i,t}-L_I,\qquad
+ L_I=t\sum_i(\ind_{\{i\in I\}}-1/2)\E V_i\,.
+\end{equation*}
+Averaged over~$I$, the uncentered sum has law~$\mathcal L(S_{t/2}^V)$ because the two independent selections retain each row with probability~$t/2$. For a fixed family of faces, on~$\|L_I\|\le h$ enlarge the~$2h$ strip to a~$3h$ strip for the uncentered sum and then drop the restriction on~$L_I$. On the complementary event bound the conditional strip probability by~$2F(I)$. By~\eqref{eq:ctr-mean}, Markov's inequality and the second moment bound proved with~\eqref{eq:ctr-average},
+\begin{equation*}
+ \E_I[F(I)\ind_{\{\|L_I\|>h\}}]
+ \le(\E_I F(I)^2)^{1/2}\PP_I(\|L_I\|>h)^{1/2}
+ \lesssim C_0^{-1/2}\E_I F(I)\,.
+\end{equation*}
+Averaging before taking the supremum over faces gives~$\E_I F(I)\le C Q_{3h}(S_{t/2}^V)+CC_0^{-1/2}\E_I F(I)$. Absorb the last term to get
+\begin{equation}\label{eq:ctr-F}
+ \E_I F(I)\le C Q_{3h}(S_{t/2}^V)\le C(t^{-1/\alpha}h+D(t/2))\,.
+\end{equation}
+
+Fix~$I$ and write~$\Delta=T_t-S_t^V$. Each row difference is integrable since the sum is integrable and the differences are independent. Indeed, by Fubini one may fix the other differences at values for which the translated row difference is integrable. For~$J=I,I^c$ put
+\begin{equation*}
+ E_J=\sum_{i\in J}\big(T_{i,t}-V_{i,t}-\E(T_{i,t}-V_{i,t})\big)\,.
+\end{equation*}
+By independence~$E_J$ is the conditional expectation of~$\Delta-\E\Delta$ given the pairs in~$J$. Hence~$\E\|E_J\|\le2\E\|\Delta\|\le Ch_*$ and~$\|\E\Delta\|\le Ch_*\le h$. A crossing of a rectangle with~$\|\Delta\|\le4h$ puts~$T_t$ in a~$4h$ strip of probability at most~$C(t^{-1/\alpha}h+R(t))$. If~$\|\Delta\|>4h$, then~$\|E_I\|+\|E_{I^c}\|\ge\|\Delta\|-h$, so one of~$\|E_I\|,\|E_{I^c}\|$ is greater than~$h$ and at least~$\|\Delta\|/3$. Such crossings lie in
+\begin{equation*}
+ \bigcup_{J\in\{I,I^c\}}\{\|E_J\|>h,\ |V_A(S_t^V)|\le3\|E_J\|\}\,.
+\end{equation*}
+In this union we have dropped the comparison of the two groups. Given the pairs in~$J$, translate the thresholds by the known sum and the mean of the complementary sum. The centered rows in~$J^c$ retain their joint law. At most~$1+3\|E_J\|/h$ translates of the strip of width parameter~$h$ cover the required interval of excesses. This gives the conditional bound~$C\ind_{\{\|E_J\|>h\}}\|E_J\|F(J^c)/h$. Integrating over the pairs costs at most~$C(h_*/h)[F(I)+F(I^c)]$ for the two events.
+
+Average over~$I$ and apply~\eqref{eq:ctr-F} to both groups, which have the same selection law. The bound in~\eqref{eq:ctr-F} is uniform for all sufficiently large~$C_0$. Hence the coefficient of~$D(t/2)$ is at most~$C/C_0$, proving~\eqref{eq:ctr-rec} upon increasing~$C_0$.
+
+\subsubsection{Application to the centered sum}
+Write~$L=\log(ed)$ and set~$h_*=\mathcal E\ge n^{-\beta}$ by~\eqref{eq:cgproj-budget}. The reference rows satisfy the tail bound by~\eqref{eq:ir-reference} and~$H\le B_0d$. Use the identity projection. In~$V_i=W_i+E_i$, integration of~$1\wedge[B_0/(nr^\alpha)]$ from~\eqref{eq:cent-proxy} gives~$\E|W_{ij}|\lesssim n^{-1/\alpha}$. For the errors of norm at most~$T_*$ the squared means sum to~$O(V_*)$ in each coordinate by Jensen's inequality and~\eqref{eq:cent-mom}. Use first moments for the remaining errors. Applying the exponential bound for independent Rademacher signs to the first two parts and summing over signed coordinates gives
+\begin{equation*}
+ \E\left\|\sum_i\epsilon_i\E V_i\right\|
+ \lesssim\sqrt{(n^{1-2/\alpha}+V_*)L}+I_\alpha\lesssim h_*\,,
+\end{equation*}
+since~$n^{1-2/\alpha}\le a^{2-\alpha}\le V_*$. Taking~$\epsilon_i=2\ind_{\{i\in I\}}-1$ verifies~\eqref{eq:ctr-mean}.
+
+Here~$\mathcal O=\varnothing$, $b=C_b(H/n)^{1/\alpha}$ and~$bL\lesssim I_\alpha$ by Section~\ref{sec:ctprep}. Let~$T_t$ consist of independent~$\operatorname{Ber}(t\xi_i)$ rows and the independent compensated jumps of intensity~$t\nu$ below~$b$.
+
+Fix the thinning probability~$t$. Dilation by~$t^{-1/\alpha}$ sends the row measures to~$\rho_i$ with~$\tau=t$, the small-jump intensity to~$\nu$ below~$B=t^{-1/\alpha}b$ and~$Z_t$ to~$Z$ in law. The symmetric cutoff adds no drift. With~$\tau=t$ held fixed the interpolation parameter in Section~\ref{sec:cgclose} runs from zero to one. If~$t^{-1/\alpha}\mathcal E\ge1$ we can simply use~$R(t)\le1$. Otherwise apply~\eqref{eq:cgclose-large} and use invariance of rectangle distance under positive dilations. In either case
+\begin{equation*}
+ R(t)=\dist(T_t,Z_t)\lesssim t^{-1/\alpha}\mathcal E\,.
+\end{equation*}
+
+Return to the original units. For each~$t$ separately use the largest-point coupling of Section~\ref{sec:ctmaxcoupling} with~$t\xi_i,t\zeta_i$. Recompute the winner law and the insertion measure with these intensities. The reference row has nonzero law~$t(\xi_i+\zeta_i)$ and the expected marked counts still agree. Assign the independent compensated jumps of intensity~$t\nu$ below~$r_0$ to the first row of~$T_t$, preserving independence across pairs. The large errors cost~$O(I_\alpha)$ in expected norm. For the centered small errors, proxy marks below~$a$ and original small jumps, apply Bernstein's exponential bound in each marginal law without conditioning on the winner. This gives an expected norm at most
+\begin{equation*}
+ C\big(\sqrt{(V_*+a^{2-\alpha})L}+T_*L+aL\big)\lesssim I_\alpha\,.
+\end{equation*}
+Thinning leaves the bands unchanged. Write~$\vartheta$ for the exponential parameter in~\eqref{eq:ct-mgf}, reserving~$t$ for the thinning probability. The row tail becomes~$tQ_i(r)$ and the moment bound uses
+\begin{equation*}
+ \sum_i tQ_i(r)\int_{I_r}W_j^2\,d(t\zeta_i)
+ \lesssim t^2\ell' r^{-\alpha}r^{2-\alpha}/n=t^2V_r\le V_r\,.
+\end{equation*}
+The row masses cannot increase and~$nr^\alpha\ge2^{-\alpha}\lambda$. Thus~\eqref{eq:ct-mgf} applies to both collections without a dimension lower bound. For each collection Jensen's inequality and summation over signed coordinates bound the expected centered maximum by
+\[
+ \frac{\log(2d)+C\vartheta^2 e^{C\vartheta r}V_r}{\vartheta}
+ \lesssim\sqrt{V_rL}+rL,\qquad
+ \vartheta=c\min\{\sqrt{L/V_r},1/r\}\,.
+\]
+Equality of the expected marked counts cancels the means. Summing over bands gives
+\begin{align*}
+ \E\|T_t-S_t^V\|&\lesssim I_\alpha+\sum_r(\sqrt{V_r L}+rL)\\
+ &\lesssim I_\alpha+\sqrt{\lambda L/n}\,a^{1-\alpha}+bL\lesssim\mathcal E\,.
+\end{align*}
+The two estimates for~$T_t$ now hold uniformly in~$0<t\le1$. Apply~\eqref{eq:ctr-rec} at each~$t2^{-k}$ with~$2^{1/\alpha}\varepsilon<1/2$. After~$j$ iterations the remainder is at most~$\varepsilon^j$ since~$D(t2^{-j})\le1$. Hence
+\begin{equation*}
+ D(t)\lesssim t^{-1/\alpha}\mathcal E\sum_{j\ge0}(2^{1/\alpha}\varepsilon)^j
+ \lesssim t^{-1/\alpha}\mathcal E\,.
+\end{equation*}
+
+Finally use the original pairs~$(V_i,Y_i-\E Y_i)$, including rows with~$V_i=0$. In~\eqref{eq:cent-id} use~\eqref{eq:cent-mom} twice, bounding the centered large errors by twice their total first moment and the centered small errors by Bernstein. This gives~$\E\|S_n-S^V\|\lesssim I_\alpha$. Take~$h=C_0\mathcal E\le1$ as we may for small~$\mathcal E$. A crossing with displacement at most~$4h$ puts the reference sum~$S^V$ in the~$4h$ strip, now controlled by~$D(1)$. For larger displacements use the two-group covering with~$\Delta=S_n-S^V$ and apply~\eqref{eq:ctr-F} at~$t=1$ for the complementary reference rows. We obtain
+\begin{equation*}
+ \dist(S_n,Z)\le D(1)+C(h+D(1))+C(\mathcal E/h)[h+D(1/2)]\lesssim\mathcal E\,.
+\end{equation*}
+Together with Section~\ref{sec:cgproj} this proves Lemma~\ref{lem:finite-mean-upper}. All auxiliary constants are fixed in terms of~$\alpha,p,s,B_0$ before taking the supremum over arrays.
+

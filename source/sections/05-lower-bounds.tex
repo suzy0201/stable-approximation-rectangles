@@ -1,0 +1,485 @@
+\section{Lower bounds for independent sums}\label{sec:part-5}
+
+The maximum over a set of coordinates has rectangular sublevel sets. We first change the law of each row in the same way and measure how far this moves the maximum. We then keep the average law fixed and change the allocation of jumps to rows. The two lower bounds concern the same supremum~$\D$ and may use different arrays and targets.
+
+\subsection{Identically distributed summands}\label{sec:iidlower}
+\begin{lemma}[Lower bound with identical row laws]\label{lem:iid-baseline}
+Fix~$0<\alpha<2$, $p>\alpha$, $0<s\le1$ and sufficiently large~$B_0$. There is a constant~$c>0$ depending only on~$\alpha,p,s,B_0$ such that for all integers~$n,d\ge2$ and all~$(\lambda,H,K)$ satisfying~\eqref{eq:parameters}, there is an admissible choice of target~$Z$ and independent, identically distributed summands for which
+\begin{equation*}
+ \dist(S_n,Z)\ge c I_\alpha\,.
+\end{equation*}
+\end{lemma}
+
+We may treat the contributions to~$I_\alpha$ separately. For the scalar lower bound of order~$1/n$ when~$0<\alpha<1/2$, we compare one sample directly with the target. In the other comparisons we use two samples with a common target~$Z$. Within each sample the rows are independent and identically distributed. The larger of the two rectangle distances to~$Z$ is at least half the distance between the sums.
+
+Write~$Y=n^{-1/\alpha}X_1$, $\mu^\circ=n\mathcal L(Y)$ and~$r_0=R_0n^{-1/\alpha}$. For each choice of target we start with
+\begin{equation*}
+ \mu^\circ_0=\nu|_{\{\|z\|>r_0\}}+(n-b_\alpha\Lambda r_0^{-\alpha})\delta_0\,.
+\end{equation*}
+Since~$nr_0^\alpha=R_0^\alpha\ge4b_\alpha\Lambda$, at least~$3n/4$ of this mass is at zero. Select mass~$\mu$ by applying the same rule independently in every row, with selection probability~$\mu/n$. Scaling by~$n^{-1/\alpha}$ sends~$\nu$ to~$\nu/n$. Thus on~$(r,2r]$, $r=2^jr_0$, $j\ge0$, the allowance in~\eqref{eq:mainann} for~$\mu^\circ$ is~$\widetilde K_n r^{-p}$ with~$\widetilde K_n=nK r_0^p$. The two tail bounds become
+\begin{equation*}
+ \mu^\circ\{|z_j|>u\}\le B_0u^{-\alpha},\qquad
+ \mu^\circ\{\|z\|>u\}\le Hu^{-\alpha}\,.
+\end{equation*}
+Before any change the coefficients are at most~$b_\alpha$ and~$b_\alpha\Lambda$. Moving mass from zero to radius~$h\le r_0$ leaves all the tested annuli unchanged. It preserves the radial bound if~$nh^\alpha\le b_\alpha\Lambda$, since for~$u<h$ we can use the total mass~$n$.
+
+Couple two samples with maxima~$U$ and~$U+D$ on the tested coordinates, $D\ge0$. Taking the expected length of~$[U,U+D)\cap[-T,T+1]$ gives
+\begin{equation}\label{eq:iidgap}
+ 2(2T+1)\D\ \ge\
+ \int_{-T}^{T+1}[\PP(U\le t)-\PP(U+D\le t)]\,dt
+ \ \ge\ \E[(1\wedge D)\ind_{\{|U|\le T\}}]\,.
+\end{equation}
+Indeed, at each threshold the probability difference is at most~$\dist(S_n,Z)+\dist(S_n',Z)$ for the two sums~$S_n,S_n'$. Thus every bound obtained from~\eqref{eq:iidgap} holds up to a constant for the farther sample. The length estimate needs no independence between~$U$ and~$D$.
+
+For tightness, suppose independent~$T_i$ satisfy~$\sum_i\PP(|T_i|>u)\le Cu^{-\alpha}$. Take~$k=1$ for~$\alpha<1$ and~$k=2$ for symmetric~$T_i$ when~$\alpha\ge1$. Then
+\begin{equation*}
+ \sum_i\E[|T_i|^k\ind_{\{|T_i|\le T\}}]\le Ck\int_0^T u^{k-1-\alpha}\,du,\qquad
+ \PP\Big(\Big|\sum_i T_i\Big|>T\Big)\le\left(1+\frac{k}{k-\alpha}\right)CT^{-\alpha}\,.
+\end{equation*}
+Discard terms above~$T$ in absolute value and apply Markov's inequality for~$k=1$ or Chebyshev's inequality for~$k=2$. For~$k=1$ this also works in the maximum norm.
+
+\subsubsection{Paired signs for centered sums}
+Let~$1\le\alpha<2$. Shifts~$\pm x$ raise the maximum of two equal entries by~$|x|$. Put~$m=\max(1,\lfloor\lambda/2\rfloor)$. Give each of~$m-1$ coordinate axes and the common diagonal on the remaining coordinates mass~$b_\alpha$, split equally between signs. On the diagonal block take~$\ell$ disjoint pairs, where
+\begin{equation*}
+ \ell=\lfloor(d-m+1)/2\rfloor,\quad \log(e\ell)\asymp L,\qquad
+ \Lambda=m\asymp\lambda,\quad r_0\asymp a,\quad \widetilde K_n\asymp K_n\,.
+\end{equation*}
+
+Use the same selections in both samples, with equal selection probabilities for the two diagonal signs at each radius. Replace the selected vector by zero in the first sample. In the second put~$(h\xi_j,-h\xi_j)$ on pair~$j$ and zero elsewhere, with independent Rademacher signs across rows and pairs. Take the new signs independently of the selections. Symmetry in each sample makes the centering zero, including at~$\alpha=1$. For small fixed~$c,c'>0$ use
+\begin{equation*}
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|c|c|c}
+ \text{scale}&\text{source}&\text{mass}&\text{amplitude}\\ \hline
+ 0<z\le r_0&0&\mu\le c\min(n,z^{-\alpha})&h=c'z\\
+ z>r_0&\text{diagonal on }(z,2z]&\mu\le c\min(z^{-\alpha},\widetilde K_n z^{-p})&h=z
+\end{array}
+\end{equation*}
+In the first case~$nz^\alpha\le R_0^\alpha\lesssim\Lambda$, so small~$c'$ gives~$nh^\alpha\le b_\alpha\Lambda$ and~$\mu h^\alpha\le c$. In the second the source has mass~$b_\alpha(1-2^{-\alpha})z^{-\alpha}$ and no absolute coordinate or radius increases. Each affected band has~$z/2\le r<2z$, including the band ending at~$z$ if~$z$ is a band endpoint. Thus~$2^{p+1}c\le1$ gives~$2\mu\le\widetilde K_n r^{-p}$ on every such band.
+
+With unselected rows unchanged, the maximum on the pairs increases from a tight diagonal sum~$U$ by~$D=\max_{j\le\ell}|\sum_i h_i\xi_{ij}|$, where~$h_i=0$ on unselected rows. For common amplitude~$h$ the selected count~$N$ has law~$\operatorname{Bin}(n,\mu/n)$. For a lower bound using simultaneous positive deviations on disjoint blocks, see the proof of Montgomery-Smith's theorem~\cite[author's version, p.~6]{MS}. Given~$N\ge1$, split the signs in each column into~$k=1\vee\lfloor c_3\min(N,\log(e\ell))\rfloor$ nearly equal groups. For a sum~$S_m$ of~$m$ signs,
+\begin{equation*}
+ \E S_m^2=m,\qquad \E S_m^4\le3m^2,\qquad
+ \PP(S_m\ge\sqrt{m/2})\ge1/24
+\end{equation*}
+by the second moment bound for~$S_m^2$ and symmetry. Each group has at least~$N/(2k)$ signs. Success in all groups gives a sum at least~$h\sqrt{Nk}/2$. For~$c_3\log24<1$ we have~$\ell 24^{-k}\gtrsim1$, so independence across columns gives
+\begin{equation*}
+ \PP\{D\ge c_1h\min(N,\sqrt{NL})\mid N\}\ge1-(1-24^{-k})^\ell\ge c_2\qquad(N\ge1)\,.
+\end{equation*}
+Since~$\E N^2\le\mu+\mu^2$, we have~$\PP(N\ge\mu/2)\ge\mu/[4(1+\mu)]$. For~$\mu\gtrsim1$ the count and sign events therefore hold together with probability bounded below. Take~$T$ large enough that~$\PP(|U|>T)$ is less than half this bound. Then~\eqref{eq:iidgap} gives
+\begin{equation}\label{eq:iidspike}
+ \D\gtrsim 1\wedge\big[h\min(\mu,\sqrt{\mu L})\big]\,.
+\end{equation}
+
+Set~$v_0=r_0\vee\widetilde K_n^{1/(p-\alpha)}$ and~$t_0=v_0\vee(\widetilde K_n/L)^{1/p}$, comparable to~$v,t_*$ in~\eqref{eq:maincent}. If~$L>v_0^{-\alpha}$, take~$j=L\wedge n$, $z=j^{-1/\alpha}$ and~$\mu=cj$. For~$z\le r_0$ the atom at zero suffices since~$z^{-\alpha}=j\le n$. For~$z>r_0$ we have~$j<r_0^{-\alpha}<n$, hence~$j=L$ and~$r_0<z<v_0=\widetilde K_n^{1/(p-\alpha)}$. This gives the required~$\widetilde K_n z^{-p}\ge z^{-\alpha}$ on the outer band. In either case~$h\asymp z$ and~$zj=j^{1-1/\alpha}\ge1$, so~\eqref{eq:iidspike} gives a constant lower bound.
+
+Suppose~$L\le v_0^{-\alpha}$. Take~$z=v_0$ and~$\mu=cv_0^{-\alpha}$. The minimum in~\eqref{eq:iidspike} is comparable to~$\sqrt{v_0^{-\alpha}L}$, so this choice gives the square root below and also covers~$v_0L$. If~$t_0>v_0$, take a separate pair at~$z=t_0$ with~$\mu=cL$, using~$\widetilde K_n t_0^{-p}=L\le t_0^{-\alpha}$. The larger bound and the integral estimates we need are
+\begin{equation*}
+ \D\gtrsim1\wedge\left(\sqrt{v_0^{2-\alpha}L}+t_0L\right),\qquad
+ \widetilde K_n\int_{v_0}^{t_0}r^{1-p}\,dr\lesssim
+ \begin{cases}t_0^2L,&p<2,\\ v_0^{2-\alpha},&p>2\,.\end{cases}
+\end{equation*}
+For~$p<2$ use~$\widetilde K_n\le Lt_0^p$ at the upper endpoint. For~$p>2$ use~$\widetilde K_n\le v_0^{p-\alpha}$ at the lower one. The same bounds hold for~$K_n,v,t_*$. For~$p=2$ the variance contributions from successive bands can accumulate. Comparing endpoints inside the logarithm and using~$K_n\le v^{2-\alpha}$ gives
+\begin{equation*}
+ K_n\log(t_*/v)\le K_n\log(t_0/v_0)+CK_n
+ \lesssim\widetilde K_n\log(t_0/v_0)+v^{2-\alpha}\,.
+\end{equation*}
+
+It remains to treat~$\widetilde K_n\log(t_0/v_0)\ge C_1v_0^{2-\alpha}$ for large~$C_1$. We use all amplitudes in~$(v_0,t_0)$ in one comparison. At the original diagonal radius~$z$ select the same fraction on both rays, giving total intensity~$c\widetilde K_n z^{-3}\,dz$. This fraction is~$c\widetilde K_n z^{\alpha-2}/(\alpha b_\alpha)\le c/(\alpha b_\alpha)$. Replace each selected point once, by zero in one sample and by paired signs of amplitude~$z$ in the other. The latter point stays in its original band, so either change costs at most~$2c\widetilde K_n\int_r^{2r} z^{-3}\,dz$ there. For~$V=\sum_i h_i^2$, integration of the second and fourth powers gives
+\begin{equation*}
+ \E V=c\widetilde K_n\log(t_0/v_0),\qquad
+ \operatorname{Var}V\le c\widetilde K_n t_0^2/2,\qquad t_0^2L=\widetilde K_n\,.
+\end{equation*}
+Thus~$\operatorname{Var}V/(\E V)^2\le[2cL\log^2(t_0/v_0)]^{-1}$. Since~$\log(t_0/v_0)\ge C_1$, taking~$C_1$ large after fixing~$c$ gives~$V\asymp\E V$ and~$t_0^2L\lesssim V$ with probability bounded below.
+
+Condition on such amplitudes. Since~$t_0^2L\lesssim V$, a sufficiently small multiple of~$\sqrt L$ lies in the range of Montgomery-Smith's tail bound for weighted signs~\cite[author's version, p.~3, Corollary]{MS}. Tilt one column sum~$S$ by~$e^{\theta S}/\E e^{\theta S}$ with~$\theta=c_5\sqrt{L/V}$, choosing~$c_5$ small so that~$\theta t_0\le1$ and~$2c_5^2<1$. Then
+\begin{equation*}
+ \theta V/2\le \E_\theta S=\sum_i h_i\tanh(\theta h_i)\le\theta V,\qquad
+ \operatorname{Var}_\theta S\le V\,.
+\end{equation*}
+The tilted probability outside~$[\theta V/4,2\theta V]$ is at most~$16/(c_5^2 L)$ by Chebyshev's inequality. For sufficiently large~$d$, changing back to the original law and using~$\E e^{\theta S}\ge1$ gives
+\begin{equation*}
+ \PP(S\ge\theta V/4)\ge e^{-2\theta^2V}\PP_\theta(\theta V/4\le S\le2\theta V)
+ \ge\tfrac12 e^{-2c_5^2L}\,.
+\end{equation*}
+Since~$\ell\gtrsim d$ and~$2c_5^2<1$, conditional independence gives~$\PP(D\gtrsim\sqrt{VL}\mid(h_i))\gtrsim1$. For~$d$ below this fixed threshold, $L$ is bounded. Under the original conditional law one column has~$\E S^2=V$ and~$\E S^4\le3V^2$, hence~$\PP(|S|\ge\sqrt{V/2})\ge1/12$. In both ranges~\eqref{eq:iidgap} gives~$\D\gtrsim1\wedge\sqrt{\widetilde K_n\log(t_0/v_0)L}$. Taking the larger of this bound and the bound from the endpoints completes the case~$1\le\alpha<2$.
+
+\subsubsection{Small radii and the scalar error}
+Let~$0<\alpha<1$. Use the preceding spectrum with~$m=\max(1,\lfloor\min(\lambda/2,n)\rfloor)$. The diagonal block has~$d-m+1\ge d/2$ coordinates. Leave the first sample unchanged. In the second sample select a fixed small fraction of the atom at zero. In each selected row add~$cr_0$ to each diagonal coordinate independently with probability~$1/(2m)$. Since~$nr_0^\alpha\asymp m$, small~$c$ ensures~$n(cr_0)^\alpha\le b_\alpha m$ and the added marginal coefficient is at most~$n(cr_0)^\alpha/(2m)$.
+
+The binomial selection count~$N$ has mean comparable to~$n$, so~$N\asymp n$ with probability bounded below. Given such~$N$, the counts are independent~$\operatorname{Bin}(N,1/(2m))$ variables. With conditional probability bounded below their maximum satisfies
+\begin{equation}\label{eq:iidbin}
+ N_{\max}\gtrsim
+ \min\left\{n,\ \frac{n}{m}+\frac{L}{\log(e+mL/n)}\right\}.
+\end{equation}
+Compare the binomial quantile estimates of Blanchard and Vor\'a\v{c}ek~\cite[(2), Section~3.1 and Proposition~13]{BV} with sample size~$N$, $J=d-m+1$ and $q=1/(2m)$, adding back the mean~$Nq$ after rescaling to counts. For bounded~$mL/n$ the first two moments of one count suffice. Otherwise take~$k=1\vee\lfloor c_1\min\{n,L/\log(e+mL/n)\}\rfloor$ with~$c_1$ small so that~$k\le N$. For~$k\ge2$, using~$k\log_+(2mk/N)\le Cc_1L$ and~$N/m\le L/8$, we get
+\begin{equation*}
+ \PP(\operatorname{Bin}(N,1/(2m))=k)\ge (N/(2mk))^k e^{-N/m}
+ \ge e^{-Cc_1L-N/m}\ge e^{-L/2}\,.
+\end{equation*}
+Indeed, $\binom Nk\ge(N/k)^k$ and~$(1-1/(2m))^N\ge e^{-N/m}$. When~$mL/n$ is large, $L/\log(e+mL/n)\gtrsim n/m$, and for~$k\ge2$ we have~$2mk/N\lesssim mL/n$. This gives the stated exponent bound. The probability that none of the columns reaches~$k$ is then at most~$\exp[-(d/2)e^{-L/2}]$. For~$k=1$ a single column has a hit with probability at least~$1-e^{-N/(2m)}\gtrsim1$ since~$m\le n$.
+
+Test the maximum on the diagonal block. Its increment is~$D=cr_0N_{\max}$. For~$\lambda\le n$ we have~$r_0\asymp a$, $r_0n/m\asymp a^{1-\alpha}$ and~$mL/n\asymp a^\alpha L$. For~$\lambda>n$, $m\asymp n$ gives~$r_0\asymp1$ and a single hit suffices. The initial diagonal sum is tight. Thus~\eqref{eq:iidgap} and~\eqref{eq:iidbin} give
+\begin{equation*}
+ \D\gtrsim1\wedge\min\{na,\psi(a)\}\,.
+\end{equation*}
+Both~$na=\lambda a^{1-\alpha}$ and~$\psi(a)$ dominate~$a^{1-\alpha}$. This covers~$1/n$ for~$\alpha\ge1/2$ and all of~\eqref{eq:mainraw} whenever~$a$ is bounded below.
+
+For~$0<\alpha<1/2$ take~$\Lambda=1$ and give each normalized row the law~$\mu^\circ_0/n$ on the common diagonal. The law of~$X_{11}$ is symmetric and satisfies~$\PP(X_{11}>x)=(b_\alpha/2)(x\vee R_0)^{-\alpha}$ for~$x>0$. The absolute tail remainder~$(b_\alpha/2)(x^{-\alpha}-R_0^{-\alpha})_+$ is nonincreasing and eventually zero. This nonlattice law thus satisfies the conditions for the expansion in de~Haan and Peng~\cite[Remark~4(ii) and (2.13)]{HP}. For a direct lower bound we retain the quadratic term in the logarithm, as in de~Haan and Peng~\cite[p.~1146, proof of Lemma~3]{HP}, and test it on a fixed frequency interval (compare Hall~\cite[Lemmas~4 and~5]{Hall}). Uniformly for~$1/2\le t\le1$, the part of~$-\log\E e^{itZ_1}=t^\alpha$ omitted by restricting~$\nu$ to~$\{\|y\|>r_0\}$ is
+\begin{equation*}
+ \int_{\|y\|\le r_0}(1-\cos(ty_1))\,\nu(dy)=O(r_0^{2-\alpha})=o(n^{-1})\,.
+\end{equation*}
+By symmetry, $n(1-\E e^{it n^{-1/\alpha}X_{11}})$ equals~$t^\alpha$ minus this integral. For the normalized scalar sum~$S$ we obtain
+\begin{equation*}
+ \E e^{itS}=(1-t^\alpha/n+o(n^{-2}))^n,\qquad
+ \log\E e^{itS}=-t^\alpha-\frac{t^{2\alpha}}{2n}+o(n^{-1})\,.
+\end{equation*}
+Take~$0\le\chi\in C_c^\infty((1/2,1))$, $\chi\not\equiv0$, and set~$g(x)=\int\chi(t)\cos(tx)\,dt$. Then
+\begin{equation*}
+ \E g(Z_1)-\E g(S)=\frac1{2n}\int_{1/2}^1\chi(t)t^{2\alpha}e^{-t^\alpha}\,dt+o(n^{-1})\,.
+\end{equation*}
+The integral is positive. Smoothness and compact support of~$\chi$ give~$g'\in L^1$ by integration by parts in~$t$. Integrating the difference of the scalar distribution functions against~$g'$ bounds the absolute expectation difference by~$\|g'\|_1\dist(S_n,Z)$, since a single coordinate tests a rectangle. For bounded~$n$, continuity of the target gives~$2\dist(S_n,Z)\ge\PP(S=0)\ge(3/4)^n$.
+
+\subsubsection{The two terms in the fixed point equation}
+It remains to obtain the contribution of~$w$ when~$a$ is small. For~$K=0$ we have~$w=0$. Suppose~$K>0$ and exclude for now the entire range~$\lambda<2$, $\alpha<p\le s$, $p<1$ of~\eqref{eq:mainspecial}. In the fixed point equation with~\eqref{eq:mainJ}, the two integrals suggest different sources of mass. We need enough of the selected height to reach a single coordinate. Write
+\begin{equation*}
+ t=\psi^{-1}(w),\qquad q=a\vee t,\qquad
+ J_j(q)=\int_q^\infty F_j(r)\,\frac{dr}{r}\quad(j=1,2)\,,
+\end{equation*}
+where
+\begin{align*}
+ F_1(r)&=\min\{K_n r^{-p}(r\wedge r^s),\lambda r^{-\alpha}(1\wedge r)\}\,,\\
+ F_2(r)&=(1\wedge r)\min\{n,Hr^{-\alpha},K_n r^{-p}\}\,.
+\end{align*}
+Since~$\psi(1)>1$ we have~$q\le1$, and the fixed point equation gives~$J_1(q)+J_2(q)\ge w$ even at~$w=1$. In the constructions below~$r_0\asymp a$. Fix~$C_{\rm lo}\ge1$ large enough that~$r_0\le C_{\rm lo}q$. The first dyadic radius at least~$C_{\rm lo}q$ lies in~$[C_{\rm lo}q,2C_{\rm lo}q)$. Pair this radius and its successive doubles with~$[2^kq,2^{k+1}q)$, $k\ge0$, in order. Comparability at fixed multiples of the radius gives
+\begin{equation*}
+ J_j(q)\asymp\sum_{r=2^k r_0\ge C_{\rm lo}q}F_j(r)\,.
+\end{equation*}
+Fix~$C_\alpha\ge\max(1,2b_\alpha)$. Use~$J_2$ if~$H>C_\alpha\lambda$ and~$J_2(q)\ge w/2$. Otherwise~$J_1(q)\gtrsim w$, as~$H\le C_\alpha\lambda$ implies~$F_2\le C_\alpha F_1$. For~$J_1$ we move jumps from the coordinate axes if~$\lambda\ge2$ and from the negative diagonal ray if~$\lambda<2$. For~$J_2$ we use the atom at zero.
+
+\paragraph{Changing directions.}
+For~$J_1$ and~$\lambda\ge2$ take~$m=\lfloor\lambda/2\rfloor$ axes and a common diagonal on the remaining~$d-m\ge d/2$ coordinates. Then~$\Lambda=m+1\le\lambda$ and~$\Lambda\asymp\lambda$. From the axes select mass~$l_r$ on each band. In the second sample add~$h_r=c_1(1\wedge r)$ to a random subset of the diagonal coordinates, preserving the radius. Take
+\begin{equation}\label{eq:iidangle}
+ l_r=c_2\min\{K_n r^{-p}(r/h_r)^s,\lambda r^{-\alpha}\}\,.
+\end{equation}
+The axes supply~$mb_\alpha(1-2^{-\alpha})r^{-\alpha}$ per band. Small~$c_2$ ensures availability and~$l_r(h_r/r)^s\le\widetilde K_n r^{-p}$. Thus~$\sum_r l_r$ is bounded by the initial mass off zero, at most~$n/4$. As~$h_r^{1-s}r^s\asymp r\wedge r^s$, we have~$\sum_r h_rl_r\asymp J_1(q)$.
+
+\paragraph{Moving mass from zero to the outer bands.}
+For~$J_2$ keep this spectrum if~$\lambda\ge2$ and use just the common diagonal otherwise. We have~$b_\alpha\Lambda\le H/2$. From the atom at zero move mass onto random subsets of the diagonal coordinates, using
+\begin{equation*}
+ l_r=c_2\min\{n,Hr^{-\alpha},K_n r^{-p}\},\qquad h_r=3r/2\,.
+\end{equation*}
+Even allowing an empty subset, the annular error is at most~$l_r\le\widetilde K_n r^{-p}$ for small~$c_2$. Among the bands with~$r\ge C_{\rm lo}q$, stop at the first with~$r\ge1$ and retain it. This may already be the first eligible band. The stopping radius is bounded by~$2C_{\rm lo}$ since~$q\le1$.
+
+Keep all bands where the minimum is less than~$n$ and only the last one, if any, where it equals~$n$. On the initial stretch with minimum~$n$ the heights double, so the last height controls their sum. If this stretch reaches the stopping band, that band alone gives a constant lower bound for~$\sum_r h_rl_r$. Otherwise the masses decrease by a factor at most~$2^{-\alpha}$ per step once the minimum drops below~$n$, so the stopping band controls the omitted tail of~$J_2(q)$. Summing the radial bound over~$r>2u/3$ and taking~$c_2$ small gives
+\begin{equation*}
+ \sum_r l_r\le Cc_2n\le n/2,\quad \sum_r h_rl_r\gtrsim1\wedge J_2(q),\quad
+ \sum_{3r/2>u}l_r\le Cc_2Hu^{-\alpha}\le(H/2)u^{-\alpha}\,.
+\end{equation*}
+
+\paragraph{Simultaneous hits.}
+In either construction reduce all the selected masses in the same proportion to obtain~$\sum_r h_rl_r=\beta w$ for small fixed~$\beta>0$. Count selections before drawing subsets, including empty outcomes. In each selected row include the diagonal coordinates independently with probability
+\begin{equation*}
+ \pi=\min\{1/2,\ q^{1-\alpha}/w\}\,.
+\end{equation*}
+Since~$cq\le h_r\le C$, the added marginal tail at~$u>0$ is at most~$\pi\sum_{h_r>u} l_r\lesssim\pi\beta w/(u\vee q)$. This is~$O(\beta u^{-\alpha})$ because~$\pi w\le q^{1-\alpha}$.
+
+Let~$N$ count selections, $U_{\rm tot}$ be their total height and~$U_{\max}$ the largest height sum received by one coordinate. The selected rows initially vanish on the tested diagonal block. Condition on their indices, heights and subsets. The unselected rows are still independent, and conditioning each on nonselection at most doubles its tails since the selection probability is at most~$1/2$. Thus for a fixed large~$T$ the initial diagonal sum~$U$ satisfies~$|U|\le T$ with conditional probability at least~$1/2$. As~$D=U_{\max}$ is now known, the right side of~\eqref{eq:iidgap} is at least~$\tfrac12\E(1\wedge U_{\max})$.
+
+We now condition only on the indices and heights when estimating column probabilities. These determine the event~$E_0$ below and leave all inclusion indicators independent. To retain a fixed fraction of~$\E U_{\rm tot}=\beta w$ with bounded total height and a controlled number of selections, weight by~$d\widetilde{\PP}/d\PP=U_{\rm tot}/(\beta w)$. Independence across rows and the height bounds give
+\begin{equation*}
+ \E U_{\rm tot}^2\le C\beta w+(\beta w)^2,\qquad
+ \widetilde{\E}N=\frac{\E(NU_{\rm tot})}{\beta w}\le1+\E N\le1+C\beta w/q\,.
+\end{equation*}
+Put~$E_0=\{U_{\rm tot}\le C_3,\ N\le C_3(1+\beta w/q)\}$. Under the weighted law the mean of~$U_{\rm tot}$ is at most~$C+\beta w$. Applying Markov's inequality to both variables gives~$\widetilde{\PP}(E_0)\ge1/2$ for~$C_3\ge1$ large independently of~$\beta\le1$. Thus~$\E[U_{\rm tot}\ind_{E_0}]\ge\beta w/2$.
+
+On~$E_0$ a single column has conditional mean height~$\pi U_{\rm tot}$ and height at most~$C_3$. The conditional expectation of~$1\wedge U_{\max}$ is therefore at least~$\pi U_{\rm tot}/C_3$. This suffices for~$\pi\ge\pi_0$, where~$\pi_0\in(0,1/2)$ is fixed below.
+
+For~$\pi<\pi_0$ look for a column hit by every selected row. Put~$x=t^\alpha L\le L$. By the definition of~$\psi$,
+\begin{equation*}
+ \frac1\pi=\frac{w}{q^{1-\alpha}}\le\frac{w}{t^{1-\alpha}}
+ =1+\frac{x}{\log(e+x)},\qquad
+ \frac wq\le\frac wt=\frac Lx+\frac L{\log(e+x)}\,.
+\end{equation*}
+Taking~$\pi_0$ small forces~$x$ and hence~$L$ large enough that~$C_3\log(e+L)\le L/4$. Since~$\log(1/\pi)\le\log(e+x)$, the second estimate gives~$(w/q)\log(1/\pi)\le L[1+\log(e+x)/x]\le3L$. Now take~$\beta\le1/(12C_3)$ small enough for the earlier mass and tail bounds. On~$E_0$ we obtain
+\begin{equation*}
+ N\log(1/\pi)\le C_3\log(e+L)+3C_3\beta L\le L/2\,.
+\end{equation*}
+In a Gaussian comparison, Chernozhukov, Chetverikov, Kato and Koike~\cite[Section~F.4, (F.14) and the calculation preceding (F.20)]{CCKK26} compute the conditional probability that no column receives a positive masked contribution from every active row. With their mask probability set to~$2\pi$, a hit and a positive sign occur together with probability~$\pi$. Here a column hit by all~$N$ selected rows collects~$U_{\rm tot}$ even when the heights differ. Since~$\pi^N\ge e^{-L/2}$, independence across columns gives
+\begin{equation*}
+ \PP(U_{\max}=U_{\rm tot}\mid\text{selected rows and heights})
+ \ge1-(1-\pi^N)^{d/2}\gtrsim1\,.
+\end{equation*}
+Thus in either range the conditional expectation on~$E_0$ dominates~$U_{\rm tot}$ up to a constant. Averaging gives~$\E(1\wedge U_{\max})\gtrsim\beta w$.
+
+\paragraph{A nearly minimal spectrum.}
+It remains to treat~$J_1$ for~$1\le\lambda<2$. Fix~$C_{\rm hi}>2C_{\rm lo}$ and suppose~$\int_q^{C_{\rm hi}} F_1(r)\,dr/r\gtrsim w$. Use the common diagonal. From the first band with~$r\ge C_{\rm lo}q$ through the first with~$r\ge C_{\rm hi}$ take the mass in~\eqref{eq:iidangle} from the negative ray, which supplies~$b_\alpha(1-2^{-\alpha})r^{-\alpha}/2$ per band. Increase coordinate one by~$h_r$ toward zero. Coordinate two preserves the radius. The absolute value in the first coordinate decreases, and the cost on the band is again at most~$l_r(h_r/r)^s$.
+
+Let~$r_f$ be the lower endpoint of the first retained band. Since~$r_f<2C_{\rm lo}q$, comparability at fixed multiples gives~$\int_q^{r_f} F_1(r)\,dr/r\lesssim F_1(r_f)$. The retained bands cover~$(r_f,C_{\rm hi}]$ and each has~$h_rl_r\asymp F_1(r)$. Thus we can thin to~$\sum_r h_rl_r=\beta w$. Here the selected rows already contribute to the initial sum~$U$ in coordinate one. Since~$2r/h_r$ is bounded on the retained bands, the sum of their absolute contributions is~$O(U_{\rm tot})$. The second moment bound gives~$\E[U_{\rm tot}\ind_{\{U_{\rm tot}\le C_3\}}]\ge\beta w/2$ for large~$C_3$. On this event the selected contribution is bounded, and the unselected sum remains conditionally tight. Apply~\eqref{eq:iidgap} with~$D=U_{\rm tot}$ to obtain~$\D\gtrsim\beta w$.
+
+For~$p>s$, $F_1(r)=\min(K_n r^{s-p},\lambda r^{-\alpha})$ decreases geometrically on dyadic bands above one, so~$[1,2]$ controls the whole tail. For the remaining case~$p=s=1$ write~$\varepsilon=Kn^{1-1/\alpha}$, so~$K_n=\lambda^{1/\alpha}\varepsilon\asymp\varepsilon$. Fix a small~$\varepsilon_0>0$. If~$\varepsilon\ge\varepsilon_0$, then~$F_1(r)\ge\min\{\varepsilon_0,2^{-\alpha}\}$ on~$[1,2]$, so this interval suffices. For~$0<\varepsilon<\varepsilon_0$ split at~$\varepsilon^{-1/\alpha}$ to get
+\begin{equation*}
+ \int_1^\infty F_1(r)\,\frac{dr}{r}\lesssim\varepsilon[1+\log(1/\varepsilon)]\,.
+\end{equation*}
+If this tail dominates, then~$w\lesssim\varepsilon[1+\log(1/\varepsilon)]$. Put~$u_0=\varepsilon^{1/[2(1-\alpha)]}$. We have~$t\le w^{1/(1-\alpha)}=o(u_0)$. If~$a\ge u_0$, the small-radius example suffices since~$a^{1-\alpha}\ge\sqrt\varepsilon$. Otherwise~$q\le u_0$ and~$F_1(r)=\min(K_n,\lambda r^{1-\alpha})\asymp\varepsilon$ on~$[u_0,1]$, recovering~$\varepsilon\log(1/\varepsilon)$ on bounded bands.
+
+\subsubsection{The exceptional regime}
+Assume~$K>0$, $1\le\lambda<2$, $\alpha<p\le s$ and~$p<1$. Use~$\varepsilon,\eta$ and the fixed threshold~$c_0$ from~\eqref{eq:mainspecial}. First take~$0<\varepsilon\le c_0$, so~$\widetilde K_n\asymp\varepsilon$. Compare the initial sample with a modification that moves the tested coordinates in one direction on every outcome. For total selected mass~$\mu\le1/4$, the selection count~$N$ satisfies
+\begin{equation*}
+ \PP(N=1)=\mu(1-\mu/n)^{n-1}\gtrsim\mu,\qquad
+ \PP(\|\text{remaining sum}\|\le T\mid N=1,\text{ selected mark})\ge1/2\,.
+\end{equation*}
+Given the selected index and mark on~$\{N=1\}$, the other rows are independent with tails increased by at most~$(1-\mu/n)^{-1}$. The initial radial coefficient is at most~$2b_\alpha$, so the maximum norm estimate with~$k=1$ applies. Fix~$T>1$ large enough for this estimate and larger than every~$r_0$ for~$\Lambda\le2$, then take~$c_0$ small. A crossing on this event gives~$\D\gtrsim\mu$, since crossings in the opposite direction are impossible.
+
+For~$p<s$ put~$r_*=\varepsilon^{-1/(1+\alpha+s-p)}$. Use the symmetric spectrum on~$\pm(1,-1,\ldots,-1)$. In the first band with lower endpoint~$r\ge r_*$ take a unit interval~$[z,z+1]$ starting at its midpoint. For small~$c_0$ we have~$z\asymp r_*$ and~$z>10T$. The ray with positive first coordinate supplies mass comparable to~$r_*^{-1-\alpha}$ there. Select mass~$\mu=cr_*^{-1-\alpha}$ and decrease coordinate one by~$4T$. Its sum crosses~$z-2T$ from at least~$z-T$ to at most~$z+1-3T$ on the event above. The annular error and the gain satisfy
+\begin{equation*}
+ \mu(4T/r)^s\le Cc r_*^{-1-\alpha-s}=Cc\varepsilon r_*^{-p},\qquad
+ \D\gtrsim r_*^{-1-\alpha}=\varepsilon^{(1+\alpha)/(1+\alpha+s-p)}\,.
+\end{equation*}
+
+For~$p=s<1$ take~$k=1\vee\lfloor c'\min(d,\log(1/\varepsilon))\rfloor$ with~$c'(1+\alpha)\log2<1/2$. Use~$k$ equally weighted signed diagonals, the~$j$th with only entry~$j$ positive, retaining labels on coincident lines. Starting at the first band above~$10T$, choose unit intervals~$[z_j,z_j+1]$ from the midpoints of successive bands. Then
+\begin{equation*}
+ \min_j z_j>10T,\qquad
+ k\varepsilon\max_j z_j^{1+\alpha}\le C(T)k\sqrt\varepsilon\le c_4
+\end{equation*}
+since~$\max_j z_j\le C(T)2^k$. Each indicated ray supplies~$\gtrsim1/(kz_j^{1+\alpha})$. Select~$c_5\varepsilon$ there and decrease coordinate~$j$ by~$4T$. Since~$k\le 1+c'\log(1/\varepsilon)$, the total selected mass is at most~$1/4$ for small~$c_0$. Test the first~$k$ upper faces at~$z_j-2T$. The selected coordinate crosses as before and all other tested coordinates start below their thresholds on the event above. In both examples an unchanged coordinate preserves the radius. The error per band here is at most~$Cc_5\varepsilon z_j^{-s}$ and~$\D\gtrsim k\varepsilon\asymp\varepsilon[1+\min\{d,\log(1/\varepsilon)\}]$.
+
+The series in~\eqref{eq:mainspecial} vanishes for~$\eta=0$. For~$\eta>0$ use a new spectrum. Put~$\gamma=c_6b_\alpha\min(\lambda-1,1/d)$. For each~$j$ give the line with coordinate~$j$ zero and all others~$-1$ mass~$\gamma$. Give the common diagonal mass~$b_\alpha-(d-1)\gamma$, splitting signs equally on each line. The marginal masses equal~$b_\alpha$ and
+\begin{equation*}
+ b_\alpha\Lambda=b_\alpha+\gamma\le b_\alpha\lambda,\qquad d\gamma\asymp\eta\,.
+\end{equation*}
+On each dyadic band with~$r>10T$ select equal amounts from the~$d$ nonpositive rays of angular mass~$\gamma/2$ each, with total selection
+\begin{equation*}
+ l_r=c_7\min\{\varepsilon r^{s-p},d\gamma r^{-\alpha}\}\,.
+\end{equation*}
+Raise the zero coordinate to~$4T$, preserving the radius. The maximum crosses~$2T$ from below since it goes from at most~$T$ to at least~$3T$ on the single-selection event. We have
+\begin{equation*}
+ l_r(4T/r)^s\lesssim c_7\varepsilon r^{-p},\qquad \sum_r l_r\lesssim c_7d\gamma,\qquad
+ \sup_{u>0}u^\alpha\ind_{\{u<4T\}}\sum_r l_r/d\le(4T)^\alpha\sum_r l_r/d\,.
+\end{equation*}
+Small~$c_7$ ensures availability, both tail bounds, the annular bound and~$\sum_r l_r\le1/4$. The first radius belongs to~$(10T,20T]$. Since~$d\gamma\asymp\eta$, comparing successive radii with~$2^j$ gives the series in~\eqref{eq:mainspecial} from a single comparison with~$\D\gtrsim\sum_r l_r$.
+
+For~$\varepsilon>c_0$ keep~$n,d,\lambda,H$ fixed and use the example at~$\varepsilon=c_0$ for~$p<s$ or~$p=s$. It remains admissible as~$K$ increases and gives a constant lower bound.
+
+In each two-sample comparison we keep the sample farther from the target. The direct scalar estimate already gives a single admissible sample. The number of contributions to~$I_\alpha$ is bounded independently of the parameters, even when one comparison uses many bands. Choosing the sample for the largest contribution gives the assertion of Lemma~\ref{lem:iid-baseline}.
+
+\subsection{Redistributing the same tail among rows}\label{sec:inidlow}
+\begin{lemma}[Lower bound for the allocation term]\label{lem:allocation-lower}
+Fix~$0<\alpha<2$, $p>\alpha$, $0<s\le1$ and sufficiently large~$B_0$. There is a constant~$c>0$ depending only on~$\alpha,p,s,B_0$ such that for all integers~$n,d\ge2$ and all~$(\lambda,H,K)$ satisfying~\eqref{eq:parameters},
+\begin{equation*}
+ \D(n,d,\lambda,H,K)\ge c\,[1\wedge B_\alpha]\,.
+\end{equation*}
+\end{lemma}
+
+For~$\alpha\ne1$ we prove this bound here. At~$\alpha=1$ the grouped directions below give~\eqref{eq:lowcauchy}, a bound in terms of~$\delta$ and the Cauchy scale~$B$. Section~\ref{sec:part-6} supplies the remaining logarithmic factors. In some ranges Lemma~\ref{lem:iid-baseline} already gives the required bound.
+
+The new examples keep the average law fixed. For each array the sum of the laws of~$n^{-1/\alpha}X_i$ agrees with~$\nu$ on~$\{\|z\|>r_0\}$, so~\eqref{eq:mainann} holds with~$K=0$. In this subsection we give the total angular mass of each pair of opposite directions in units of~$b_\alpha$ and divide it equally between signs. Complete each row at zero. For two admissible arrays with the same target the triangle inequality gives~$\dist(S_n,S_n')\le2\D$.
+
+Let~$\xi,\zeta$ be nonnegative measures of combined mass at most one. Split a row of law~$\operatorname{Ber}(\xi+\zeta)$ and a zero row into independent rows of laws~$\operatorname{Ber}(\xi)$ and~$\operatorname{Ber}(\zeta)$. For bounded measurable~$f$ in an independent background~$X$, the expectation after splitting minus that before is
+\begin{equation*}
+ \iint\E\Delta_y\Delta_w f(X)\,\xi(dy)\zeta(dw)\,.
+\end{equation*}
+Indeed, expanding the two laws cancels the constant and first differences. Take~$F_t(x)=\ind_{\{T(x)\le t\}}$ with~$T$ the maximum of coordinates plus fixed offsets. A shift by~$y$ moves its threshold by at most~$\|y\|$. Pairing first differences in either order gives
+\begin{equation*}
+ \int_\R|\Delta_y\Delta_w F_t(x)|\,dt\le2\min(\|y\|,\|w\|)\,.
+\end{equation*}
+If all four thresholds lie in a bounded interval~$J$, then~$-\int_J\Delta_y\Delta_w F_t(x)\,dt=\Delta_y\Delta_w T(x)$. To add these contributions we keep the offsets and~$J$ fixed through all replacements. The integrated differences telescope to the difference between the two endpoints, of absolute value at most~$2|J|\D$ when the endpoints are admissible for the same target.
+
+In~\eqref{eq:low5}, distinct labels give disjoint supports, so the mixed difference of~$F_t$ is nonnegative. In the two-band construction of Section~\ref{sec:cygate}, we use an event on which the larger insertion lets the smaller one raise the maximum. The mixed difference of~$T$ is then positive, so we subtract the probability after splitting from that before.
+
+\paragraph{Controlling the background.}
+For the grouped directions below and the two-band examples of Section~\ref{sec:part-6}, reserve at most~$n/2$ rows for pairs. Divide the residual outer measure of mass at most~$n/4$ equally among the other rows and complete at zero. Each of these rows receives at most~$1/2$ in mass and has radial and marginal coefficients in original units at most~$2b_\alpha\Lambda$ and~$2b_\alpha$. At every step the aggregate off zero is~$\nu|_{\{\|y\|>r_0\}}$. Its symmetry gives zero total clipped mean at each level and zero total mean for~$\alpha>1$.
+
+Suppose~$\Lambda\le2$ and each split uses radii at most~$2$ and combined mass at most~$1/2$. We estimate failure probabilities first in the full array, where the signs balance in aggregate. The event that the current unsplit pair makes no selection has probability at least~$1/2$. Conditioning on this event leaves the other rows independent with their original laws. Thus deleting the pair at most doubles the failure bound for the sum or its marked coefficients.
+
+For fixed offsets one interval~$J$ of uniformly bounded length suffices at every step, with
+\begin{equation*}
+ \PP\{[T(X),T(X)+3]\subset J\}\ge15/16,\qquad\text{provided}\quad
+ Q=\sum_{\text{splits}}\iint\min(\|y\|,\|w\|)\,\xi(dy)\zeta(dw)\lesssim1\,.
+\end{equation*}
+The center of~$J$ may depend on the parameters. The same interval works at every step, with a separate probability bound at each step.
+
+In each full array set rows of norm above~$R>3$ to zero, losing probability at most~$2b_\alpha R^{-\alpha}$. Resampling a truncated row changes the maximum by at most the sum of the norms of that row and its copy. The Efron--Stein inequality~\cite[Proposition~1]{BBLM} therefore bounds the variance by twice the sum of the row second moments in the maximum norm, at most~$2\int_{\|y\|\le R}\|y\|^2\,\nu(dy)\lesssim R^{2-\alpha}$.
+
+Truncation preserves every split. Since the truncated sum is bounded, the splitting identity applies to its maximum with offsets. The bound~$|\Delta_y\Delta_w T|\le2\min(\|y\|,\|w\|)$ keeps every truncated mean within~$2Q$ of the first. Choose~$R$ and then a radius in Chebyshev's inequality for failure probabilities at most~$1/64$ each. Center~$J$ at the first truncated mean with this radius enlarged by~$2Q+3$. After deletion the failure probability is at most~$2(1/64+1/64)=1/16$.
+
+\subsubsection{A family of grouped directions}
+Give each group~$m$ labels and let the coordinates realize all choices of one label per group. This makes the maxima add across groups and limits the number of groups at a given dimension. Through the proof of~\eqref{eq:lowcauchy}, $u$ denotes~$m/n$. For a small local constant~$c_0$ choose integers~$m\ge32$, $G,h\ge1$ with
+\begin{equation}\label{eq:low1}
+ u=\frac mn,\qquad A=hu,\qquad
+ m\le c_0 H,\quad m^G\le d,\quad GA\le c_0\delta\,,
+\end{equation}
+where each of~$G$ groups uses~$h$ pairs. For~$\alpha<1$ we prove
+\begin{equation}\label{eq:low2}
+ \D\ \gtrsim\ Ghu^2
+ \begin{cases}
+  1,&0<\alpha<1/2,\\
+  1+\log(1/A),&\alpha=1/2,\\
+  A^{1/\alpha-2},&1/2<\alpha<1\,.
+ \end{cases}
+\end{equation}
+For~$1\le\alpha<2$ take~$h=1$. Then
+\begin{equation}\label{eq:low3}
+ \D\ \gtrsim\ 1\wedge(Gu^{1/\alpha})\,.
+\end{equation}
+
+\paragraph{Spectrum and rows.}
+Index coordinates by~$z\in\{1,\ldots,m\}^G$, duplicating the first if necessary. For~$1\le i\le G$, $1\le j\le m$, set~$v_{ij}(z)=\ind_{\{z_i=j\}}$. Assign mass~$A/m$ to each pair~$\pm v_{ij}$ and~$1-GA/m$ to~$\pm\ind$. Each coordinate uses one label per group, so its marginal mass is~$1-GA/m+GA/m=1$ and the total is~$\Lambda=1+GA(1-1/m)\le\lambda$. All label combinations occur, so for signed coefficients
+\begin{equation}\label{eq:low4}
+ \max_z\left(Y_0+\sum_{i=1}^G Y_{i,z_i}\right)
+ =Y_0+\sum_{i=1}^G\max_{j\le m}Y_{ij}\,.
+\end{equation}
+
+Put~$b=TA^{1/\alpha}$ and use the local upper radius~$B=1$ for~$\alpha<1$, $B=2b$ otherwise. Since~$nA=hm\ge32$ and~$\Lambda\le2$, we can first take~$T$ large enough that~$r_0<b$ and then~$c_0$ small enough that~$b\le1/8$. Divide the positive jumps in~$[b,B]$ of group~$i$ equally among its~$h$ pairs. Each receives a measure~$\sigma_i$ uniform on the~$m$ directions with radial part
+\begin{equation*}
+ \sigma(dr)=\tfrac12\alpha b_\alpha u\,r^{-1-\alpha}\ind_{[b,B]}(r)\,dr\,.
+\end{equation*}
+Its mass~$q$ is at most~$b_\alpha T^{-\alpha}/(2h)<1/4$. Compare a row with nonzero part~$\sigma_i$ and a zero row to two independent rows with nonzero parts~$\sigma_i/2$. Together the~$Gh$ pairs use a fraction~$2Gh/n=2GA/m\le1/2$ of the rows. A designated row has radial coefficient at most~$b_\alpha m/2$ in original units since~$nu=m$. Each coordinate meets just one of the~$m$ labels, giving marginal coefficient at most~$b_\alpha/2$. Together with the residual allocation this gives~\eqref{eq:mainweak} since~$H\ge m/c_0$ by~\eqref{eq:low1}.
+
+\paragraph{Replacing a pair.}
+For~$\alpha\ge1$ first assume~$Gu^{1/\alpha}\le1$. Let~$Y$ be the sum without the current pair in group~$i$. For~$F_t(y)=\ind_{\{\max_z y(z)\le t\}}$ the probability after splitting minus that before is
+\begin{equation}\label{eq:low5}
+ \frac14\iint
+ \E\big[F_t(Y+y+y')-F_t(Y+y)-F_t(Y+y')+F_t(Y)\big]\,
+ \sigma_i(dy)\sigma_i(dy')\,.
+\end{equation}
+Write~$y=rv_{ij}$, $y'=sv_{ik}$, $V=\max_zY(z)$ and denote the single-insertion maxima by~$V_y,V_{y'}$. For~$j\ne k$ the supports are disjoint. The double maximum is~$V_y\vee V_{y'}$, so the expression in brackets is exactly~$\ind_{\{V\le t<V_y\wedge V_{y'}\}}$.
+
+If~$\max_\ell|Y_{i\ell}|\le b/4$, then~\eqref{eq:low4} gives~$V_y-V\ge r-b/2\ge r/2$ and~$V_{y'}-V\ge s/2$. The bracket equals one on~$[V,V+\min(r,s)/2)$ even for~$j=k$, by positivity of the insertions. For coincident labels it may be negative elsewhere. We claim that a single interval~$J$ of bounded length satisfies, at each step,
+\begin{equation}\label{eq:low6}
+ \PP\{\max_\ell |Y_{i\ell}|\le b/4,\ [V,V+1]\subset J\}\ge3/4\,.
+\end{equation}
+For distinct labels we thus gain at least~$3\min(r,s)/8$ in expectation. For coincident labels, of probability~$1/m$, subtract~$2\min(r,s)$. The integral of~\eqref{eq:low5} over~$J$ is at least
+\begin{equation}\label{eq:low7}
+ \frac14\left[\frac38(1-1/m)-\frac2m\right]
+ \iint\min(r,s)\,\sigma(dr)\sigma(ds)\,,
+\end{equation}
+with a positive coefficient uniformly for~$m\ge32$.
+
+For~$\alpha\ge1$ the interval criterion applies with~$Q\le2Gb\le2T$. For~$\alpha<1$ bound~$\min(r,s)$ by~$r$ and the mass in the second factor by one. The measures in the first factor sum to at most the restriction of~$\nu$ to~$\{\|y\|\le1\}$, whose first absolute moment is bounded. Thus we have a common~$J$ in both cases.
+
+In the full array set the jumps of group~$i$ above~$b$ to zero, losing probability~$\lesssim Ab^{-\alpha}$. Write~$Z_l$ for the resulting vector of group coefficients from row~$l$. Aggregate symmetry gives~$\sum_l\E Z_l=0$. By independence and the single label of each jump,
+\[
+ \E\Big\|\sum_l Z_l\Big\|_2^2
+ =\sum_l\big(\E\|Z_l\|_2^2-\|\E Z_l\|_2^2\big)
+ \le CA\int_0^b r^{1-\alpha}\,dr\,.
+\]
+Markov's inequality at~$(b/4)^2$ and the discarded probability give a failure bound~$O(Ab^{-\alpha})=O(T^{-\alpha})$. Only now do we condition the unsplit pair to vanish. For large~$T$ the doubled bound is at most~$3/16$, which together with the interval bound proves~\eqref{eq:low6}.
+
+For~$\alpha<1$ we have~$\sigma((t,1])=(b_\alpha u/2)(t^{-\alpha}-1)\gtrsim u t^{-\alpha}$ on~$[b,1/2]$. Integrating the squared tail gives
+\begin{equation*}
+ \iint\min(r,s)\,\sigma(dr)\sigma(ds)
+ \gtrsim u^2\int_b^{1/2} t^{-2\alpha}\,dt\,.
+\end{equation*}
+Since~$b=TA^{1/\alpha}\le1/8$, the last integral has order~$1$, $1+\log(1/A)$ or~$A^{1/\alpha-2}$ according as~$\alpha$ is below, at or above~$1/2$. Summing~\eqref{eq:low7} over~$Gh$ pairs and dividing by~$2|J|$ proves~\eqref{eq:low2}.
+
+For~$\alpha\ge1$ we have~$h=1$ and~$q=b_\alpha(1-2^{-\alpha})/(2T^\alpha)$, so the double integral is at least~$bq^2\gtrsim u^{1/\alpha}$. If~$Gu^{1/\alpha}>1$, rebuild the array with~$\lfloor u^{-1/\alpha}\rfloor$ groups. This preserves~\eqref{eq:low1} and puts the product in~$[1/2,1]$, proving~\eqref{eq:low3}.
+
+\subsubsection{Choice of group sizes}
+By Lemma~\ref{lem:iid-baseline}, $\D\gtrsim1/n$ for~$\alpha<1$. For~$1\le\alpha<2$, $V_*\ge v^{2-\alpha}$ and~$v\ge a\ge n^{-1/\alpha}$ give
+\begin{equation}\label{eq:low8}
+ \D\gtrsim1\wedge(n^{1/2-1/\alpha}\sqrt L)\,.
+\end{equation}
+At~$\delta=0$ only the first term for~$\alpha=1/2$ in~\eqref{eq:mainhet} survives. We obtain it from~\eqref{eq:low13} below. For the group choices suppose~$\delta>0$. Fix~$0<c_1<\min(c_0/4,1/(2B_0))$. Use~$64/c_1$ as the threshold for large~$n\kappa$ or~$ny$ below. For large~$n\kappa$ choose~$m=\lfloor c_1 n\kappa\rfloor$. Then~$32\le m\le c_1H\le d/2$, $u=m/n\asymp\kappa$ and~$u\le c_1\delta$.
+
+For~$\alpha<1/2$ and large~$n\kappa$ take~$G=1$, $h=\lfloor c_0\delta/(2u)\rfloor$. By~\eqref{eq:low2}, $\D\gtrsim hu^2\asymp\delta\kappa$. For bounded~$n\kappa$ use~$\delta\kappa\lesssim1/n$.
+
+For~$1/2\le\alpha<1$ and large~$n\kappa$, take
+\begin{equation*}
+ G=\min\left\{\left\lfloor\frac{\log d}{\log m}\right\rfloor,
+               \left\lfloor\frac{c_0\delta}{2u}\right\rfloor\right\},
+ \qquad h=\left\lfloor\frac{c_0\delta}{Gu}\right\rfloor\,.
+\end{equation*}
+Both bounds on~$G$ are at least one and~$c_0\delta/(Gu)\ge2$. Since~$\log m\asymp\log(e+n\kappa)$, we get~$G\asymp\min(G_\kappa,\delta/\kappa)$, $Ghu\asymp\delta$ and~$A\asymp\delta/G$. Thus~\eqref{eq:low2} gives
+\begin{equation}\label{eq:low10}
+ \D\gtrsim
+ \begin{cases}
+ \delta u[1+\log(G/\delta)],&\alpha=1/2,\\
+ \delta u(G/\delta)^{2-1/\alpha},&1/2<\alpha<1\,.
+ \end{cases}
+\end{equation}
+The first line gives the term containing~$\delta\kappa$ in~\eqref{eq:mainhet} since~$G/\delta\asymp\min(G_\kappa/\delta,1/\kappa)$. In the second, $2-1/\alpha=1-q$ with~$q=(1-\alpha)/\alpha$, so the bound is comparable to~$\min\{\delta\kappa^q,\delta^q\kappa G_\kappa^{1-q}\}$.
+
+For bounded~$n\kappa$ and~$\delta>0$ we have
+\begin{align*}
+ \delta\kappa^q&\lesssim n^{-q}\lesssim I_\alpha\qquad(1/2<\alpha<1)\,,\\
+ \delta\kappa\log\!\left(e\min\{1/\kappa,G_\kappa/\delta\}\right)
+ &\lesssim\frac{1+\log\min(n,L)}{n}\qquad(\alpha=1/2)\,.
+\end{align*}
+In the first line use~$1\wedge a^{1-\alpha}\ge n^{-q}$. In the second, for~$n\le L$ use monotonicity of~$x\log(e/x)$ on~$(0,1]$ with~$\kappa\lesssim1/n$. For~$n>L$ use~$G_\kappa\le L$ and~$\delta\log(1/\delta)\lesssim1$.
+
+At~$\alpha=1/2$ the arrays in~\eqref{eq:low13} give~$\D\gtrsim(1+\log\min\{n,L\})/n$ for every admissible~$(\lambda,H,K)$. Their actual mass~$\Lambda=1$ fixes~$R_0$ even when~$\lambda$ increases. The row tail coefficients are~$b_{1/2}$ and the average tails are exact. Taking the larger of this bound and the bound for the term involving~$\delta$ gives the two terms in~\eqref{eq:mainhet} up to a constant.
+
+For~$1<\alpha<2$ put~$y=\min(H/n,\delta/G_n)$, so that~$B_\alpha=G_n y^{1/\alpha}$. We claim
+\begin{equation}\label{eq:lowcent}
+ \D\gtrsim1\wedge B_\alpha\,.
+\end{equation}
+If~$ny$ is bounded then~$B_\alpha\lesssim n^{-1/\alpha}L$. This is covered by~\eqref{eq:low8}, since~$n^{1/2-1/\alpha}\sqrt L\le1$ implies~$L\le n^{2/\alpha-1}\le n$. Otherwise take~$m=\lfloor c_1ny\rfloor$, $G=1\vee\lfloor G_n/4\rfloor$ and~$h=1$. Then
+\begin{equation*}
+ 32\le m\le c_1H,\qquad Gm/n\le c_1\delta,\qquad m^G\le d\,.
+\end{equation*}
+For~$G=1$ use~$m\le c_1H\le c_1B_0d$. For~$G>1$ use~$m\le n$ and~$G\log m\le L/4\le\log d$. Since~$G\asymp G_n$ and~$m/n\asymp y$, \eqref{eq:low3} gives~\eqref{eq:lowcent}.
+
+For~$\alpha=1$ return to the Cauchy scale~$B=m_*L/[n\log(e+m_*)]$. We prove
+\begin{equation}\label{eq:lowcauchy}
+ \D\gtrsim\min(\delta,B)\,.
+\end{equation}
+For bounded~$H$ we have~$B\lesssim L/n$. If~$L\le n$, then~$L/n\le\sqrt{L/n}$, and otherwise~\eqref{eq:low8} already gives a constant bound. For bounded~$n\delta$, including~$\delta=0$, use~$\delta\lesssim1/n$ in~\eqref{eq:low8}.
+
+Otherwise~$n\kappa=\min(H,n\delta)$ is large. Take~$m=\lfloor c_1n\kappa\rfloor$ and~$h=1$. If~$H>n\delta$, take~$G=1$, so~$u\asymp\delta$ and~\eqref{eq:low3} suffices. If~$H\le n\delta$, use the choice of~$G$ preceding~\eqref{eq:low10}, still with~$h=1$. This respects~\eqref{eq:low1} since~$Gu\le c_0\delta/2$. Here~$m_*=H$ and~$\log(e+H)\lesssim L$ by~\eqref{eq:parameters}. Hence~$Gu\asymp\min(\delta,HG_\kappa/n)\asymp\min(\delta,B)$ in~\eqref{eq:low3}.
+
+\subsubsection{The endpoint \texorpdfstring{$\alpha=1/2$}{alpha = 1/2} at minimal spectral mass}
+\label{sec:half-allocation}
+At minimal spectral mass there is no room for the grouped directions of~\eqref{eq:low1}. We can still vary the signs while preserving the joint law of the absolute coordinates. The lower bound below has scale~$1/n$ for fixed~$d$. When~$d$ grows, the number of independent groups can grow with it, up to order~$n$. For instance, at~$d=2^n$ the scale is~$(1+\log n)/n$.
+
+\begin{lemma}[Separation at minimal spectral mass]\label{lem:half-separation}
+Let~$\alpha=1/2$ and~$(\lambda,H,K)=(1,b_{1/2},0)$. There is an absolute constant~$c>0$ such that for all integers~$n,d\ge2$ we can choose two admissible arrays with the same average law and a common target~$Z$ with~$\Lambda=1$. All~$2n$ rows have the same joint law of their absolute coordinates. The maxima~$M_a=\max_{j\le d}S_{n,j}^{(a)}$, $a=1,2$, satisfy
+\begin{equation}\label{eq:low13}
+ \D\ge\tfrac12\sup_{t\in\R}\left|\PP(M_2\le t)-\PP(M_1\le t)\right|
+ \ge c\,\frac{1+\log\min\{n,\log(ed)\}}{n}\,.
+\end{equation}
+\end{lemma}
+
+Compare both sums with~$Z$ on~$(-\infty,t]^d$ for the first inequality. For the second, divide the rows as evenly as possible into~$m=\min\{\lfloor n/2\rfloor,\lfloor\log_2 d\rfloor\}$ groups, of sizes~$2\le N_g\le2n/m$. Index the first~$2^m$ coordinates by~$z\in\{-1,1\}^m$ and duplicate the first as needed. Set~$w_g(z)=z_g$.
+
+Use independent radii with~$\PP(R_i>r)=b_{1/2}(r\vee R_0)^{-1/2}$ for~$r\ge0$, taking~$R_0$ for~$\Lambda=1$. Put~$X_i=\epsilon_i R_i w_g$ in group~$g$. Array~1 uses independent fair signs, independent of the radii. In array~2 fix the signs of~$k_g=\lfloor N_g/2\rfloor$ disjoint pairs in each group to~$(+1,-1)$. For odd~$N_g$ retain the independent fair sign from array~1 on the unpaired row.
+
+Each sign has expected count~$N_g/2$ in group~$g$ in either array. Thus the average laws agree everywhere. Above~$R_0$ they coincide with the L\'evy measure in~\eqref{eq:mainlevy} for the spectrum with~$\sigma(\{w_g,-w_g\})/b_{1/2}=N_g/n$ and equal masses at the two signs. This gives unit marginal scales and~$\Lambda=1$. All absolute coordinates in row~$i$ equal~$R_i$, so both tail constants are~$b_{1/2}$. In either array,
+\[
+ Y_g=\sum_{i\in g}\epsilon_i R_i,\qquad
+ M=n^{-2}\max_z\sum_g z_gY_g=n^{-2}\sum_g|Y_g|\,.
+\]
+
+Write~$\E e^{iuR_1}=A(u)+iB(u)$. The atom at zero has mass at least~$3/4$, so~$A\ge1/2$ everywhere. For~$u>0$,
+\[
+ \max\{1-A(u),1-\E e^{-uR_1}\}\le2\E[1\wedge(uR_1)]\le4b_{1/2}\sqrt u,\qquad
+ B(u)=\tfrac12 b_{1/2}\sqrt u\int_{uR_0}^\infty x^{-3/2}\sin x\,dx\,.
+\]
+The integral has a positive limit at zero by pairing successive half-periods against the decreasing weight. Thus~$B(u)\asymp\sqrt u$ for~$0<u\le\tau$ with~$\tau>0$ a sufficiently small absolute constant.
+
+Let~$\phi_{a,g}$ be the characteristic function of~$Y_g$ in array~$a$. By independence,
+\[
+ \phi_{2,g}-\phi_{1,g}=A^{N_g-2k_g}(A^2+B^2)^{k_g}-A^{N_g}
+ \ge k_g A^{N_g-2} B^2\ge0\,.
+\]
+A standard Cauchy variable has characteristic function~$e^{-|x|}$. By Fubini, for~$F_{a,g}=\E_a e^{-\tau|Y_g|/n^2}$,
+\[
+ F_{2,g}-F_{1,g}=\frac2\pi\int_0^\infty
+ \frac{\phi_{2,g}(u)-\phi_{1,g}(u)}{1+t^2}\,dt,\qquad u=\tau t/n^2\,.
+\]
+Restrict to~$1/2\le t\le m^2$, an interval of positive length even for~$m=1$. Here~$u\le\tau$ and~$N_g\sqrt u\le2\sqrt\tau$, so~$A(u)^{N_g-2}\ge1-N_g(1-A(u))\ge1/2$. Thus
+\[
+ F_{2,g}-F_{1,g}\gtrsim\frac{k_g}{n^2}\int_{1/2}^{m^2}\frac{t\,dt}{1+t^2}
+ =\frac{k_g}{2n^2}\log\frac{4(1+m^4)}5
+ \asymp\frac{k_g}{n^2}(1+\log m)\,.
+\]
+By independence across groups and the triangle inequality,
+\[
+ \prod_g F_{1,g}=\E e^{-\tau M_1}\ge(\E e^{-\tau R_1/n^2})^n\ge1-C\sqrt\tau\ge1/2\,.
+\]
+Since~$0<F_{1,g}\le F_{2,g}\le1$, each difference~$F_{2,g}-F_{1,g}$ in the telescoping expansion is multiplied by at least~$\prod_h F_{1,h}$. Using~$k_g\ge N_g/3$ gives
+\[
+ \frac{1+\log m}{n}\lesssim \E e^{-\tau M_2}-\E e^{-\tau M_1}
+ =\int_0^\infty \tau e^{-\tau t}\big[\PP(M_2\le t)-\PP(M_1\le t)\big]\,dt\,.
+\]
+This weighted average is bounded by the supremum in~\eqref{eq:low13}. Since~$m\asymp\min\{n,L\}$, the claim follows.
+

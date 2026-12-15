@@ -1,0 +1,893 @@
+\section{The rectangle approximation problem}\label{sec:main}
+
+How much does the average law of independent summands tell us about their sum?
+Let~$N$ count the observations in a fixed set among~$n$ independent draws, with hit probabilities~$p_1,\ldots,p_n$.
+The average law fixes~$\E N=\sum_i p_i$. To count ordered pairs of hits we sum~$p_i p_j$ over~$i\ne j$, giving
+\begin{equation*}
+ \E[N(N-1)]=(\E N)^2-\sum_i p_i^2\,.
+\end{equation*}
+For two independent Bernoulli trials, changing the success probabilities from~$(1,0)$ to~$(1/2,1/2)$ preserves the average law and raises the probability of two successes from zero to~$1/4$.
+How much can the allocation of large jumps among summands affect the accuracy of stable approximation?
+
+Write~$\mathcal R_d$ for the products of~$d$ nonempty closed intervals in~$\R$, allowing singletons and infinite endpoints. We use the maximum norm~$\|x\|=\max_j|x_j|$ and the rectangle distance
+\begin{equation*}
+ \dist(U,V)=\sup_{A\in\mathcal R_d}\big|\PP(U\in A)-\PP(V\in A)\big|\,.
+\end{equation*}
+We may replace either argument of~$\dist$ by its law.
+
+Even the lower orthants~$(-\infty,t]^d$ detect a change in the allocation of signs.
+For every~$n,d\ge2$ we construct two arrays~$(X_i^{(a)})_{i=1}^n$, $a=1,2$, each consisting of independent vectors.
+Beyond a fixed radius the common average law of the two arrays agrees with the L\'evy measure of a symmetric stable target of index~$1/2$ with unit marginal scales and minimal spectral mass.
+All~$2n$ vectors have the same joint law of their absolute coordinates.
+We change only signs, replacing independent fair signs in array~1 by~$(+1,-1)$ on disjoint pairs in array~2.
+For the maxima~\mbox{$M_a=\max_{j\le d}n^{-2}\sum_i X_{ij}^{(a)}$} we obtain
+\begin{equation*}
+ \sup_{t\in\R}\big|\PP(M_2\le t)-\PP(M_1\le t)\big|
+ \asymp \frac{1+\log\min\{n,\log(ed)\}}{n}\,.
+\end{equation*}
+The constants are absolute. The order is~$1/n$ for fixed~$d$ and~$(\log n)/n$ for~$d=2^n$. Lemma~\ref{lem:half-separation} gives the lower bound. For the upper bound, compare both sums with the common target by~\eqref{eq:sign-rate} and use the triangle inequality. In the notation of~\eqref{eq:mainlevy} and~\eqref{eq:parameters}--\eqref{eq:mainann}, take~$\lambda=p=s=1$, $K=0$, $H=b_{1/2}$ and a sufficiently large absolute constant~$B_0$.
+
+\subsection{Stable laws and rectangle boundaries}
+
+If we move each coordinate by at most~$h$, a point outside a rectangle~$A$ can enter it only from the outer strip of width~$h$.
+Summing marginal bounds over the faces would cost a factor of order~$d$.
+Our first theorem bounds the mass of the whole strip in terms of the probability of missing~$A$.
+
+Let~$0<\alpha<2$ and let~$Z$ be a symmetric $\alpha$-stable vector with~$\E e^{itZ_j}=e^{-|t|^\alpha}$ for each~$j$. In polar coordinates~$z=r\theta$ with~$\theta\in\mathbb S_\infty=\{\theta:\|\theta\|=1\}$, write its L\'evy measure and symmetric spectral measure as
+\begin{equation}\label{eq:mainlevy}
+ \nu(dr,d\theta)=\alpha r^{-1-\alpha}\,dr\,\sigma(d\theta),\qquad
+ \int|\theta_j|^\alpha\,\sigma(d\theta)=b_\alpha,\qquad
+ \sigma(\mathbb S_\infty)=b_\alpha\Lambda\,,
+\end{equation}
+where~$b_\alpha=2\Gamma(\alpha)\sin(\pi\alpha/2)/\pi$. The number~$\Lambda$ is the normalized spectral mass. Indeed,
+\begin{equation*}
+ \nu\{|z_j|>t\}=b_\alpha t^{-\alpha},\qquad
+ \nu\{\|z\|>t\}=b_\alpha\Lambda t^{-\alpha}\qquad(t>0)\,.
+\end{equation*}
+Taking one coordinate and then the union over all coordinates gives~$1\le\Lambda\le d$.
+
+For~$A=\prod_j[\ell_j,u_j]$ put~$A^h=\prod_j[\ell_j-h,u_j+h]$.
+If~$A\ne\R^d$, write its finite constraints as~$\ell_f z\le t_f$, where~$\ell_f z=\pm z_j$.
+For~$0<\alpha<1$ we also consider a strip whose width at face~$f$ is proportional to~$1+(t_f)_+$. For such~$A$ put
+\begin{equation*}
+ w_f=\frac{1}{1+(t_f)_+},\quad V_A(z)=\max_f w_f(\ell_f z-t_f),\quad
+ r_A(z)=\max_f w_f|\ell_f z|,\quad m_A=1+\nu\{r_A>1\}\,.
+\end{equation*}
+
+\begin{theorem}[Anti-concentration]\label{th:ac}
+For every~$0<\alpha<2$ there is a constant~$C_\alpha$ such that for every~$d\ge1$, every~$Z$ as in~\eqref{eq:mainlevy}, every~$A\in\mathcal R_d$, $x\in\R^d$ and~$h>0$,
+\begin{equation}\label{eq:absshell}
+ \PP\{Z+x\in A^h\setminus A\}\le C_\alpha h\,\PP\{Z+x\notin A\}\,.
+\end{equation}
+If~$0<\alpha<1$ and~$A\ne\R^d$, then
+\begin{equation}\label{eq:relshell}
+ \PP\{|V_A(Z)|\le h\}\le C_\alpha h/m_A,\qquad 0<h\le1/8\,.
+\end{equation}
+\end{theorem}
+
+The bound~\eqref{eq:absshell} is uniform even when the law of~$Z$ is singular.
+For~$\alpha<1$ and~$A\ne\R^d$, homogeneity gives~$\nu\{r_A>r\}=(m_A-1)r^{-\alpha}$ for~$r>0$.
+By~\eqref{eq:relshell} we can widen the weighted strip to~$|V_A|\le m_A h$ at cost~$C_\alpha h$ whenever~$0<m_Ah\le1/8$.
+For a translated rectangle we recompute the weights and~$m_A$ from the new thresholds.
+
+\subsection{Independent sums}
+
+Let~$X_1,\ldots,X_n$ be independent random vectors in~$\R^d$ with laws~$\mu_1,\ldots,\mu_n$ and put~$\bar\mu=n^{-1}\sum_i\mu_i$.
+We call each summand a row.
+To see what can happen even with exact average tails, fix a target as in~\eqref{eq:mainlevy} and give every row the same law
+\begin{equation*}
+ R_0=2\vee(4b_\alpha\Lambda)^{1/\alpha},\qquad
+ \mu_i=\nu|_{\{\|z\|>R_0\}}+(1-b_\alpha\Lambda R_0^{-\alpha})\delta_0\,.
+\end{equation*}
+The nonzero part has mass at most~$1/4$.
+Scaling by~$n^{-1/\alpha}$ sends~$\nu$ to~$\nu/n$, so above~$r_0=R_0 n^{-1/\alpha}$ the combined intensity of the normalized rows is exactly~$\nu$.
+Label the points of a Poisson process of intensity~$\nu$ independently and uniformly by the~$n$ rows.
+Above~$r_0$ each label has the same intensity as the corresponding row, but can occur several times.
+Each row in the sample supplies at most one point.
+
+We keep~$R_0$ as defined above for each target. Fix~$p>\alpha$, $0<s\le1$ and a sufficiently large constant~$B_0\ge b_\alpha$. For integers~$n,d\ge2$ take
+\begin{equation}\label{eq:parameters}
+ 1\le\lambda\le d,\qquad b_\alpha\lambda\le H\le B_0d,\qquad K\ge0\,.
+\end{equation}
+Require~$\Lambda\le\lambda$. The bound~$\lambda$ constrains the target and~$H$ bounds the radial tail of each summand. Specifically, we assume
+\begin{equation}\label{eq:mainweak}
+ \max_{i,j}\sup_{t>0}t^\alpha\PP(|X_{ij}|>t)\le B_0,\qquad
+ \max_i\sup_{t>0}t^\alpha\PP(\|X_i\|>t)\le H\,.
+\end{equation}
+On the average law we impose a separate condition. For~$r=2^kR_0$, $k=0,1,\ldots$, assume
+\begin{equation}\label{eq:mainann}
+ \sup_{\|f\|_\infty\vee[f]_s\le1}
+ \left|\int_{r<\|z\|\le2r} f(z/r)\,(\bar\mu-\nu)(dz)\right|\le K(R_0/r)^p\,,
+\end{equation}
+where~$[f]_s=\sup_{x\ne y}|f(x)-f(y)|/\|x-y\|^s$ on~$\{1<\|x\|\le2\}$. The example above satisfies~\eqref{eq:mainweak} with tail constants at most~$b_\alpha$ and~$b_\alpha\Lambda$, respectively, and satisfies~\eqref{eq:mainann} with~$K=0$. The individual laws may be asymmetric.
+
+To see why the range~\eqref{eq:parameters} suffices, start with arbitrary upper bounds~$\lambda,H$. Sum~\eqref{eq:mainann} with~$f=1$ over all annuli beyond~$r$. Since~$p>\alpha$,
+\begin{equation*}
+ \left|r^\alpha\bar\mu\{\|z\|>r\}-b_\alpha\Lambda\right|
+ \le \frac{K R_0^p r^{\alpha-p}}{1-2^{-p}}\longrightarrow0\qquad(k\to\infty)\,.
+\end{equation*}
+By~\eqref{eq:mainweak} and the union bound,
+\begin{equation*}
+ b_\alpha\Lambda\le\sup_{t>0}t^\alpha\bar\mu\{\|z\|>t\}
+ \le\max_i\sup_{t>0}t^\alpha\PP(\|X_i\|>t)\le H\wedge(B_0d)\,.
+\end{equation*}
+We may therefore replace~$(\lambda,H)$ by~$(\min\{\lambda,d,H/b_\alpha\},H\wedge(B_0d))$ in every nonempty class. This preserves all arrays and targets since~$R_0$ depends on the actual mass~$\Lambda$.
+
+With coordinatewise clipping~$\operatorname{clip}_T(x)_j=(-T)\vee(x_j\wedge T)$, set
+\begin{equation}\label{eq:maincenter}
+ S_n=n^{-1/\alpha}\left(\sum_{i=1}^n X_i-c_n\right),\qquad
+ c_n=\begin{cases}
+ 0,&0<\alpha<1,\\
+ \displaystyle\lim_{T\to\infty}\sum_{i=1}^n\E\operatorname{clip}_T(X_i),&\alpha=1,\\
+ \displaystyle\sum_{i=1}^n\E X_i,&1<\alpha<2\,.
+ \end{cases}
+\end{equation}
+At~$\alpha=1$ we take the limit after summing.
+To see that it exists, fix~$j$ and test on each rescaled annulus with~$f(x)=\operatorname{clip}_{T/r}(x)_j$.
+We have~$\|f\|_\infty\le2$ and~$[f]_s\le4^{1-s}$ by the diameter bound.
+The integral of the clipped coordinate against~$\nu$ on the annulus is zero by symmetry.
+Since~$\operatorname{clip}_T(z)_j=r f(z/r)$, rescaling the test in~\eqref{eq:mainann} bounds the absolute contribution of this annulus to the sum of clipped means by~$C_s n K R_0^p r^{1-p}$, uniformly in~$T$.
+The dyadic sum converges since~$p>1$.
+On each annulus and on~$\{\|z\|\le R_0\}$ the clipped coordinate eventually equals the coordinate itself.
+We may therefore pass to the limit in the sum over annuli.
+
+Individual clipped means can diverge even with exact average tails.
+In the common law above take the two constant sign vectors as spectral directions.
+Keep the radial laws and give the first row only the positive direction and the second only the negative direction.
+The average law is unchanged. At~$T>R_0$ each clipped mean in the first row is~$b_1[1+\log(T/R_0)]$, and in the second its negative.
+
+For a fixed target~$Z$, first take the supremum over independent rows satisfying~\eqref{eq:mainweak} and~\eqref{eq:mainann} for its measure~$\nu$.
+Varying the target as well gives the worst rectangle distance
+\begin{equation*}
+ \D(n,d,\lambda,H,K)=\sup_{\mu_1,\ldots,\mu_n,\nu}\dist(S_n,Z)\,,
+\end{equation*}
+over targets~\eqref{eq:mainlevy} with~$\Lambda\le\lambda$ and their admissible rows.
+The example preceding~\eqref{eq:parameters} makes each class nonempty. Write~$L=\log(ed)$ with natural logarithms.
+
+\subsection{The rate}
+
+We separate a baseline term~$I_\alpha$ from a term~$B_\alpha$ for the allocation of jumps among rows.
+For all parameters in~\eqref{eq:parameters}, Theorem~\ref{th:rate} gives
+\begin{equation*}
+ \D(n,d,\lambda,H,K)\asymp 1\wedge(I_\alpha+B_\alpha)\,.
+\end{equation*}
+
+The constants depend only on~$\alpha,p,s,B_0$.
+Lemma~\ref{lem:iid-baseline} gives a target and independent, identically distributed rows with error at least~$cI_\alpha$.
+Lemma~\ref{lem:allocation-lower} gives~$\D\ge c(1\wedge B_\alpha)$, with the proof for~$\alpha=1$ completed in Section~\ref{sec:part-6}.
+The two lower bounds may use different targets and arrays.
+
+With exact average tails and minimal spectral mass~$(K=0,\lambda=1)$, the four rates in Corollary~\ref{cor:exact-minimal-mass}, formula~\eqref{eq:sign-rate}, give convergence uniformly in dimension for each fixed~$\alpha<1$.
+For each fixed~$1\le\alpha<2$ in this class, convergence holds exactly when~$L=o(n^{(2-\alpha)/\alpha})$.
+To see the effect of allowing more mass, take~$\alpha=1$, $K=0$ and~$d=H=n$.
+For large~$n$, uniformly in~$1\le\lambda\le2$, \eqref{eq:excess-rate} gives
+\begin{equation*}
+ \D(n,n,\lambda,n,0)\asymp\sqrt{\log(en)/n}+(\lambda-1)\,.
+\end{equation*}
+For each fixed~$1<\lambda\le2$ the worst error in this example stays bounded away from zero.
+
+\subsubsection{The baseline term}
+
+Set~$a=(\lambda/n)^{1/\alpha}$ and~$K_n=nKa^p$. For exact average tails~$(K=0)$, take~$v=t_*=a$ and~$V_*=a^{2-\alpha}$ in~\eqref{eq:maincent} for~$\alpha\ge1$ and~$w=0$ in~\eqref{eq:mainraw} for~$\alpha<1$.
+
+In the units of the sum, $r_0\lesssim a$ and the error in testing the sum of the row laws on an annulus of radius~$r=2^k r_0$ is at most~$nK(r_0/r)^p\lesssim K_n r^{-p}$. The constants in~$\lesssim$, $\gtrsim$ and~$\asymp$ may depend only on~$\alpha,p,s,B_0$ unless otherwise indicated.
+
+For~$1\le\alpha<2$, define
+\begin{equation}\label{eq:maincent}
+\begin{aligned}
+ v&=a\vee K_n^{1/(p-\alpha)},&
+ t_*&=v\vee(K_n/L)^{1/p},\\
+ V_*&=v^{2-\alpha}+K_n\int_v^{t_*}r^{1-p}\,dr,&
+ I_\alpha&=1\wedge\left(\sqrt{V_*L}+t_*L\right)\,.
+\end{aligned}
+\end{equation}
+The scale~$v$ ensures~$K_n r^{-p}\le r^{-\alpha}$ for~$r\ge v$.
+At~$r\ge t_*$ we also have~$K_n r^{-p}\le L$.
+The integral in~$V_*$ accounts for the intervening scales in the variance estimate. At~$p=2$ it equals~$\log(t_*/v)$.
+
+For~$0<\alpha<1$, small jumps have finite total variation. Put
+\begin{equation}\label{eq:mainraw}
+ \psi(t)=t^{1-\alpha}+\frac{tL}{\log(e+t^\alpha L)},\qquad
+ I_\alpha=1\wedge\left\{\frac1n+\min\{na,\psi(a)\}+w\right\}\,.
+\end{equation}
+Take~$w=0$ if~$K=0$.
+For~$K>0$ we use two rules. The exceptional rule~\eqref{eq:mainspecial} applies only when~$\lambda<2$, $\alpha<p\le s$ and~$p<1$ all hold.
+In every other case with~$K>0$, including~$p=s=1$, let~$w$ be the unique solution in~$[0,1]$ of
+\begin{equation*}
+ w=1\wedge J(a\vee\psi^{-1}(w))\,,
+\end{equation*}
+where
+\begin{equation}\label{eq:mainJ}
+\begin{aligned}
+ J(q)=\int_q^\infty\Big[&
+ \min\{K_n r^{-p}(r\wedge r^s),\lambda r^{-\alpha}(1\wedge r)\}\\
+ &+(1\wedge r)\min\{n,Hr^{-\alpha},K_n r^{-p}\}\Big]\,\frac{dr}{r}\,.
+\end{aligned}
+\end{equation}
+In~\eqref{eq:mainJ} the first term accounts for moving matched points and for the remaining target mass.
+The second uses the individual tail bounds to control unmatched observations.
+The equation balances the cost of small jumps against that of discrepancies on the remaining annuli.
+
+For existence and uniqueness put~$x=t^\alpha L$.
+Since~$\log(e+x)>\alpha x/(e+x)$, the derivative of~$tL/\log(e+x)$ with respect to~$t$ is positive.
+Thus~$\psi$ increases continuously from zero to infinity.
+The integrand in brackets is positive and bounded by~$(\lambda+H)r^{-\alpha}$ for~$r\ge1$.
+Since the lower limit is at least~$a>0$, $[1\wedge J(a\vee\psi^{-1}(w))]-w$ is continuous and strictly decreasing on~$[0,1]$, positive at zero and nonpositive at one.
+
+In the remaining case~$K>0$, $\lambda<2$, $\alpha<p\le s$ and~$p<1$, put~$\varepsilon=Kn^{1-p/\alpha}$ and~$\eta=1\wedge d(\lambda-1)$. Fix a sufficiently small~$c_0>0$ depending only on~$\alpha,p,s,B_0$, once for all~$n,d,\lambda,H,K$. For~$0<\varepsilon\le c_0$ take
+\begin{equation}\label{eq:mainspecial}
+ w=\sum_{j\ge0}\min\{\varepsilon 2^{j(s-p)},\eta 2^{-j\alpha}\}
+ +\begin{cases}
+ \varepsilon^{(1+\alpha)/(1+\alpha+s-p)},&p<s,\\
+ \varepsilon[1+\min\{d,\log(1/\varepsilon)\}],&p=s\,.
+ \end{cases}
+\end{equation}
+For~$\varepsilon>c_0$ take~$w=1$.
+The factor~$\eta$ measures a restriction on directions near minimal mass.
+Integrating~$\sum_j(1-|\theta_j|^\alpha)$ against~$\sigma$ gives~$b_\alpha d(\Lambda-1)$.
+Where some~$|\theta_j|<1/2$, this sum is at least~$1-2^{-\alpha}$.
+The mass of these directions is therefore at most~$C_\alpha d(\lambda-1)$, and the total mass is at most~$2b_\alpha$.
+On the other rays each coordinate changes at speed at least~$1/2$.
+Section~\ref{sec:rawspecial} uses this restriction to estimate crossings in the exceptional case~\eqref{eq:mainspecial}. For example, take~$\lambda=1$, $d=2$ and~$\alpha<p=s<1$. For small~$\varepsilon>0$ we have~$\eta=0$ and~$K_n=\varepsilon$, so~\eqref{eq:mainspecial} gives~$w\le3\varepsilon$. Yet the first minimum in~\eqref{eq:mainJ} equals~$\varepsilon$ on~$[1,\varepsilon^{-1/\alpha}]$, contributing~$(\varepsilon/\alpha)\log(1/\varepsilon)$ to~$J(1)$.
+
+\subsubsection{Allocation to the individual summands}
+
+The normalized excess mass is at most~$\lambda-1$, while the tail bound for a single normalized row at radius~$r$ is~$H/(nr^\alpha)$. Set
+\begin{equation*}
+ \delta=1\wedge(\lambda-1),\qquad \kappa=(H/n)\wedge\delta,\qquad
+ G_\kappa=1\vee\frac{L}{\log(e+n\kappa)},\qquad
+ G_n=1\vee\frac{L}{\log(en)}\,.
+\end{equation*}
+For~$\alpha\ne1$, with~$q=(1-\alpha)/\alpha$ when~$1/2<\alpha<1$, define
+\begin{equation}\label{eq:mainhet}
+ B_\alpha=
+ \begin{cases}
+ \delta\kappa,&0<\alpha<1/2,\\[3pt]
+ \displaystyle \frac{1+\log\min\{n,L\}}{n}+
+ \delta\kappa\left[1+\log\min\left\{\frac1\kappa,\frac{G_\kappa}{\delta}\right\}\right],
+          &\alpha=1/2,\\[6pt]
+ \min\{\delta\kappa^q,\ \delta^q\kappa G_\kappa^{\,1-q}\},&1/2<\alpha<1,\\[2pt]
+ G_n\min\{H/n,\delta/G_n\}^{1/\alpha},&1<\alpha<2\,.
+ \end{cases}
+\end{equation}
+At~$\delta=0$ use continuous extension in~\eqref{eq:mainhet}.
+Only the first summand for~$\alpha=1/2$ survives. It has exactly the order of the separation between the two maxima at the start of Section~\ref{sec:main}.
+
+For~$\alpha=1$ define the scale~$B$ by
+\begin{equation*}
+ m_*=1\vee(H\wedge n),\qquad B=\frac{m_*L}{n\log(e+m_*)}\,.
+\end{equation*}
+When~$\delta>0$, with~$\log_+ x=\max\{0,\log x\}$, let
+\begin{equation}\label{eq:mainQ}
+ u=\frac{\kappa L}{\delta\log(e+n\delta/L)},\qquad
+ W(u)=1+\log(1+\log(1+\log_+u))\,.
+\end{equation}
+Define
+\begin{equation}\label{eq:maincy}
+ B_1=\begin{cases}
+ 0,&\delta=0,\\
+ \min\{B,\delta W(u)\},&\delta>0,\ u\ge1,\\
+ B\left[1+(1\wedge\frac{\sqrt d}{H})\log_+(\delta/B)\right],&\delta>0,\ u<1\,.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}[Sharp rectangle distance]\label{th:rate}
+For every~$0<\alpha<2$, $p>\alpha$, $0<s\le1$ and sufficiently large fixed~$B_0$, there are constants~$0<c\le C<\infty$ depending only on~$\alpha,p,s,B_0$ such that for all integers~$n,d\ge2$ and all~$(\lambda,H,K)$ satisfying~\eqref{eq:parameters},
+\begin{equation}\label{eq:mainrate}
+ c\,[1\wedge(I_\alpha+B_\alpha)]\le \D(n,d,\lambda,H,K)
+ \le C\,[1\wedge(I_\alpha+B_\alpha)]\,.
+\end{equation}
+\end{theorem}
+
+The upper bound holds for each admissible array and target.
+The joint supremum allows us to take the larger of the two lower bounds, even if they use different targets.
+This suffices since~$I_\alpha\vee(1\wedge B_\alpha)\ge\tfrac12[1\wedge(I_\alpha+B_\alpha)]$.
+The argument does not establish a sharp rate for each prescribed target or for the i.i.d.\ subclass.
+
+\subsection{Dimension, spectral mass and the tail condition}\label{sec:exact-tails}
+
+When~$K=0$, condition~\eqref{eq:mainann} is equivalent to
+\begin{equation*}
+ \bar\mu|_{\{\|z\|>R_0\}}=\nu|_{\{\|z\|>R_0\}}\,.
+\end{equation*}
+Indeed, on the rescaled annulus a bounded Lipschitz function satisfies~$[f]_s\le4^{1-s}\operatorname{Lip}(f)$ by the diameter bound. Dividing by~$1\vee\|f\|_\infty\vee[f]_s$ gives equality of integrals. For each nonempty relatively closed set~$F$, the functions~$(1-m\,\operatorname{dist}(x,F))_+$ decrease to~$\ind_F$ as~$m\to\infty$. The two finite measures thus agree on closed sets and hence on all Borel sets of the annulus. The half-open annuli~$r<\|z\|\le2r$ partition~$\{\|z\|>R_0\}$, and the converse follows by restriction. This condition leaves the sphere~$\|z\|=R_0$ out of the comparison and imposes equality only on the average.
+
+\subsubsection{Minimal spectral mass}
+
+If~$\lambda=1$, then~$\Lambda=1$. For every~$j$ we have~$\int(1-|\theta_j|^\alpha)\,\sigma(d\theta)=0$, so~$\sigma$ is supported on sign vectors. It can charge many pairs of opposite directions.
+
+\begin{corollary}[Dimension dependence at minimal mass]
+Under\label{cor:exact-minimal-mass} the assumptions of Theorem~\ref{th:rate}, take~$K=0$ and~$\lambda=1$. Uniformly over~$n,d\ge2$ and~$b_\alpha\le H\le B_0d$,
+\begin{equation}\label{eq:sign-rate}
+ \D(n,d,1,H,0)\asymp r_\alpha(n,d):=
+ \begin{cases}
+ n^{-1},&0<\alpha<1/2,\\
+ n^{-1}[1+\log\min\{n,L\}],&\alpha=1/2,\\
+ n^{-(1-\alpha)/\alpha},&1/2<\alpha<1,\\
+ 1\wedge\sqrt{L/n^{(2-\alpha)/\alpha}},&1\le\alpha<2\,.
+ \end{cases}
+\end{equation}
+For each fixed~$0<\alpha<1$ this worst error tends to zero as~$n\to\infty$ uniformly over all allowed~$d,H$. For each fixed~$1\le\alpha<2$ and every admissible sequence~$(d_n,H_n)$,
+\begin{equation*}
+ \D(n,d_n,1,H_n,0)\longrightarrow0
+ \quad\Longleftrightarrow\quad \log(ed_n)=o(n^{(2-\alpha)/\alpha})\,.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}[Proof of~\eqref{eq:sign-rate}]
+Here~$a=n^{-1/\alpha}$ and~$\delta=\kappa=0$, so~$B_\alpha=0$ except at~$\alpha=1/2$.
+For~$\alpha<1$ we have~$w=0$ and~$na=a^{1-\alpha}=n^{-(1-\alpha)/\alpha}\le\psi(a)$.
+In~\eqref{eq:mainraw} the term~$1/n$ dominates this power for~$\alpha<1/2$, and the power dominates for~$1/2<\alpha<1$.
+At~$\alpha=1/2$ we have~$I_{1/2}=2/n$ and~$1/n\le B_{1/2}=(1+\log\min\{n,L\})/n\le(1+\log n)/n\le1$.
+Theorem~\ref{th:rate} gives the first three lines and the upper bounds tend to zero uniformly in~$d,H$.
+
+For~$\alpha\ge1$ we have~$v=t_*=a$ and~$V_*=a^{2-\alpha}$.
+Put~$x=a^{2-\alpha}L$. If~$x\le1$, then~$aL\le x\le\sqrt x$.
+If~$x>1$, \eqref{eq:maincent} gives one. Thus~$I_\alpha\asymp1\wedge\sqrt x$.
+Since~$B_\alpha=0$, \eqref{eq:mainrate} now gives the last line. If~$x=L/n^{(2-\alpha)/\alpha}$ fails to tend to zero, the lower bound stays bounded away from zero along a subsequence.
+\end{proof}
+
+\paragraph{Full-dimensional targets with singular sums.}
+Rectangle approximation can hold even when the two laws are mutually singular.
+Take $d=n+1$ and let $\mathbf 1$ denote the vector of ones. The $d$ sign vectors
+\[
+ v_1=\mathbf 1,\qquad v_j=\mathbf 1-2e_j\quad(2\le j\le d)
+\]
+form a basis, since~$v_j-v_1=-2e_j$ for~$j\ge2$ and~$v_1$ has first coordinate one. Here~$e_j$ is the $j$th coordinate vector.
+Give each of the $2d$ points $\pm v_j$ spectral mass $b_\alpha/(2d)$.
+Then $Z$ has the law of $d^{-1/\alpha}\sum_{j=1}^d U_jv_j$,
+where the $U_j$ are independent with characteristic function
+$\exp(-|t|^\alpha)$. This function is integrable, so each $U_j$
+has a density, and the change of basis gives a density for $Z$.
+Take independent summands with the common law
+\[
+ \nu|_{\{\|x\|>R_0\}}+(1-b_\alpha R_0^{-\alpha})\delta_0 .
+\]
+For $t>0$, both the radial tail and every absolute coordinate tail
+equal $b_\alpha(t\vee R_0)^{-\alpha}$. Thus~\eqref{eq:mainweak}--\eqref{eq:mainann} hold with
+$\lambda=1$, $H=b_\alpha$ and $K=0$. By symmetry $c_n=0$.
+The~$n$ summands occupy at most~$n$ of the~$d$ basis lines. Their sum belongs to the union of
+the $d$ hyperplanes spanned by all but one of the basis vectors.
+This union has probability one under the sum and zero under the target.
+Thus the total variation distance, defined as the supremum over Borel
+sets, is one for every $n$, while~\eqref{eq:sign-rate} gives
+$\dist(S_n,Z)\to0$ for every fixed $0<\alpha<2$.
+
+\subsubsection{Allowing excess spectral mass}
+
+For~$d=H=n$ we estimate the worst rectangle error over targets with~$\Lambda\le1+\delta$ and their admissible rows.
+\begin{corollary}[Excess mass when the dimension equals the sample size]\label{cor:exact-excess-mass}
+Under the assumptions of Theorem~\ref{th:rate}, take~$K=0$, $d=H=n$ and~$\lambda=1+\delta$. For all sufficiently large~$n$, uniformly over~$0\le\delta\le1$, with~$r_\alpha$ as in~\eqref{eq:sign-rate} and~$\delta^2\log(e/\delta)=0$ at zero,
+\begin{equation}\label{eq:excess-rate}
+ \D(n,n,1+\delta,n,0)\asymp r_\alpha(n,n)+
+ \begin{cases}
+ \delta^2,&0<\alpha<1/2,\\
+ \delta^2\log(e/\delta),&\alpha=1/2,\\
+ \delta^{1/\alpha},&1/2<\alpha<2\,.
+ \end{cases}
+\end{equation}
+For each fixed~$\alpha$ and every sequence~$\delta_n\in[0,1]$,
+\begin{equation*}
+ \D(n,n,1+\delta_n,n,0)\longrightarrow0
+ \quad\Longleftrightarrow\quad \delta_n\longrightarrow0\,.
+\end{equation*}
+\end{corollary}
+
+For large~$n$ the choices in Corollary~\ref{cor:exact-excess-mass} satisfy~\eqref{eq:parameters} since~$b_\alpha(1+\delta)\le n\le B_0n$.
+The estimate gives the total worst error in the enlarged class.
+In both corollaries necessity concerns the joint supremum. Sufficiency carries over to each admissible sequence of targets and arrays.
+
+\begin{proof}[Proof of~\eqref{eq:excess-rate}]
+For~$\delta=0$ use~\eqref{eq:sign-rate}. Otherwise~$a=(1+\delta)^{1/\alpha}n^{-1/\alpha}\le1$. For~$\alpha<1$,
+\begin{equation*}
+ a^{1-\alpha}\le\min\{na,\psi(a)\}\le na=(1+\delta)a^{1-\alpha}\le2a^{1-\alpha}\,.
+\end{equation*}
+For~$\alpha\ge1$, $aL\le a^{2-\alpha}L$ since~$a\le1$, so~$I_\alpha\asymp1\wedge\sqrt{a^{2-\alpha}L}$ as before.
+As~$1\le1+\delta\le2$, the baseline in both ranges changes by at most a constant factor from its value at~$\lambda=1$.
+
+Here~$L=\log(en)\le n$, $\kappa=\delta$, $G_n=1$ and~$G_\kappa\ge1$. In~\eqref{eq:mainhet} the first line gives~$\delta^2$, and in the second line the minimum inside the logarithm is~$1/\delta$. In the third line the ratio of the second candidate to the first is~$G_\kappa^{1-q}\ge1$, so the minimum equals~$\delta^{1+q}=\delta^{1/\alpha}$. The fourth line gives the same power since~$H/n=1$.
+
+At~$\alpha=1$ we have~$m_*=n$ and
+\begin{equation*}
+ 1\le B=\frac{L}{\log(e+n)}\le u=\frac{L}{\log(e+n\delta/L)}\le L\,.
+\end{equation*}
+Indeed~$en\ge e+n$ for~$n\ge2$. By~\eqref{eq:maincy}, $\delta\le B_1\le\delta W(u)$. If~$\delta\ge n^{-3/4}$, then~$\log(e+n\delta/L)\ge(\log n)/4-\log L\ge L/8$ for large~$n$. Thus~$u\le8$ and~$B_1\lesssim\delta$. If~$0<\delta<n^{-3/4}$, then
+\begin{equation*}
+ B_1\le n^{-3/4}W(L)\le n^{-3/4}(1+\log L)\lesssim\sqrt{L/n}\,.
+\end{equation*}
+In both ranges~$I_1+B_1\asymp\sqrt{L/n}+\delta$.
+
+The right side of~\eqref{eq:excess-rate} is at most two since~$\delta^2\log(e/\delta)\le\delta$. Truncating at one thus changes it by at most a factor of two. This proves the estimate by Theorem~\ref{th:rate}. Finally, $r_\alpha(n,n)\to0$ and the added term is continuous at zero with a positive minimum on every~$[\epsilon,1]$, $0<\epsilon\le1$. This gives the stated equivalence.
+\end{proof}
+
+\subsubsection{How much can the tails change?}
+
+The two rates above persist for bounded~$K$ if the annular error decays sufficiently fast.
+For every~$K>0$ we can also approach the worst error with discrete summands.
+
+\begin{corollary}[Annular errors and discrete summands]\label{cor:discrete}
+Under the assumptions of Theorem~\ref{th:rate} the following hold.
+\begin{enumerate}
+\item[(i)] Fix~$A>0$ and suppose~$\lambda K\le A$. If~$p>1$ for~$\alpha<1$ and~$p>2$ for~$\alpha\ge1$, then
+\begin{equation*}
+ \D(n,d,\lambda,H,K)\asymp\D(n,d,\lambda,H,0)\,,
+\end{equation*}
+with constants allowed to depend also on~$A$. In particular, the rates in~\eqref{eq:sign-rate} and~\eqref{eq:excess-rate} still hold for bounded~$K$ under these conditions on~$p$.
+\item[(ii)] For every~$K>0$ and~$p>\alpha$, the supremum defining~$\D$ is unchanged if we require each summand to take only countably many values. The same is true for the supremum at each fixed admissible target.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (i), increasing~$K$ with~$n,d,\lambda,H$ fixed enlarges the class.
+For the other direction apply Theorem~\ref{th:rate} at~$K$ and at zero.
+Since~$B_\alpha$ is unchanged, we need only bound~$I_\alpha$ by a constant times its value at zero.
+Both values equal one if~$a\ge1$, so take~$a<1$. We have~$K_n=\lambda K a^{p-\alpha}\le A a^{p-\alpha}$.
+
+For~$\alpha<1$ and~$K>0$ the assumption~$p>1$ excludes~\eqref{eq:mainspecial}. By~\eqref{eq:mainJ},
+\begin{equation*}
+ w\le J(a)\le 2K_n\int_a^\infty r^{1-p}\,\frac{dr}{r}
+ \lesssim_A a^{1-\alpha}\le\min\{na,\psi(a)\}\,.
+\end{equation*}
+For~$\alpha\ge1$, \eqref{eq:maincent} gives~$v\asymp_A a$.
+Since~$p>2$, the integral term in~$V_*$ is at most~$K_n v^{2-p}/(p-2)\lesssim_A a^{2-\alpha}$.
+Put~$x=a^{2-\alpha}L$. If~$x\ge1$ the baseline at~$K=0$ already equals one.
+Otherwise~$y=a^\alpha L\le x<1$.
+Using~$aL=\sqrt{xy}$ and~$K_n\le Aa^{p-\alpha}$ in the two terms defining~$t_*$ gives
+\begin{equation*}
+ t_*L\lesssim_A\sqrt x\big(\sqrt y+y^{1/2-1/p}\big)\lesssim_A\sqrt x\,.
+\end{equation*}
+Together with the bound on~$V_*$ this gives~$I_\alpha\lesssim_A\sqrt x$, as required.
+In~\eqref{eq:sign-rate} and~\eqref{eq:excess-rate} we have~$\lambda\le2$, so bounded~$K$ allows a fixed~$A$.
+
+For (ii), fix~$n,d$, the target and an admissible array.
+Independently in each row, with probability~$\epsilon\in(0,1)$ substitute an independent draw from the common law preceding~\eqref{eq:parameters}.
+This preserves~\eqref{eq:mainweak} and reduces the bound in~\eqref{eq:mainann} to~$(1-\epsilon)K(R_0/r)^p$, leaving room for rounding.
+
+On each annulus~$r<\|z\|\le2r$ round the absolute coordinates down, preserving signs, with mesh at most
+\begin{equation*}
+ h_r=\min\{\epsilon,r[\epsilon K(R_0/r)^p]^{1/s}\}\,.
+\end{equation*}
+Use a finite grid on~$[0,2r]$ containing~$0,r,2r$ with mesh at most~$h_r$ and adjoin~$r+2^{-j}h_r$ for~$j\ge1$.
+The enlarged grid is closed, so rounding down to the largest point at or below the input is well defined and measurable.
+Since~$h_r>0$, every entry above~$r$ stays strictly above~$r$, keeping the vector in its annulus.
+On~$\|z\|\le R_0$ use a finite grid on~$[0,R_0]$ containing both endpoints with mesh at most~$\epsilon$.
+
+The rounded rows remain independent and take only countably many values.
+Decreasing absolute coordinates preserves~\eqref{eq:mainweak}.
+The annulus has average mass at most one, so the cost in~\eqref{eq:mainann} is at most~$(h_r/r)^s\le\epsilon K(R_0/r)^p$.
+
+With probability at least~$1-n\epsilon$ no row was replaced, so the unnormalized sum changes by at most~$n\epsilon$ on this event.
+By symmetry the mixture changes~$c_n$ to~$(1-\epsilon)c_n$, and rounding changes this by at most~$n\epsilon$.
+At~$\alpha=1$ apply the latter bound to the sum of the clipped means before taking the limit, since clipping is~$1$-Lipschitz.
+Thus the normalized sums converge in law to~$S_n$ as~$\epsilon\downarrow0$.
+
+A closed rectangle~$D$ may carry boundary mass.
+Choose~$h\downarrow0$ so that each~$D^h$ is a continuity set for~$S_n$. Marginal atoms exclude at most countably many widths.
+The restricted supremum at this target bounds the error on~$D^h$ for each rounded sum, hence also for~$S_n$ by letting~$\epsilon\downarrow0$ at fixed~$h$.
+Now~$D^h\downarrow D$ gives the bound on~$D$ by continuity from above.
+Taking suprema over rectangles and arrays proves one direction for the fixed target. Inclusion gives the reverse. Now take the supremum over targets.
+\end{proof}
+
+Every such discrete sum has total variation distance one from its target, since even one stable marginal is atomless. For~$K=0$ the average law above~$R_0$ has a continuous radial density and cannot be supported on a countable set.
+
+In each range of~$\alpha$ in (i), equality at the threshold for~$p$ can change the rate.
+In both examples fix~$d=2$, $\lambda=K=s=1$ and~$H=b_\alpha$.
+
+First take~$\alpha=1/2$ and~$p=1$.
+Here~$a=n^{-2}$ and~$K_n=1/n$, and~$p=s=1$ puts us in~\eqref{eq:mainJ}.
+If~$w<n^{-1/2}$, then~$\psi^{-1}(w)\le w^2<1/n$, so the integral includes~$[1/n,1]$.
+On this interval its first minimum is~$\min\{1/n,\sqrt r\}=1/n$.
+Thus~$w\ge(\log n)/n$ for large~$n$, a bound that also holds if~$w\ge n^{-1/2}$.
+Theorem~\ref{th:rate} gives at least this order for~$\D$, whereas~\eqref{eq:sign-rate} gives order~$1/n$ for~$K=0$.
+
+Next take~$\alpha=1$ and~$p=2$. Then~$K_n=v=1/n$ and~$t_*=(nL)^{-1/2}$ for large~$n$.
+In~\eqref{eq:maincent} the integral is~$\log(t_*/v)=\tfrac12\log(n/L)$, so~$V_*=[1+\tfrac12\log(n/L)]/n$.
+Since~$B_1=0$ and~$L=\log(2e)$, Theorem~\ref{th:rate} gives order~$\sqrt{(\log n)/n}$.
+The ratio to the rate at~$K=0$ in~\eqref{eq:sign-rate} is of order~$\sqrt{\log n}$.
+
+\subsubsection{Why signs matter at index one half}
+
+In the example opening Section~\ref{sec:main}, consider two rows on the same line with independent copies of a radius~$R$. Replacing independent fair signs by the fixed signs~$(+1,-1)$ preserves the sum of the row laws. If~$\E e^{iuR}=A(u)+iB(u)$, the characteristic function of the sum of the signed radii changes from~$A^2$ to
+\[
+ (A+iB)(A-iB)=A^2+B^2\,.
+\]
+We choose directions so that the coordinate maximum adds the absolute values of independent group sums. Its Laplace transform then factors over the groups. Section~\ref{sec:half-allocation} uses the Cauchy characteristic function to compare the factors. For our radius~$B(u)^2\asymp u$ as~$u\downarrow0$. Thus for a small fixed~$\tau>0$ and~$0<t\le n^2$, weighting~$B(\tau t/n^2)^2$ by the Cauchy density gives a term of order~$n^{-2}t/(1+t^2)$. With~$m$ groups, integrating over~$1/2\le t\le m^2$ gains a factor of order~$1+\log m$ while keeping the powers of~$A$ in the lower bound away from zero.
+
+For this pair, $B(u)^2$ is the Fourier transform of the quadratic term in Roos's convolution expansion about the arithmetic mean of the two row laws~\cite[Remark~2.1(b), (11)]{RoosMean}.
+
+\subsection{How the comparison works}
+
+In the sign example the terms linear in~$B(u)$ cancel within each pair. For general summands a comparison with a Poisson process cancels the first differences and leaves two insertions from the same row.
+
+\paragraph{Recovering the row labels.}
+Write~$Y_i=n^{-1/\alpha}X_i$.
+We match points before assigning row labels.
+On each outer annulus~$(r,2r]$, Section~\ref{sec:coupling} balances the masses of~$\sum_i\mathcal L(Y_i)$ and~$\nu$ at an auxiliary point.
+We label actual source points in proportion to the row laws there and retain pairs of actual points at distance at most~$r/8$.
+We distribute the remaining target intensity in proportion to the unused probabilities in the rows.
+The resulting independent pairs~$(Y_i,V_i)$ satisfy~\eqref{eq:ir-reference}, in particular
+\begin{equation*}
+ \nu_i=\mathcal L(V_i)|_{\R^d\setminus\{0\}},\qquad
+ \sum_i\nu_i=\nu|_{\{\|z\|>r_0\}},\qquad
+ \nu_i\{\|z\|>r\}\lesssim H/(nr^\alpha).
+\end{equation*}
+For~$\alpha\ge1$, $p>1$ makes the displacements~$Y_i-V_i$ integrable.
+At every clipping height the reference means sum to zero by symmetry.
+Dominated convergence for the differences gives~\eqref{eq:cent-id}.
+
+Fix one signed coordinate contraction~$P$ for all rows, with~$(Py)_j=c_j y_{k_j}$, finitely many outputs, $|c_j|\le1$ and repetitions allowed.
+Mark~$PV_i$ by~$PY_i$ if~$\|P(Y_i-V_i)\|\le\|PV_i\|/2$ and by zero otherwise.
+In coordinate~$j$ the mark has modulus at most~$|Y_{i,k_j}|$, hence tail at most~$B_0/(nr^\alpha)$ at radius~$r$.
+
+\paragraph{Two insertions in the same row.}
+For independent categorical trials, Barbour~\cite[(2.10) and p.~182, proof of Theorem~1]{Barbour88} deletes one trial and weights a second difference of the Stein solution by the product of two category probabilities from that trial. Let~$(\xi_i)$ be a finite family of subprobabilities off zero. For~$0\le t\le1$, let~$W_t$ consist of independent rows with nonzero laws~$t\xi_i$, an independent Poisson sum of intensity~$(1-t)\sum_i\xi_i$ and an independent background. Keep the background law and the compensation fixed. Write~$\Delta_y f(x)=f(x+y)-f(x)$. In the proof of~\eqref{eq:ir-derivative}, we differentiate~$\E f(W_t)$ for bounded measurable~$f$. Conditioning on each row then cancels the first differences. With one-sided derivatives at the endpoints this leaves
+\begin{equation*}
+ \frac{d}{dt}\E f(W_t)
+ =-t\sum_i\iint\E\Delta_y\Delta_z f(W_t^{(-i)})\,\xi_i(dy)\xi_i(dz).
+\end{equation*}
+Here~$W_t^{(-i)}$ omits row~$i$ and retains the full Poisson part. Write~$R_i=\xi_i-\xi_i(\R^d)\delta_0$. For one factor, Roos~\cite[p.~355, proof of Lemma~4.6]{RoosCP} integrates the derivative of~$(\delta_0+tR_i)*\exp_*((1-t)R_i)$, namely~$-tR_i^{*2}*\exp_*((1-t)R_i)$, where the exponential uses convolution. The product rule gives the displayed formula for finitely many rows. With~$\xi_i=\nu_i$, the target fixes the sum of the measures above~$r_0$, while the allocation determines~$\sum_i\nu_i\otimes\nu_i$. This is the measure analogue of the sum of squares in the opening calculation.
+
+For~$\lambda\le2$, on~$|z_1|\ge\|z\|/2$ the row tails at radius~$r$ are~$O(r^{-\alpha}/n)$ and sum to~$O(r^{-\alpha})$.
+The complementary directions have mass~$O(\delta)$ since~$1-|\theta_1|^\alpha\ge1-2^{-\alpha}$ there.
+By~\eqref{eq:ir-colors} the corresponding tails are~$O(\kappa r^{-\alpha})$ and sum to~$O(\delta r^{-\alpha})$.
+Bounding each sum of squares by the largest tail times the total and using~$(x+y)^2\le2(x^2+y^2)$ gives
+\begin{equation*}
+ \sum_i\bigl(\nu_i\{\|z\|>r\}\bigr)^2\lesssim(\delta\kappa+1/n)r^{-2\alpha}.
+\end{equation*}
+Multiplying by a strip width~$r$ suggests a cost proportional to~$r^{1-2\alpha}$ per scale.
+At~$\alpha=1/2$ this power is constant, so counting every scale can give a logarithm in~$n$ even for fixed~$d$.
+For~$1/2\le\alpha<1$ we can replace smaller jumps first and average the mixed difference over independent larger Poisson jumps before taking its absolute value, as in~\eqref{ah:eq:step}.
+At~$\alpha=1/2$ and~$\lambda<2$, we sum the signed jumps in each coordinate within each small dyadic band before taking the maximum norm. In~\eqref{ah:eq:signed-sum} we then add the resulting nonnegative bounds over the bands.
+
+\paragraph{Smoothing by a stable component.}
+For~$1<\alpha<2$, fix~$0<\tau\le1$ as in Section~\ref{sec:cgflux} and put~$\varepsilon=\tau^{-1/\alpha}(I_\alpha+B_\alpha)$.
+We need only~$\varepsilon<1$.
+At time~$t$ the remaining Poisson process in Section~\ref{sec:cgclose} supplies an independent stable component of scale~$(1-t)^{1/\alpha}$.
+The bound for the mixed differences contains a factor~$(1-t)^{-(1+\xi)/\alpha}$ that grows as this scale shrinks.
+Restoring the deleted row centers the linear term in the estimate of~$J_*$ in~\eqref{eq:cg-mixed}.
+For~$0<t\le1-\varepsilon^\alpha$, iteration of the bound on the convex remainders gives~$J_*\lesssim\mathcal C_t$ with~$\mathcal C_t=\varepsilon/[t(1-t)^{(1+\xi)/\alpha}]$ for some~$0<\xi<\alpha-1$.
+The factor~$t$ in the derivative cancels~$1/t$, leaving at most a constant times
+\begin{equation*}
+ \varepsilon\int_0^{1-\varepsilon^\alpha}(1-t)^{-(1+\xi)/\alpha}\,dt
+ \le\frac{\alpha\varepsilon}{\alpha-1-\xi}\,.
+\end{equation*}
+On the last interval we differentiate bounded ramps, each a constant plus a scaled difference of convex functions.
+The resulting derivative bound is uniform there, so the interval contributes~$O(\varepsilon^\alpha)$.
+Estimate~\eqref{eq:cgclose-large} still compares large jumps in a compensated Poisson background with a stable vector.
+To recover the centered sum we use projection in Section~\ref{sec:cgproj} for~$d\ge n^{(\alpha-1)/40}$ and a random split of the rows in Section~\ref{sec:ctrans} for smaller~$d$.
+
+\paragraph{Two increments on the same face.}
+At~$\alpha=1$ even~$(1-t)^{-1}$ fails to be integrable up to one.
+For~$\delta>0$, $u<1$, $d<H^2$ and~$B\asymp H/n$, the logarithmic term in~\eqref{eq:maincy} has size~$(\sqrt d/n)\log_+(\delta/B)$.
+The factor~$\sqrt d$ comes from testing two increments on a common face.
+
+As a jump moves along its ray, the maximizing face~$j$ at the boundary crossing can depend on both insertions.
+Let~$g_j$ be the initial deficit of its weighted score from the maximum within its sign family or slope group.
+After comparing with the original maximizing face in~\eqref{eq:cy5det} and treating its terms separately, consider the overlap term of~\eqref{eq:cy5pair}.
+Here the weighted increments satisfy~$Y_j>Z_j>0$ and~$g_j\le4Y_j$.
+
+Fix the background and auxiliary variables.
+For~$Y_j\ge h_1$ as in Section~\ref{sec:cy5low}, each dyadic band~$k\le Y_j/Z_j<2k$, $k\ge1$, requires
+\begin{equation*}
+ Y_j\ge h_1,\quad g_j\le4Y_j,\qquad\qquad
+ 2k Z_j\ge h_1,\quad g_j\le8k Z_j\,.
+\end{equation*}
+Take the union over faces separately for each insertion, using the first two inequalities for the first insertion and the last two for the second. Let~$P_i,Q_i$ be the respective masses of these unions in row~$i$. Their product bounds the mass of the restricted pairs with~$Z_j>r$ for every~$r>0$.
+
+For a second bound keep the common face.
+After accounting for mark errors, $Z_j>r$ requires the two mark moduli on that face to exceed~$kr/2$ and~$r/2$, respectively.
+For each fixed face we multiply the bounds~$C/(nkr)$ and~$C/(nr)$ from~\eqref{eq:cy5errors} under the original product measure, without conditioning on the winner.
+
+Summing over faces now costs one factor of~$d$. Separate sums would cost~$d^2$.
+Integrating the smaller bound gives
+\begin{equation*}
+ \int_0^\infty\min\left\{P_iQ_i,\frac{Cd}{n^2kr^2}\right\}\,dr
+ =\frac{2}{n}\sqrt{\frac{CdP_iQ_i}{k}}\,.
+\end{equation*}
+
+At a local dyadic scale~$\eta$ the two counts in~\eqref{eq:cy5overlap} sum over rows and integrate on the same boundary event~$\mathcal M_0$.
+By~\eqref{eq:cy5eligmask} at factors~$1,2k$, they are bounded by~$C_N\eta^N$ and~$C_N\eta^N k$.
+Cauchy--Schwarz cancels~$1/\sqrt k$, leaving~$C_N\eta^N\sqrt d/n$ per band, summable against~$1/\eta$ for~$N>1$.
+In the range~$h_0\le Z_j<Y_j<h_1$ of this overlap term (Section~\ref{sec:cy5below}), a tail bound controls the mass of the first input on the upper band. On the lower band, Section~\ref{sec:cy5freeze} uses independent large Poisson jumps to select the rows needing a sharper count.
+
+Under the hypotheses of Lemma~\ref{lem:cauchy-small-excess}, including~\eqref{eq:cyfinal-small}, large ratios cost less.
+Section~\ref{sec:cyfinal} takes~$b=C_bH/n\asymp B$ and tests increments at~$h_c=b+I_1$.
+On the active rows, \eqref{eq:cyfinal-weight} controls~$Z_j<h_c$ at cost~$O(h_c)$.
+For~$Y_j>Z_j\ge h_c$ use~$h_c$ in both tests.
+On the first input alone impose the extra restriction~$\|y\|\ge kh_c$, since~$\|y\|\ge Y_j\ge kZ_j$.
+Summing its mass over active rows gives at most~$C\delta/(kh_c)$ by~\eqref{eq:cyfinal-active}, and integrating on~$\mathcal M_0$ supplies~$C_N\eta^N$ by~\eqref{eq:cy5mask}.
+Taking the smaller of this bound and the first count in~\eqref{eq:cyfinal-eligible}, then applying Cauchy--Schwarz and summing in~$\eta$, bounds the overlap by a constant times
+\begin{equation*}
+ \frac{\sqrt d}{n}\sum_{k=1,2,4,\ldots}\min\{1,\sqrt{\delta/(kh_c)}\}
+ \lesssim\frac{\sqrt d}{n}\,[1+\log_+(\delta/b)]\,.
+\end{equation*}
+For~$k\le\delta/h_c$ the summands equal one. The rest form a geometric series of ratio~$2^{-1/2}$.
+Inactive rows cost~$O(I_1+b)$ separately.
+Since~$b\asymp B$ here, this gives the logarithm in~\eqref{eq:excess-few}.
+
+For~$1<\lambda<2$ and~$u\ge1$, averaging independent copies gives the iterated logarithm in~\eqref{eq:mainQ}.
+Assume~$I_1+\delta W(u)$ small, as otherwise~\eqref{eq:cylinear-main} is immediate.
+When the intermediate band~$(b,R']$ in Section~\ref{sec:cylinear} is nonempty, its logarithmic length is at most~$2J$, with~$J=1+\log_+(\kappa/b)\lesssim1+\log_+u$ and~$b$ local to that proof.
+Let~$Y^{(j)},P^{(j)}$ be averages of~$2^j$ independent copies of the row and Poisson sums on this band in the directions~$|\theta_1|<1/2$.
+
+Put~$q=2+\log J$ and choose~$K'=2^m$ with~$q^2\le K'<2q^2$.
+For convex~$1$-Lipschitz~$\Psi$, Section~\ref{sec:cynear} bounds~$\E\Psi(Y^{(0)})-\E\Psi(P^{(0)})$ and~$\E\Psi(P^{(m)})-\E\Psi(Y^{(m)})$ from above by~$C\delta$.
+For the latter comparison we integrate the empty-row estimate up to time~$1-1/J$ using~$(q/K')\log J\le1$, then use~$C\delta J$ on the last interval of length~$1/J$.
+
+The averaged Poisson sum uses the same Cauchy intensity on~$(b/K',R'/K']$.
+Matching the overlap leaves ends of total logarithmic length at most~$2\log K'$, at cost~$O(\delta\log K')$.
+By Jensen's inequality, the drops in~$\E\Psi(Y^{(j)})$ at each doubling are nonnegative.
+They sum to~$\E\Psi(Y^{(0)})-\E\Psi(Y^{(m)})\lesssim\delta(1+\log K')\lesssim\delta W(u)$ by these three comparisons.
+Some layers of the smoothed test are controlled by their supremum norms. On the remaining layers, Section~\ref{sec:cylinear} uses~\eqref{eq:cylinear-avg} whenever the intermediate band is nonempty.
+Section~\ref{sec:cytree} gives the large~$u$ lower bound by nested partitions.
+
+\paragraph{Recovering the sample.}
+A displacement may depend on the point being moved.
+In the proof of~\eqref{eq:ir-transfer} we interpolate each row law from~$\mathcal L(T_i)$ to~$\mathcal L(T_i')$, keeping the pairs independent across rows and independent of the background.
+Let~$D_{\rm path}$ be the supremum of the rectangle distance to~$Z$ along this path, $U_0$ the initial sum and~$D_0=\sum_i\E(1\wedge\|T_i'-T_i\|)$.
+
+Deleting a row lets us fix both shifts.
+As in Lemma~\ref{lem:independent-row-perturbation}, fix a radius~$B$ with~$\PP(\|T_i\|\le B)\ge c>0$ for every~$i$. The constants here may also depend on~$c$. Choose a ramp width~$h$ so that at each time the row we delete has norm at most~$h$ with probability at least~$c/2$.
+Restoring the independent row and using~\eqref{eq:actwosided} bounds the probability of a strip of width~$O(h)$ after deletion by~$O(h+D_{\rm path})$.
+A shift of size~$u\le h$ changes the ramp by at most~$u/h$ on this strip and by zero elsewhere.
+Using~\eqref{eq:rowramp} for all shifts and integrating in time gives
+\begin{equation*}
+ D_{\rm path}\le \dist(U_0,Z)+C\{h+D_0+(D_0/h)D_{\rm path}\}\,.
+\end{equation*}
+If~$D_0=0$ the rows agree almost surely.
+Otherwise take~$h=C'(B+D_0)$ with~$C'$ sufficiently large.
+For~$h\le1$ the probability of a displacement larger than~$h-B$ is at most~$D_0/(h-B)\le c/2$.
+This gives the row probability and allows absorption of the last term. For~$h>1$ use~$\dist\le1$.
+
+The relative bound~\eqref{eq:relshell} is useful on a different path. In the range of~$1/2\le\alpha<1$ and~$\lambda\ge2$ where Section~\ref{ah:sec:path} uses interpolation, let~$e_*$ be the supremum of the rectangle distance along that path. If~$e_*>0$, choose a rectangle~$A$ and a time giving error at least~$e_*/2$. By~\eqref{eq:achit} with~$v=0$ and~$y=0$, each law assigns~$A$ probability at most~$C/m_A$. The larger probability is at least~$e_*/2$, so~$m_Ae_*\lesssim1$. For small~$\omega$ a weighted strip of width~$\omega m_Ae_*$ therefore costs only~$O(\omega e_*)$ at the stable endpoint.
+
+\paragraph{The outer strip.}
+To prove~\eqref{eq:absshell} for a finitely supported spectrum, we write the stable vector as a linear image of independent stable variables.
+A rectangle pulls back to a possibly unbounded polyhedron.
+Section~\ref{sec:acpoly} uses truncated quantiles to map the relatively open facets, each with an extra radial parameter, to disjoint regions of the unit cube.
+Applying the untruncated quantile function in each coordinate sends these regions outside the polyhedron.
+The Jacobian estimate bounds the total weighted facet area by~$C_\alpha$ times the exterior probability.
+Integrating~\eqref{eq:acarea} over the levels of the defining maximum gives the strip bound.
+Marginal normalization and weak convergence extend it to general spectra.
+For Gaussian measure, Nazarov~\cite[pp.~171--172, (*) and the map $X_2$]{Nazarov03} uses outward normals to compare a boundary integral with the mass outside a convex body.
+Chernozhukov, Chetverikov and Kato~\cite[proofs of Lemmas~1 and~2]{CCKgeom} use Euclidean projection onto the relative interiors of facets to define disjoint exterior regions.
+
+\subsection{Related work}
+
+\paragraph{Stable approximation.}
+For scalar i.i.d.\ sums, Hall~\cite[Theorems~2--4]{Hall} relates the uniform distribution function error to remainders in the sum and difference of the two tails.
+The hypotheses depend on~$\alpha$, and the reverse bounds include additive errors.
+For independent summands with possibly different laws, Krajka and Rychlik~\cite[Theorem~1, (8), (9) and (12)]{KR} take absolute values after summing the signed remainders.
+Their condition~(6) also controls sums of individual absolute remainders.
+For~$0<\alpha<1$, de~Haan and Peng~\cite[Remark~4 and (2.13)]{HP} give a uniform expansion for symmetric i.i.d.\ summands with Pareto tails and the remaining mass at zero.
+The coefficient of~$n^{-1}$ in this expansion is not identically zero.
+
+Adrat, Coutin, Decreusefond and Huang~\cite[Theorem~4.2 and proof, Step~2]{ACDH} consider nonnegative i.i.d.\ summands with a regularly varying tail of index~$-\alpha$, $0<\alpha<1$.
+They state a bound for continuous tests with modulus~$x\wedge x^\epsilon$, $0<\epsilon<\alpha$.
+Their configurations consist of distinct points.
+For the leave-one-out calculation on p.~24, suppose the normalized summand law has no atoms at or above the cutoff.
+On this range they compare binomial and Poisson point processes.
+They integrate an expected second difference against the law of one normalized summand, then integrate the absolute value of the result against the target intensity.
+Their bound includes the weighted total variation of the intensity difference on this range.
+When the restricted intensities agree, set~$t=e^{-s}$ for semigroup time~$s$.
+Reversing the limits turns~$e^{-2s}\,ds$ into~$t\,dt$, the weight obtained by integrating~\eqref{eq:ir-derivative}.
+For~$K>0$, the construction in Corollary~\ref{cor:discrete}(ii) makes~$\bar\mu$ and~$\nu$ mutually singular on every annulus in~\eqref{eq:mainann}.
+
+For i.i.d.\ sums in several dimensions, Banys~\cite[(3) and Theorem~1]{Banys} bounded the distribution function error under pseudomoment assumptions for a spherically symmetric stable limit.
+Paulauskas treated convex sets for a family of nondegenerate bivariate Cauchy limits~\cite[Corollary~2]{Pa74} and strict lower orthants under pseudomoment and density assumptions~\cite[pp.~169--171, (1), Theorem~1 and Corollary~3]{Pa75}.
+One can pass from the orthant bound to closed rectangles by taking limits from above at upper endpoints and keeping strict inequalities at lower endpoints.
+Inclusion--exclusion in this argument costs a factor of at most~$2^d$.
+His Theorem~1 also applies directly to rectangles.
+For condition~(1) we use signed indicators of closed rectangles and zero, a class closed under translations and positive dilations.
+Move each finite endpoint inward or outward by~$h$ to form the lower and upper envelopes, using zero for an empty contraction.
+For a negative indicator, negate the envelopes and exchange them.
+When~$\|z\|_2<h$, the envelopes at~$x+z$ bracket the test at~$x$.
+The total length added or removed in coordinate~$j$ for each envelope is at most~$(h+z_j)+(h-z_j)=2h$.
+If an interval disappears, its original length is less than~$2h$.
+A union bound with target marginal densities~$g_j$ therefore gives~$a_1=2\sum_j\|g_j\|_\infty$ in~(1).
+The centering and pseudomoment conditions still apply.
+The bound in~(3) also depends on the dimension, the $L^1$ norms of derivatives of the joint target density and a bound of order~$r^{-\alpha}$ for the Euclidean tail.
+
+For independent bivariate summands with possibly different laws, Paulauskas~\cite[pp.~427--429, Theorem~1 and (1.1)--(1.2)]{Pa09} assumes uniform bounds on standardized mixed moments and compares each summand with a stable law through pseudomoments.
+His distribution function bound involves negative powers of the minimum, over the Euclidean unit circle, of the real part of the characteristic exponent of the normalized stable reference sum.
+In his normalization, a symmetric reference sum with coincident coordinates has marginal scales~$1/\sqrt2$.
+Multiplying the sum by~$\sqrt2$ gives unit marginal scales and leaves the exponent zero at~$(e_1-e_2)/\sqrt2$.
+His estimate~(1.2) is therefore vacuous in this example.
+
+Chuprunov~\cite[p.~854, (4)]{Chuprunov1994} compared a sum with a limit supported on a coordinate axis.
+He used a square centered at zero with radius on the scale of the second coordinate.
+The same calculation works even for a Gaussian second coordinate.
+Let~$U,V$ be independent nondegenerate symmetric stable variables of indices~$\alpha$ and~$q$, where~$\alpha<q\le2$, and put~$r=n^{1/q-1/\alpha}$.
+The probabilities that~$(U,0)$ and~$(U,rV)$ belong to~$[-r,r]^2$ differ by~$\PP(|U|\le r)\PP(|V|>1)$.
+This is of order~$r$ since~$U$ has a continuous density positive at zero.
+For~$q=2$ the exponent agrees with that in~\eqref{eq:sign-rate} for fixed~$d$ and~$1\le\alpha<2$.
+In Section~\ref{sec:iidlower} we perturb equal coordinates in opposite directions while keeping every target marginal at unit scale.
+
+For i.i.d.\ sums with a strictly stable target, Bloznelis~\cite[Theorem~1]{Bl88} gives an~$n^{-1/\alpha}$ bound over convex sets in terms of the one-step convex-set distance, finite ideal distances of orders~$1$ and~$1+\alpha$, a boundary concentration constant and $L^1$ bounds on directional derivatives of the target density.
+The signed difference of the summand and target laws must have vanishing first moments and, for~$\alpha>1$, vanishing second moments.
+For nondegenerate symmetric stable targets, Bentkus, Juozulynas and Paulauskas~\cite[preprint, Theorem~3 and (2.55)]{BJP} use this estimate with bounds on the boundary and derivative constants.
+For a spherically symmetric target, Bloznelis~\cite[Theorem~2, (1.2)]{Bl89} also gives a nonuniform bound, weighting the error by one plus a power of the distance from the origin to the boundary of the test set. The bound involves ideal distances and a tail pseudomoment.
+Chen, Nourdin, Xu and Yang~\cite[Definition~1, Example~2, Lemma~2 and Theorem~5]{CNXY} consider independent summands with a common angular law and possibly different radial densities.
+In each summand the radius and direction are independent.
+For full-dimensional symmetric targets their Theorem~5 assumes the ball condition of Lemma~2.
+For some~$\gamma\in[1,d]$ with~$\gamma>d-\alpha$, the L\'evy measure must assign mass~$O(r^\gamma)$ to Euclidean balls of radius~$0<r<1/2$, uniformly over centers on the Euclidean unit sphere.
+They bound the Wasserstein distance of order one for~$1<\alpha<2$.
+For~$0<\alpha\le1$ they assume nonincreasing radial densities and impose a H\"older condition of order~$0<\beta<\alpha$ on the Lipschitz tests.
+For~$\alpha\le1/2$ they also require gradient decay.
+At an atom of the angular law, the ball mass is of order~$r$.
+The atom alone contributes a constant times~$\int_{1-r}^{1+r}s^{-1-\alpha}\,ds$, and every ray meets the ball only within this radial interval.
+Thus an atom rules out~$\gamma>1$.
+In their setting~$d\ge2$, $\gamma=1$ meets the strict threshold only when~$d=2$ and~$\alpha>1$.
+Their Example~2 describes the L\'evy measure for a finite atomic spectrum as a $d$-measure.
+This conflicts with their Definition~1 for~$d>1$.
+
+Davydov and Nagaev~\cite[Theorem~3.2]{DN} bound total variation for normalized sums of i.i.d.\ copies of~$RU$, where~$\PP(R>r)=r^{-\alpha}$ for~$r\ge1$ and~$U$ is an independent symmetric random vector on the Euclidean unit sphere whose support spans~$\R^d$.
+For~$U$ uniform on the sphere, Li, Xu and Yang~\cite[Theorem~1.2]{LXY} give matching total variation bounds of order~$n^{-\min\{1,2/\alpha-1\}}$ in fixed dimension.
+With uniform angular probability, the Pareto law of~$RU$ above has~$A=1$ and~$\sigma^\alpha=1/b_\alpha$ in their notation.
+Their general upper bound~\cite[Theorem~1.1]{LXY} requires directional tail and spectral conditions and a common law that dominates a positive multiple of Lebesgue measure on an open ball.
+Now take i.i.d.\ copies of a fixed scalar~$X$ with~$\PP(X>r)=\PP(X<-r)=b_\alpha r^{-\alpha}/2$ for all sufficiently large~$r$.
+In~\cite[(1.5)--(1.7), Theorem~1.1]{LXY} take~$A=b_\alpha$ and equal weights on~$\{-1,1\}$.
+For all~$r>0$ the directional remainders are~$2r^\alpha\PP(\pm X\ge r)-b_\alpha$.
+They are bounded and vanish for large~$r$, so we may take any decay exponent greater than two.
+The tail density is bounded below by a positive constant on some open interval, and Assumption~II(ii) holds with~$\eta=1$.
+At~$\alpha=1$ the clipped and truncated means agree and are constant for all sufficiently large cutoffs by symmetry of the tails.
+This gives unit scale and the centering in~\eqref{eq:maincenter} for large~$n$.
+The resulting total variation upper bound is of order~$n^{-1}+n^{1-1/\alpha}$ for~$0<\alpha<1$ and~$n^{1-2/\alpha}$ for~$1\le\alpha<2$.
+A total variation upper bound applies directly to rectangles.
+The example with~$d=n+1$ above shows why a lower bound for rectangles needs a separate argument.
+In Theorem~\ref{th:rate} both bounds concern the supremum over targets and arrays as~$d,\lambda,H,K$ vary together.
+
+\paragraph{A fixed-dimensional comparison.}
+G\"otze and Zaitsev~\cite[Theorem~2 and (60)]{GZ} compare sums of independent vectors with accompanying infinitely divisible laws by moving each defining half-space outwards.
+Their constants depend on the number of half-spaces.
+In the proof of Theorem~3.1, G\"otze, Zaitsev and Zaporozhets~\cite[(22) and p.~9]{GZZ} use the small-part means to center each row before Poissonization.
+Fix~$d,\alpha,p,s,B_0$ as in Theorem~\ref{th:rate}, with~$1<\alpha<2$.
+For~$K=0$ the upper bound there has order~$h=n^{1/2-1/\alpha}$ as~$n\to\infty$, uniformly in admissible~$\lambda,H$.
+In this comparison, $O_d$ and~$C_d$ allow dependence on all five fixed parameters.
+To compare scales, put $Y_i=n^{-1/\alpha}X_i$ and $u=n^{-1/(1+\alpha)}$.
+By~\eqref{eq:mainweak}, $\max_i\PP(\|Y_i\|>u)=O_d(u)$.
+With~$2d$ constraints, Euclidean radius~$\sqrt d\,u$ for the small part and enlargement~$h$, the error bound in~\cite[(60)]{GZ} is $O_d(u+\exp\{-h/(C_d u)\})=o(h)$.
+The lower orthant bounds in~\cite[Theorem~8, (12)--(13)]{GZrare} give the same estimate when applied to~$(Y_i,-Y_i)$ with radius~$\sqrt{2d}\,u$.
+Comparing the shifted compound Poisson law with the prescribed stable law requires a further argument.
+
+Here is a coupling that supplies this comparison at cost~$O_d(h)$.
+Let $a_i=\E[Y_i\mid\|Y_i\|\le u]$ for large~$n$.
+Integrating~\eqref{eq:mainweak} gives $\max_i\|a_i\|=O_d(n^{-1/\alpha})$.
+Let $N_i$ have the Poisson law of mean one and $Y_{ik}$ the law of~$Y_i$, all independent.
+After our centering, the comparison variable in~\cite[(69)--(71)]{GZ} is
+\[
+ T^*=\sum_i\left(\sum_{k=1}^{N_i}Y_{ik}-(N_i-1)a_i-\E Y_i\right).
+\]
+Split the Poisson processes for~$T^*$ and~$Z$ into two independent halves of equal intensity, dividing the deterministic terms equally.
+Within each half use the same jumps above~$r_0$ for the unshifted samples and~$Z$.
+Indeed, by exact average tails and homogeneity, $\sum_i\mathcal L(Y_i)=\nu$ there.
+For a thinning construction with shared marks and an~$L^2$ bound on the difference of the compensated small-jump processes, see Gonz\'alez C\'azares, Kramer-Bang and Mijatovi\'c~\cite[(10)--(11)]{GKM}.
+Here we keep the row labels and include zero-valued samples in the counts.
+In each half the count correction has variance at most~$\frac12\sum_i\|a_i\|^2$ in each coordinate.
+Together with the two small-jump variances, this bounds the second moment of each coordinate of the centered difference by
+\[
+ C_d\left(nr_0^2+r_0^{2-\alpha}+\sum_i\|a_i\|^2\right)=O_d(h^2)\,.
+\]
+
+Write $E_1,E_2$ for the maximum norms of the two differences.
+If rectangle membership changes, some coordinate of~$Z$ lies within~$2E_k$ of an endpoint for at least one~$k$.
+Conditioning on half~$k$ leaves the other stable half with bounded marginal densities.
+Summing over endpoints and both halves gives $\dist(T^*,Z)=O_d(\E E_1+\E E_2)=O_d(h)$.
+Apply~\cite[(60)]{GZ} to~$A$ for the upper bound on~$\PP(S_n\in A)$ and to its contraction by~$h$ for the lower bound if the contraction is nonempty.
+The bounded marginal densities of~$Z$ give a boundary error of~$O_d(h)$. If an interval is shorter than~$2h$, the stable probability of~$A$ is already~$O_d(h)$, enough for the lower bound.
+Consequently this additional coupling recovers the order of our upper bound in that fixed-dimensional regime.
+
+\paragraph{Boundary probabilities.}
+For an isotropic stable law, the proof of Theorem~1 in Banys~\cite[pp.~665 and~670, (6) and~(44)]{Banys70} bounds the probability of a Euclidean neighborhood of a convex boundary by a constant times its width, uniformly over translations.
+For a nondegenerate stable law, Bentkus, Juozulynas and Paulauskas~\cite[preprint, Theorems~1 and~2]{BJP} give bounds of this kind in terms of the spectral measure.
+Every point of~$A^h\setminus A$ lies within Euclidean distance~$h$ of the boundary of~$A^h$, since one can move a single violated coordinate to the corresponding outer face.
+This gives an absolute bound linear in~$h$ with a constant depending on~$\alpha$, the dimension and the spectral measure.
+For~$0<\alpha<1$, Lifshits~\cite[p.~109, Theorem~2]{Lifshits87} proves that the norm of a nonzero strictly stable vector in a separable Banach space has a bounded density.
+Taking the maximum norm gives a linear bound for cubes centered at zero, even for singular~$Z$, with a constant that may depend on its law.
+
+For~$0<\alpha<1$, fix a law of~$Z$ whose support spans a subspace of dimension at least two.
+By Lewandowski and \.Zak~\cite[p.~345, (1), and p.~347, Theorem~(c)]{LZ87}, the density of~$\|Z\|$ at~$t$ is asymptotic to~$\alpha b_\alpha\Lambda t^{-1-\alpha}$ as~$t\to\infty$ in the normalization of~\eqref{eq:mainlevy}.
+
+For arbitrary rectangles, \eqref{eq:absshell} retains the factor~$\PP\{Z+x\notin A\}$ with a constant depending only on~$\alpha$.
+For~$0<\alpha<1$, $A\ne\R^d$ and~$0<h\le1/8$, the two-sided bound~\eqref{eq:relshell} gives~$\PP\{|V_A(Z)|\le h\}\le C_\alpha h/m_A$.
+
+For a common threshold, the proof of Theorem~2 in Cattaneo, Masini and Underwood~\cite[Section~5.2, second display]{CMU} retains the probability of exceeding that threshold.
+If the variables have a common continuous distribution function~$F$ and their copula has a convex diagonal, their maximum~$M$ satisfies
+\[
+ \PP(t<M\le t+h)
+ \le \frac{F(t+h)-F(t)}{1-F(t)}\,\PP(M>t)
+ \qquad(h\ge0,\ F(t)<1).
+\]
+Dropping~$\PP(M>t)$ and taking the minimum with the union bound~$d[F(t+h)-F(t)]$ gives an upper bound over this class.
+Theorem~2 of~\cite{CMU} shows that this bound is attained for each fixed~$t$ and~$h$.
+Subtracting different face thresholds generally destroys equality of the marginal laws.
+
+Without diagonal convexity the interval bound retaining~$\PP(M>t)$ can fail even for a bivariate stable law.
+Let~$U,V$ be independent standard Cauchy variables.
+Taking~$\alpha=1$, $a=1/2$ and~$(S_1,S_2)=(V,U)$ in the construction of Forsstr\"om and Steif~\cite[Proposition~1.7]{FS} gives~$Z=((U+V)/2,(U-V)/2)$.
+Both marginals are standard Cauchy with distribution function~$F$.
+Put~$Q=1-F$ and~$M=\max(Z_1,Z_2)$.
+Swapping~$U,V$ flips only~$Z_2$.
+Since the joint density is positive, $\PP(Z_2>x\mid Z_1>x)<1/2$ for every~$x>0$.
+Both coordinates exceed~$x$ exactly when~$U>2x+|V|$. Thus
+\[
+ \frac{\PP(M>x)}{Q(x)}
+ =2-\PP(Z_2>x\mid Z_1>x)
+ =2-\E\frac{Q(2x+|V|)}{Q(x)}>\frac32 .
+\]
+As~$x\to\infty$, the ratio inside the expectation is bounded by one and tends to~$1/2$ since~$Q(x)\sim1/(\pi x)$.
+Thus~$\PP(M>x)/Q(x)\to3/2$ by dominated convergence.
+Yet the interval bound retaining~$\PP(M>t)$ would make this ratio nondecreasing.
+For a more precise estimate, put~$D(r)=\PP(r<U<r+V)$.
+Forsstr\"om and Steif~\cite[Example~2 and Proposition~2(i), (16)]{FSr} give~$D(r)\sim\log r/(\pi^2r^2)$.
+Splitting according to the sign of~$V$ gives~$\PP(Z_1>x,Z_2>x)=Q(2x)-2D(2x)$.
+The Cauchy tail satisfies~$Q(2x)-Q(x)/2=O(x^{-3})$.
+We conclude that~$\PP(M>x)/Q(x)-3/2\sim\log(2x)/(2\pi x)$.
+
+As the dimension grows, even the weaker interval bound obtained by dropping~$\PP(M>t)$ can fail by an unbounded factor.
+We use a finite version of the sign construction of Aurzada and Lifshits~\cite[extended version, Example~3, (15)]{AL}.
+For independent standard Cauchy variables~$U_1,\ldots,U_m$, set
+\[
+ Z_\sigma=m^{-1}\sum_{i=1}^m\sigma_iU_i
+ \quad(\sigma\in\{-1,1\}^m),\qquad
+ M=\max_\sigma Z_\sigma=m^{-1}\sum_{i=1}^m|U_i|.
+\]
+This symmetric $1$-stable vector has standard Cauchy marginals
+and $\Lambda=1$, since all its spectral directions have coordinates
+of modulus one. Replacing each $|U_i|$ above $4m$ by zero changes
+$M$ with probability at most $1/(2\pi)$. The resulting average has
+mean $c_m=\pi^{-1}\log(1+16m^2)$ and variance at most $8/\pi$,
+by integration of the half-Cauchy density. Thus for $t=c_m-4$,
+Chebyshev's inequality gives $\PP(t<M\le t+8)\ge1-1/\pi$, whereas
+\[
+ \frac{F(t+8)-F(t)}{1-F(t)}
+ \sim \frac{8F'(t)}{1-F(t)}\sim\frac8t\longrightarrow0 .
+\]
+Take~$A=(-\infty,t]^{2^m}$ and~$x=0$ in~\eqref{eq:absshell}.
+No constant~$C$ uniform in both~$m$ and~$t$ allows us to replace~$C_1$ by~$C$ times the marginal hazard rate~$F'(t)/(1-F(t))$.
+
+Sun, Zhang and Wright~\cite[(B.12), (D.12) and (D.14)]{SZW} study the same half-Cauchy average and compute the truncated first moment used above.
+Liu, Meng and Pillai~\cite[Theorem~4, equal weights]{LMP} identify the weak limit of~$M-(2/\pi)(\log m+1-\gamma_{\mathrm E})$, where~$\gamma_{\mathrm E}$ is Euler's constant.
+
+For unequal thresholds, Chernozhukov and Chetverikov~\cite[Lemma~2.10]{CC} give a relative Gaussian bound.
+For a centered Gaussian vector with unit marginal variances, let~$p(t)$ denote the probability that some coordinate exceeds its corresponding finite threshold~$t_j$.
+Writing~$\bar\Phi$ for the standard normal upper tail, their bound reads
+\[
+ p(t')\le p(t)\max_j\frac{\bar\Phi(t'_j)}{\bar\Phi(t_j)}
+ \qquad(t'\le t).
+\]
+For~$t'\ne t$, take~$z$ in their lemma to be the logarithm of the maximum ratio above.
+Equality holds when~$t'=t$.
+For symmetric stable vectors with unit marginal scales, \eqref{eq:absshell} bounds the loss in exit probability when all face thresholds increase by~$h$.
+The loss is at most~$C_\alpha h$ times the initial exit probability, uniformly in the thresholds, dimension and spectrum, even for singular laws.
+For~$0<\alpha<1$ and~$A\ne\R^d$, \eqref{eq:relshell} bounds the probability of a two-sided strip with widths~$h/w_f$ at the faces by~$C_\alpha h/m_A$ for~$0<h\le1/8$.
+
+\subsection{Guide to the proofs}
+
+Section~\ref{sec:closing} combines the bounds for Theorem~\ref{th:rate}.
+For the Cauchy upper bound, follow the first applicable row of the \hyperlink{cauchy-table}{table} in Section~\ref{sec:cauchy-deduction}.
+Sections~\ref{sec:part-13}--\ref{sec:part-19} use the normalization in Section~\ref{sec:cyintro}.
+
+Section~\ref{sec:acproof} proves Theorem~\ref{th:ac} independently of the rate theorem.
+Section~\ref{sec:coupling} constructs the reference rows and proves the formula for two insertions from one row.
+Section~\ref{sec:half-allocation} proves the lower bound for the separation of the maxima in the opening example. The matching upper bound follows from~\eqref{eq:sign-rate}.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.96\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\hline
+Proof & Sections & Start page\\
+\hline
+Combining the bounds & \ref{sec:closing} & \pageref{sec:closing}\\
+Stable boundary probabilities and coupling & \ref{sec:acproof}--\ref{sec:coupling} & \pageref{sec:acproof}\\
+Baseline and allocation lower bounds & \ref{sec:part-5}--\ref{sec:part-6} & \pageref{sec:part-5}\\
+Upper bound for~$0<\alpha<1$ & \ref{sec:part-7}--\ref{sec:part-9} & \pageref{sec:part-7}\\
+Upper bound for~$1<\alpha<2$ & \ref{sec:part-10}--\ref{sec:part-12} & \pageref{sec:part-10}\\
+Cauchy bounds near minimal mass and jump comparisons & \ref{sec:part-13}--\ref{sec:part-14} & \pageref{sec:part-13}\\
+Boundary counts and recovery of the summands & \ref{sec:part-15}--\ref{sec:part-16} & \pageref{sec:part-15}\\
+Uniform Cauchy bound & \ref{sec:part-17} & \pageref{sec:part-17}\\
+Overlap on a common face & \ref{sec:part-18}--\ref{sec:cy5local} & \pageref{sec:part-18}\\
+Small excess mass when~$d<H^2$ & \ref{sec:cyfinal} & \pageref{sec:cyfinal}\\
+\hline
+\end{tabular*}
+\end{center}
+

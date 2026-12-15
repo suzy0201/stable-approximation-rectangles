@@ -1,0 +1,497 @@
+\section{Overlapping jumps and the sharp Cauchy bound}\label{sec:part-19}
+
+To finish Lemma~\ref{thm:cy5low} we estimate the mixed differences on the active rows. Large displacements on the upper band require the joint estimate of Section~\ref{sec:cy5joint}. For local displacements on either band we compare the winning face at the radial root with the initial maximizer in its sign family or slope group. Consider the pairs left in case~(ii) of Section~\ref{sec:cy5local} with~$Y_j>Z_j\ge h_0$ and~$Y_j\ge h_1$ at the winning face~$j$. For those passing both proxy tests there, we combine the two tails in~\eqref{eq:cy5pair} with the candidate counts to obtain~$O(\sqrt d/n)$ per dyadic band of~$Y_j/Z_j$ as in~\eqref{eq:cy5overlap}. Section~\ref{sec:cyfinal} estimates the comparison anew for small excess mass. There a restriction on the larger input makes the tail of the series geometric and yields~\eqref{eq:excess-few}.
+
+\subsection{Large displacements on the upper active band}\label{sec:cy5large}
+
+On the upper band of Section~\ref{sec:cy5low}, the measure in~\eqref{eq:cy5path} for row~$i\in\mathcal A$ is
+\begin{equation*}
+ \tau_i\otimes\rho_i+t\,\tau_i\otimes\tau_i\,.
+\end{equation*}
+The first product has~$\|y\|>R_2\ge\|z\|$, even at~$t=0$. By symmetry we may order the second by radius at a factor of two. The law with just the Bernoulli row~$i$ deleted is the full law conditioned on that row being empty. Thus for nonnegative integrands we may use the full law with a factor~$(1-\pi)^{-1}$. Write~$T$ for the full scores and~$\nu$ for the combined intensity, including the projection and common Cauchy term. For~$0\le t<1$ the Poisson intensity above~$R_2$ is at least~$(1-t)\nu$ there. We integrate in~$t$ before passing to the endpoint.
+
+Since~$\#\mathcal A\le\sum_i\sigma_i$ and~$nb=C_bH$, \eqref{eq:cy5eligpar} and~\eqref{eq:cy5ell} give
+\begin{equation}\label{eq:cy5largeA}
+ \#\mathcal A/n\lesssim \ell' H^{0.001}\log(ed)/H\lesssim H^{-0.03}\,.
+\end{equation}
+For a fixed nonempty family~$\mathcal F$ put~$m(x)=\max_{j\in\mathcal F}a_jx_j$ with~$0<a_j\le1$, $x=T-r\ind$ and~$g_j(x)=m(x)-a_jx_j$. Since~$\sigma_i=1$ on active rows, \eqref{eq:cy5eligfree} with~$\delta_0=1$ and~$\tau=h_1\le1$ gives
+\begin{equation}\label{eq:cy5largeJ}
+ \E\sum_{i\in\mathcal A}\int
+ \ind_{\{\exists j\in\mathcal F:\ S a_j z_j\ge1,\quad g_j(x)\le4 S a_j z_j\}}\,\xi_i(dz)
+ \lesssim S,\qquad S\ge1\,.
+\end{equation}
+Here the intercepts at~$T$ are~$-a_jr$ and we can round~$S$ up to a power of two.
+
+With~$w=F$ from Section~\ref{sec:cy5low}, we must bound
+\begin{equation*}
+ \sum_{i\in\mathcal A}\iint_{\|z\|\le\|y\|,\ \|y\|>R_2}
+    \E|\Delta_y\Delta_z f_w(T)|\,\xi_i(dy)\xi_i(dz),\qquad
+ f_w(T)=w^{-1}\int_0^w\ind_{\{\max T\le r\}}\,dr\,.
+\end{equation*}
+Here we have used~$\rho_i,\tau_i\le\xi_i$ after taking absolute values. We may relax the restrictions in upper bounds for nonnegative integrals, but keep both the radial order and~$\|y\|>R_2$ for Section~\ref{sec:cy5local}.
+
+Fix~$e_*$ as in Section~\ref{sec:cy4mask}, allowing for all the enlargements there. With~$a$ from Section~\ref{sec:cy5joint}, take~$\delta_1,e_1>0$ such that~$\delta_1+e_1<e_*$ and~$e_1<a/8$. Choose~$e_0\ll e_1$, then a scalar~$c\ll e_0\wedge\delta_1$ with~$100c<1$, and a sufficiently small averaging neighborhood. Take~$w\ll c$. Compute~$D,U$ before adding either input. On the event
+\begin{equation}\label{eq:cy5largebranch}
+ T\not\le e_0 D\qquad\text{or}\qquad
+ \max_k\frac{|y_k|\vee |z_k|}{U_k}\ge10c
+\end{equation}
+we will bound the time integral, apart from the local terms identified below, by
+\begin{equation}\label{eq:cy5largecost}
+ C\left\{I_1+b+\frac{\sqrt d}n[1+\log(1/b)]\right\}\,.
+\end{equation}
+
+Suppose first that~$\|z\|>c$. If~$T\not\le e_0D$, fix the first violating face. Unless one input has modulus above~$e_0/4$ there, all four scores on that face exceed~$w$. The aggregate tail on this face is bounded. If~$T\le e_0D$, the mass of an input meeting~\eqref{eq:cy5largebranch} is at most~$Q(T)/(10c)$ by homogeneity. In both cases the other input has row mass at most~$Cb/c$. As in Section~\ref{sec:cy4root-l}, \eqref{eq:cy4count-cross} gives a total of~$O(b)$.
+
+For~$\|z\|\le c$ write the mixed difference as~$\Delta_z f_w(T+y)-\Delta_z f_w(T)$. In the untranslated term we may drop~\eqref{eq:cy5largebranch}. A nonzero derivative requires~$|\max T|\le w+c$, so we leave this term, with the radial order and upper band restriction, to the local estimate.
+
+\subsubsection{Removing very large components at the root}
+
+For the translated term let~$j$ be the first maximizer at~$T+y+t'z$ where the ramp derivative is nonzero. Then~$\max(T+y+t'z)\in[0,w]$. Set~$R=10\log(e/b)$. In a band~$r<\|z\|\le2r$ with~$h\le r\le c$, a contribution with~$|y_j|>R$ requires
+\begin{equation*}
+ T+y\le(w+2r)\ind,\qquad |T_j+y_j|\le w+2r,\qquad |y_j|>R\,.
+\end{equation*}
+Given the background, the~$\nu$-mass of such~$y$ subject to~\eqref{eq:cy5largebranch} is at most
+\begin{equation}\label{eq:cy5largestrip}
+ C\frac{w+2r}{R}
+ \left(1+\ind_{\{T\le e_0D\}}Q(T)\right)\,.
+\end{equation}
+Indeed write~$y=sa$, $1\le s\le2$, as in Section~\ref{sec:cy4root-s}. At the first face with~$T_k>e_0D_k$ we need~$|a_k|\ge e_0/4$. Otherwise~$\|z\|\le c$ and~\eqref{eq:cy5largebranch} force~$|a_k|\ge5cU_k$ for some~$k$. This bounds the mass of the base points~$a$ by the factor in parentheses up to a constant. Split the faces with~$|a_l|>R/2$ by sign. On the family containing~$j$, the maximum of~$T_l+sa_l$ lies in~$[-w-2r,w+2r]$ and moves monotonically at speed at least~$R/2$. It spends at most~$4(w+2r)/R$ units of time there. Taking the union of the two sign families gives~\eqref{eq:cy5largestrip} with no dependence on~$z$ within the band.
+
+As a function of~$t'$ the maximum is convex, so the ramp first increases and then decreases, allowing constant pieces. Its integrated absolute derivative over any selected part is at most~$C(1\wedge r/w)$. The row mass of~$z$ is at most~$Cb/r$. Thus by~\eqref{eq:cy4count-cross} the band contributes at most
+\begin{equation*}
+ C(b/r)(1\wedge r/w)(w+2r)/R\lesssim b/R\,.
+\end{equation*}
+The~$O(\log(e/b))$ bands contribute~$O(b)$ in all. Henceforth retain~$|y_j|\le R$.
+
+\subsubsection{The inserted point and the radial root}
+
+Fix~$y$ and apply~\eqref{eq:cy4count-neg} with the offsets shifted by~$y$. Every shifted score is at most~$w+c$ and the score at~$j$ has modulus at most~$w+c$. Select the largest observed component in modulus there. As in Section~\ref{sec:cy4short}, split its ratio to the denominator into levels~$(\eta/2,\eta]$. Sum over the observations attaining this component, expanding by source. Mecke's identity for Poisson points and empty-row domination after deleting a row allow us to combine their intensities before radial averaging. Write the selected point as~$(s/s')v$, where~$s$ is the original radial parameter and~$s'$ the nearby averaging parameter in~$[1,2]$. From now on~$T$ excludes this point. The shift~$y$ enters only the scores.
+
+For each sign take~$\mathcal F=\{l:\pm v_l/s'\ge\eta/4\}$, omitting empty families, and set~$a_l=\eta s'/(4|v_l|)$. At a retained root put~$r=\max_l\{T_l+y_l+(s/s')v_l+t'z_l\}\in[0,w]$ and~$x=T-r\ind$. On the family containing~$j$, the products~$a_l v_l/s'$ all equal~$\pm\eta/4$. Subtracting~$r$ from each score and multiplying by~$a_l$ gives
+\begin{equation}\label{eq:cy5largeroot}
+ T+y+(s/s')v+t'z\le r\ind,\qquad
+ m(x+y+t'z)=a_j(x_j+y_j+t'z_j)=\mp s\eta/4\,.
+\end{equation}
+In particular~$|m(x+y+t'z)|\le1$. Write~$T^+=T+v$ and include~$v$ in~$D^+,V^+$ as in Section~\ref{sec:cy4plus}. Keeping the same~$j$, we have
+\begin{align}
+ &T^++y\le e_1 D^+,\qquad
+ \exists k:\quad |y_k|\ge c_1\big(D_k^+\vee(-T_k^+-y_k)_+\big),\notag\\
+ &|T_j^++y_j|\le e_1 D_j^+,\qquad
+ |v_j|\ge\eta D_j^+/4,\qquad V_j^+\le4\eta D_j^+,\qquad
+ a_j D_j^+\le4\,.\label{eq:cy5largeMY}
+\end{align}
+Write~$D(s),U(s)$ for the scales with the original point. Restrict the average to~$|s'-s|\le\epsilon'$ with fixed~$0<\epsilon'\le e_0/8$. Moving from~$s$ to~$s'$ changes the score, denominator and largest component on face~$l$ by at most~$\epsilon'D_l(s)$, and at~$j$ by at most~$\epsilon'\eta D_j(s)$. The score bounds follow from~$(w+c+\epsilon')/(1-\epsilon')\le e_1$ and the component bounds from~$\eta D_j(s)/2<V_j(s)\le\eta D_j(s)$. Also~$|v_j|\le D_j^+$ gives~$a_jD_j^+\ge\eta/4$.
+
+If~$T_k+(s/s')v_k>e_0D_k(s)$, then~\eqref{eq:cy5largeroot} forces~$y_k$ to cancel at least~$e_0D_k(s)/2$, and the negative part after translation is at most~$|y_k|$. If no such face exists, \eqref{eq:cy5largebranch} gives~$|y_k|\ge10cU_k(s)$ for some~$k$. The scale multiplying~$c_1$ in~\eqref{eq:cy5largeMY} is bounded in these cases by~$(1+\epsilon')D_k(s)+|y_k|$ and~$(1+\epsilon')U_k(s)+|y_k|$, respectively. Thus one fixed~$c_1>0$ suffices.
+
+Let~$\mathcal P_y$ require~\eqref{eq:cy5largeMY} for some~$j$, omitting the last inequality. The two witnesses~$j,k$ can differ. This event uses no~$z$. For background~$X$ its mass in~$v$ is the integral~$R(X,y)=\int\ind_{\mathcal P_y}\,\nu(dv)$ of Section~\ref{sec:cy5joint}, with~$e=e_1$ and the witness constant~$c_1$. Both points enter the scores, and only~$v$ enters the square sums. Since~$e_1<a/8$ and the Poisson lower bound holds above~$R_2\le H^{-0.033}$, apply~\eqref{eq:cy5joint-neg} at order one with~$\varepsilon=1/4$, $\zeta=0.033$, and~\eqref{eq:cy5joint-rough} at order two. This gives
+\begin{align}
+ \E\iint \ind_{\mathcal P_y}\,\nu(dy)\nu(dv)
+ &\le C_N\eta^N(1-t)^{-1/4},\label{eq:cy5largep1}\\
+ \E\int\left(\int\ind_{\mathcal P_y}\,\nu(dv)\right)^2\nu(dy)
+ &\le C\eta^{-C}\,.\label{eq:cy5largep2}
+\end{align}
+For~$\eta>8R_2$ the first estimate uses~\eqref{eq:cy4palm-main} after restoring~$v$, still with~$y$ outside the square sum. For~$\eta\le8R_2$ the proof of~\eqref{eq:cy5joint-neg} uses a fixed shift~$y$.
+
+Of the two joint estimates, only~\eqref{eq:cy5largep1} gives arbitrary positive powers of~$\eta$. We suppress its integrable factor~$(1-t)^{-1/4}$, used at most once per term. The radial substitution leaves~$a_j|z_j|$ with outside factor~$C/\eta$ and measure~$ds'\,dt'\,dr/w$. The bounds are uniform in these variables.
+
+For~$a_jz_j\le0$, convexity along~$z$ gives~$a_j|z_j|\le|z_{j_m(x+y)}|$ for~$t'>0$. Fix the background and~$y,v$ before integrating~$z$ on~$\|z\|\le c$. By~\eqref{eq:cy5fixed}, \eqref{eq:cy5errors} and~$\log(en)\lesssim\log(ed)\lesssim H$ from~\eqref{eq:cy5param},
+\begin{equation*}
+ \sup_i r_i\lesssim \log(en)/n+\sum_i\int e_i\,d\xi_i\lesssim b+I_1\,.
+\end{equation*}
+Sum the~$y$ measures using~$\sum_i\xi_i\le\nu$ and apply~\eqref{eq:cy5largep1}. The result is at most~$C_N\eta^N(I_1+b)$. For~$0<a_jz_j\le b$ the inner integral is at most~$bp_i\le b$, giving~$C_N\eta^N b$.
+
+\subsubsection{Exceptions controlled by fixed coordinates}
+
+If~$|y_j|\le\delta_1D_j^+$ and~$T^+\le e_*D^+$, then~\eqref{eq:cy5largeMY} and~$e_1+\delta_1<e_*$ give
+\begin{equation*}
+ \mathcal M_0,\quad |T_j^+|\le e_*D_j^+,\quad
+ a_jD_j^+\le4,\quad a_j|y_j|\le4\delta_1,\quad a_j|z_j|\le c\,.
+\end{equation*}
+These terms go to Section~\ref{sec:cy5local}, where the displacement bounds are needed only at~$j$. Of the remaining terms consider the exceptions
+\begin{equation*}
+ \{|y_j|\le\delta_1D_j^+,\ T^+\not\le e_*D^+\},
+ \qquad \{m(x)>2\}\,.
+\end{equation*}
+Each forces~$|y_l|\ge c_2>0$ on a face fixed before integrating either input. In the first case take the first violating face of~$T^+$. By~\eqref{eq:cy5largeMY}, $|y_l|\ge(e_*-e_1)D_l^+$. In the second take~$l=j_m(x)$ and use~\eqref{eq:cy5largeroot} to get~$a_l|y_l|\ge m(x)-1-c$.
+
+If~$|y_l|>2|W_{i,l}(y)|$, then~$e_i(y)\ge c_2/2$. We may now fix~$y$ and integrate in the opposite order. With offsets shifted by~$y$, \eqref{eq:cy4plus-main} bounds~$\E\int\ind_{\mathcal P_y}\,\nu(dv)$ by~$C_N\eta^N$, since the witness gives~$G_{\eta/4}(v)$ and~$W^+\ge1/(4\eta)$. Indeed a moment of order above~$N+1$ absorbs the loss~$1/\eta$. Using~$a_j|z_j|\le c$, $p_i\le1$ and~\eqref{eq:cy5errors} gives a contribution of at most~$C_N\eta^N I_1$.
+
+On~$|W_{i,l}(y)|\ge c_2/2$ we bound the joint mass in the background, $v$ and the active inputs~$y$. For~$b>H^{-0.05}$ fix the background and~$v$, use the proxy tail at~$l$, then integrate over~$\|v\|\ge\eta/4$. By~\eqref{eq:cy5ell} and~\eqref{eq:cy5largeA} the mass is at most
+\begin{equation*}
+ C\ell'\#\mathcal A/(n\eta)\lesssim H^{-0.479}\log(ed)/\eta\,.
+\end{equation*}
+
+For~$b\le H^{-0.05}$ and~$\max T\le1/4$ only the first exception is possible. At the root face~$j$ in~\eqref{eq:cy5largeMY} we have~$|T_j+v_j|\le(e_1+\delta_1)D_j^+<e_*D_j^+$, so~$j$ differs from the violating face~$l$. Since~$U_j\le D_j^++|v_j|$ and~$|v_j|\ge\eta D_j^+/4$, we get~$|v_j|\gtrsim\eta U_j$. The~$v$ mass is at most~$CQ(T)/\eta$. Integrating~$y$ first at the fixed face~$l$ gives~$C\#\mathcal A/n$. Thus~\eqref{eq:cy4count-cross} bounds the joint mass by~$C H^{-0.03}/\eta$.
+
+Still taking~$b\le H^{-0.05}$, suppose~$\max T>1/4$. Fix the first maximizing face~$k$ of~$T$ before choosing~$v$. By~\eqref{eq:cy5largeroot}, either~$|v_k|>1/32$ or~$|y_k|>1/32$. In the former case use the~$y$ tail at~$l$ and the~$v$ tail at~$k$ to obtain~$CH^{-0.03}$.
+
+On~$|y_k|>1/32$, failure of~$|W_{i,k}(y)|>1/64$ gives~$e_i(y)>1/64$. The fixed-$y$ estimate gives~$C_N\eta^N I_1$, with~$I_1\le H^{-0.05}\log(ed)$. The indicator of~$|W_{i,k}(y)|>1/64$ uses no~$v$. Apply Cauchy--Schwarz to it and~$R(X,y)$ in the background and the labeled~$y$ measure. For the second moment we may sum the~$y$ measures and dominate by~$\nu(dy)$. By~\eqref{eq:cy5largeA} and~\eqref{eq:cy5largep2} the bound is
+\begin{equation*}
+ (CH^{-0.03})^{1/2}(C\eta^{-C})^{1/2}\,.
+\end{equation*}
+The second moment thus gives a saving of~$H^{-0.015}$ with a loss in~$\eta$. For a coarse bound~$CH^{-0.015}\eta^{-C}$ take the geometric mean with~\eqref{eq:cy5largep1} at order~$2N+C$. This leaves~$H^{-0.0075}\eta^N$ up to the integrable time factor. The other coarse bounds give at least this saving. The resulting mass is at most~$C_N\eta^N H^{-c_3}$ with~$c_3=0.007$. For the slope integral we can first bound~$\int_{\|z\|\le c}\|z\|\,d\xi_i$ by~$Cb\log(e/b)$. Since~$\log(e/b)\lesssim\log(ed)$, both exceptions together contribute at most~$C_N\eta^N(I_1+b)$.
+
+\subsubsection{Two inputs at the same face}
+
+We are left with
+\begin{equation*}
+ m(x)\le2,\qquad \delta_1D_j^+<|y_j|\le R,\qquad a_jz_j>b,\qquad 0<z_j\le c<\delta_1/2\,.
+\end{equation*}
+If~$|y_j|>2|W_{i,j}(y)|$, use the fixed-$y$ estimate since~$e_i(y)>\delta_1/2$. If~$z_j>2|W_{i,j}(z)|$, integrate~$a_jz_j\le2e_i(z)$ first, take the row supremum and use~\eqref{eq:cy5largep1}. Each bound is~$C_N\eta^N I_1$.
+
+For the remaining pairs take a dyadic band~$s\le|y_j|/z_j<2s$, $s\ge1$. By~\eqref{eq:cy5largeroot} and the bounds on~$a_jD_j^+$,
+\begin{equation*}
+ g_j(x)\le3+a_j |y_j|+a_jz_j,\qquad
+ a_j |y_j|\ge\delta_1\eta/4,\qquad a_jz_j\ge\delta_1\eta/(8s)\,.
+\end{equation*}
+Round~$C_{\delta_1}s/\eta$ up to a dyadic~$S$, large enough that~$Sa_jz_j\ge1$ and~$g_j(x)\le4Sa_jz_j$. For fixed background and~$v$ put~$D(v)=\#\{l:|v_l|\ge\eta/4\}$ and
+\begin{equation*}
+ Y_i=\int \ind_{\mathcal P_y}\,\xi_i(dy),\qquad
+ Z_i=\int \ind_{\{\exists l\in\mathcal F:\ S a_l z_l\ge1,\ g_l(x)\le4S a_l z_l\}}\,\xi_i(dz)\,.
+\end{equation*}
+For~$a_jz_j>r'>0$ the two necessary sets give the product bound~$Y_iZ_i$. The same pairs have proxy moduli exceeding~$sr'/2$ and~$r'/2$ on the same face among the~$D(v)$ choices. The face can depend on both inputs. Multiply the two tails on each fixed face under~$\xi_i\otimes\xi_i$ and sum over these faces. Integrating the lesser of the two bounds on the pair mass gives
+\begin{equation*}
+ \int_0^\infty\min\{Y_iZ_i,CD(v)/(n^2s(r')^2)\}\,dr'
+ \lesssim \frac{\sqrt{D(v)Y_iZ_i}}{n\sqrt s}\,.
+\end{equation*}
+
+Apply Cauchy--Schwarz jointly over rows, background and~$\nu(dv)$. By~\eqref{eq:cy5largep1} at order~$2N+2$,
+\begin{equation*}
+ \int\E\sum_{i\in\mathcal A}Y_i\,\nu(dv)\le C_N\eta^{2N+2}
+\end{equation*}
+up to the time factor. For the other factor fix~$v$ before applying~\eqref{eq:cy5largeJ}, which is the count without a boundary event. Then use~$\int D(v)\,\nu(dv)\lesssim d/\eta$ from the coordinate tails to obtain
+\begin{equation*}
+ \int D(v)\E\sum_{i\in\mathcal A}Z_i\,\nu(dv)
+ \lesssim S\int D(v)\,\nu(dv)
+ \lesssim \frac{ds}{\eta^2}\,.
+\end{equation*}
+Taking square roots cancels~$\sqrt s$ and leaves~$C_N\eta^N\sqrt d/n$ per band, with time factor~$(1-t)^{-1/8}\le(1-t)^{-1/4}$. Since~$|y_j|/z_j\le R/b$, there are~$O(1+\log(1/b))$ bands. Sum over them and over~$\eta$ with the factor~$C/\eta$ and~$N>1$. Integration using~$\int_0^1(1-t)^{-1/4}\,dt=4/3$ proves~\eqref{eq:cy5largecost}.
+
+\subsection{Overlap at the radial root}\label{sec:cy5local}
+
+On the upper band we still have the pairs outside~\eqref{eq:cy5largebranch} and the two local terms left in Section~\ref{sec:cy5large}. On the lower band we need the full mixed difference. Write~$y',z'$ for the outputs, equal to~$y,z$ on the upper band.
+
+\subsubsection{Ordering and averaging at the actual root}
+
+On the lower band pass to the full background by empty-row domination. Given its output scores~$S$, the marked inputs still have measure~$t\rho_i\otimes\rho_i$. By symmetry restrict to~$r_S(y')\ge r_S(z')$ as in Section~\ref{sec:cy5freeze} at a cost of at most two, including equality. Keep this order test as an indicator. Along the line from~$S+u$ in direction~$z'$, $u=0,y'$, a contribution at~$t'\in[0,1]$ requires
+\begin{equation*}
+ 0\le\max(S+u+t'z')\le w,\qquad |\max S|\le w+2R_2\,.
+\end{equation*}
+The maximizing face~$j$ is within~$4R_2<H^{-0.012}$ of the maximum of~$S$. Hence~$j\in J_{\rm near}(S)$ and~$r_S(y')\ge |z'_j|$. On the upper band the radial order gives~$\|y\|\ge|z'_j|$.
+
+To use the lower band ordering after removing an observed point, let~$S^{\rm raw}$ be the original scores and~$a_{\rm all}$ the offsets plus the sum of the original points above~$R_*$. For every fixed~$D>0$, outside an event of probability~$O_D(H^{-D})$,
+\begin{equation*}
+ \|S-S^{\rm raw}\|+\|S^{\rm raw}-a_{\rm all}\|\le H^{-0.009}\,.
+\end{equation*}
+Indeed the sum~$Y$ of the norms of the removed parts has mean~$O(I_1)$ and increments bounded by~$R_2$. The row and Poisson exponential bounds with~$e^x-1\le(e-1)x$ for~$0\le x\le1$ give~$\log\E e^{Y/R_2}\lesssim I_1/R_2$, where~$I_1\le b\log(ed)=o(H^{-0.009})$. The probability of~$Y>H^{-0.009}/2$ is therefore at most~$\exp(-cH^{0.024})$. The original sum below~$R_*$ is centered by symmetry of the aggregate intensity. Its marginal variances are at most~$CR_*$, the Poisson jumps are bounded by~$R_*$ and each centered row by~$2R_*$. Bernstein's inequality gives
+\begin{equation*}
+ \PP\{\|S^{\rm raw}-a_{\rm all}\|>H^{-0.009}/2\}
+ \le 8d\exp(-cH^{-0.018}/R_*)=8de^{-cH^{0.004}}\,.
+\end{equation*}
+
+At a contributing root these error bounds give~$S^{\rm raw}\le eD_{\rm raw}$ and~$|S^{\rm raw}_j|\le eD_{{\rm raw},j}$ for fixed small~$e>0$. Thus~$j\in J_e$ for the raw scores. The original points have full intensity, so we take~$b_0=0$. For the given~$D$ fix~$q\ge1$ with~$q>500D$. By~\eqref{eq:cy4count-neg} and Markov's inequality applied to~$\max_{l\in J_e}D_{{\rm raw},l}/V_l$, the probability that some~$j\in J_e$ has~$V_j/D_{{\rm raw},j}\le H^{-0.002}$ is at most~$C_q^q H^{-0.002q}=O_D(H^{-D})$. Before substitution each line has ramp variation at most two and the pair mass is at most~$n$, so these exceptions contribute~$O_D(nH^{-D})$. An observed radius above~$H^6/2$ contributes at most~$CnH^{-5}=O(b)$ by the intensity tail, since~$nH^{-5}/b\lesssim H^{-2}L^2$ by~\eqref{eq:cy5param}.
+
+The point attaining~$V_j$ has radius above~$H^{-0.002}>R_*$. It therefore belongs to the unmodified Poisson process. Removing it subtracts the same vector from~$S$ and~$a_{\rm all}$, leaving~$\|T-a\|\le H^{-0.009}$ in the notation of Section~\ref{sec:cy5freeze}.
+
+Apply Mecke's identity to this process before the radial substitution. The remaining configuration has the original background law. With that configuration fixed, for a nonnegative integrand~$G$ in the removed point we have
+\[
+ \int_{\|q\|>R_*}G(q)\,\nu(dq)
+ =\frac{1}{\int_1^2 s\,ds}
+   \int_1^2\int\ind_{\{\|s\theta\|>R_*\}}G(s\theta)\,\nu(d\theta)\,ds\,.
+\]
+Here~$\theta$ ranges over the full space off zero. We use homogeneity with the cutoff inside the integral. On the retained set~$H^{-0.002}<\|s\theta\|\le H^6/2$, so~$R_*<\|s'\theta\|\le H^6$ for every~$s'\in[1,2]$ and large~$H$.
+
+On the upper band use Sections~\ref{sec:cy4root-i} and~\ref{sec:cy4short} for the small displacements. For the untranslated term from Section~\ref{sec:cy5large}, $\|z\|\le c$ suffices since~$u=0$. For its translated term retain the event and the bounds at~$j$ obtained there.
+
+Split by~$\eta/2<V_j/D_{{\rm raw},j}\le\eta$ and write the selected point as~$s\theta=(s/s')v$, $s,s'\in[1,2]$. Write~$T$ for the output scores of the background excluding this point, so~$S=T+(s/s')v$. For a fixed base~$v/s'$ and sign take~$\mathcal F=\{l:\pm v_l/s'\ge\eta/4\}$ and put
+\begin{equation*}
+ a_l=\frac{\eta s'}{4|v_l|},\qquad x=T-r\ind,\qquad
+ m(x)=\max_{l\in\mathcal F}a_l x_l\,.
+\end{equation*}
+Keep the two input labels, the base~$v/s'$, the choice of~$u$ and~$t'$ fixed. Over~$l\in\mathcal F$ the maximum of~$T_l+(s/s')v_l+u_l+t'z'_l$ is strictly monotone in~$s$. All slopes have the same sign and modulus at least~$\eta/4$. Change variables from~$s$ to this maximum~$r$. The order test on the lower band becomes
+\[
+ \ind_{\{r_{S(s(r))}(y')\ge r_{S(s(r))}(z')\}},\qquad
+ S(s)=T+(s/s')v\,.
+\]
+Only the maximum is differentiated. The near-maximizing set may change along the ray.
+
+Retain a root only if the first maximizer~$j$ over all faces belongs to~$\mathcal F$ and the selected point passes the component test there. Then~$r=\max(S+u+t'z')\in[0,w]$. Subtracting~$r$ and multiplying by~$a_l$ makes the radial term constant across the family, so~$j$ also maximizes~$m(x+u+t'z')$. At almost every root~$|ds/dr|=s'/|v_j|=4a_j/\eta$. Breakpoints form a null set, and tied pieces have the same slope wherever the maximum is differentiable.
+
+As in Section~\ref{sec:cy4root-i}, average over~$s'\in[1,2]$ with~$|s'-s|\le\epsilon'$ for sufficiently small fixed~$\epsilon'>0$. This interval has length at least~$\epsilon'$ even at an endpoint. Substitution of~$v=s'\theta$ in the homogeneous measure gives~$s'\nu(dv)$ with~$s'\le2$. The event~$\mathcal M_0$ holds for the original points with~$v$ inserted, before shifting by~$-r\ind$. On the lower band~$v$ stays above~$R_*$ and~$\eta/5\le\|v\|\le H^6$, giving~\eqref{eq:cy5freezepar}. On the upper band use the deletion bound of Section~\ref{sec:cy4root}. For the translated terms from Section~\ref{sec:cy5large} use the joint integral obtained there without averaging again.
+
+For fixed~$s',r,t'$ it remains to integrate on~$\mathcal M_0$ against~$\mathfrak I$, retaining the root restrictions in
+\begin{equation}\label{eq:cy5locint}
+ \sum_{i\in\mathcal A}\iint a_j|z'_j|\,\xi_i(dy)\xi_i(dz)\,.
+\end{equation}
+Here and below use~$\rho_i$ in place of~$\xi_i$ on the lower band. Keep the order indicator on the lower band and~$\|y\|\ge\|z\|$, $\|y\|>R_2$ on the upper band. The background and~$v,s'$ fix the enlarged event and the coefficients. The root and~$j$ can depend on both inputs. We have~$a_j|z'_j|\le1$ and, for~$u=y'$, $a_j|y'_j|\le1$.
+
+On the lower band the large points and~$v,s'$ fix~$J,\mathcal H$ before either input is drawn. By Section~\ref{sec:cy5freeze}, $j\in J_{\rm near}(S)\subset J$, so
+\begin{equation}\label{eq:cy5hit}
+ \max_{l\in J}|y_l|\ge r_S(y')\ge |z'_j|\,.
+\end{equation}
+On failure of~\eqref{eq:cy5H} fix~$v,s'$ first and bound~\eqref{eq:cy5locint} by~$n$. The admissible~$v$ have mass at most~$CH/\eta$. The result is at most~$C_DnH^{1-D}/\eta=O_N(\eta^N b)$ for~$D>5+0.002(N+1)$, since~$n\lesssim H^2\log(ed)$ and~$\eta\ge H^{-0.002}$. In this estimate the factor~$n$ comes from the entire pair mass, before any restriction on the winner.
+
+\subsubsection{Grouping slopes and integrating fixed coordinates}
+
+On the lower band group the slopes by~$\beta/2<a_l\le\beta$ for dyadic~$\beta\le1$. The winner still wins within its group. Divide the group's affine functions by~$\beta$ and again denote the slopes by~$a_l$, now in~$(1/2,1]$. Both root bounds persist since~$|y'_j|,|z'_j|\le R_2$. This leaves a factor~$\beta$ outside~\eqref{eq:cy5locint}, with~$\sum_\beta\beta=2$. On the upper band keep~$0<a_l\le1$. In either case the intercepts at~$T$ are~$-a_l r$.
+
+Write~$j_0=j_m(x)$ and~$j_u=j_m(x+u)$. If~$a_jz'_j\le0$, convexity and the root bound give~$a_j|z'_j|\le1\wedge|z'_{j_u}|$ for~$t'>0$. Since~$j_u$ may depend on~$y$, fix~$y$ before integrating~$z$ by~\eqref{eq:cy5fixed}. The remaining input has mass at most~$p_i$.
+
+For positive slopes put~$Z_j=a_jz'_j$, $Y_j=(a_ju_j)_+$ and~$g_j=m(x)-a_jx_j$. Compare the values at~$j$ and~$j_0$ at the actual root to get
+\begin{equation}\label{eq:cy5det}
+ g_j\le a_j(u_j+t'z'_j)-a_{j_0}(u_{j_0}+t'z'_{j_0})
+ \le Y_j+Z_j+|u_{j_0}|+|z'_{j_0}|\,.
+\end{equation}
+The face~$j_0$ uses neither input. If either of the last two terms reaches~$Z_j$, its minimum with one bounds~$Z_j$ and we set this pair aside. Together with the negative slopes these terms contribute at most~$C_N\eta^N\sum_i p_i r_i\lesssim_N\eta^N I_1$ by~\eqref{eq:cy5fixed} and~\eqref{eq:cy5mask}. This leaves
+\begin{equation*}
+ \begin{array}{lll}
+ \mathrm{(i)}&Y_j\le Z_j,&g_j\le4Z_j,\\
+ \mathrm{(ii)}&Y_j>Z_j,&g_j\le4Y_j,\quad u=y'\,.
+ \end{array}
+\end{equation*}
+For~$Z_j<h_0$ bound it by~$A_m(x,z')\wedge h_0$ in (i) and~$A_m(x,y')\wedge h_0$ in (ii). Integrating the other input gives~$p_i$, so the first weight in~\eqref{eq:cy5weight} gives~$C_N\eta^N(b+I_1)$. Henceforth~$Z_j\ge h_0$.
+
+\subsubsection{At least one component above the upper threshold}
+
+We include pairs with~$\max(Y_j,Z_j)=h_1$. In (i) with~$Z_j\ge h_1$ fix~$z$ and take
+\begin{equation*}
+ A=\max\{a_l z'_l:g_l\le4a_l z'_l,\ a_l z'_l\ge h_1\}\,.
+\end{equation*}
+The root face gives~$Z_j\le A$. To integrate~$y$ first we need~$\|y\|\ge A$ for the whole maximum. On the upper band this follows from~$\|y\|\ge\|z\|$. On the lower band consider any face in the normalized group with~$0<a_l z'_l$ and~$g_l\le4a_l z'_l$. At every retained root in this group,
+\begin{equation*}
+ a_l(S_l-r)=a_lx_l-m(x+u+t'z')
+ \ge -g_l-2R_2\ge-6R_2\,.
+\end{equation*}
+The equality uses the common value of~$a_l(s/s')v_l$. The first inequality uses~$|m(x+u+t'z')-m(x)|\le2R_2$. Thus~$S_l\ge r-12R_2$ while~$\max S\le r+2R_2$. Since~$14R_2<H^{-0.012}$, every such face belongs to~$J_{\rm near}(S)$, so the order test at~$s(r)$ gives
+\begin{equation*}
+ \|y\|\ge r_S(y')\ge r_S(z')\ge A\,.
+\end{equation*}
+Thus integrating~$y$ costs at most~$A\,\xi_i\{\|y\|\ge A\}\lesssim b$ on~$E_{1,h_1}(x,z')$. For~$A<h$ use~$p_i\le\pi b/h$. For~$A\ge h$ use~\eqref{eq:cy5tails}, since the sum of the row measures has no radial atoms above~$h$. Now~\eqref{eq:cy5eligmask} with~$\delta_0=1$ gives~$C_N\eta^N b$. This argument also allows another threshold and restriction to~$J$ if the winner qualifies.
+
+In (ii) with~$Y_j\ge h_1$, first remove the pairs for which~$|y'_j|>2|W_{i,j}(y)|$ or~$|z'_j|>2|W_{i,j}(z)|$. Then~$Z_j$ is bounded by twice the corresponding error~$e_i$. Integrating the other input at mass at most one and using~\eqref{eq:cy5errors} and~\eqref{eq:cy5mask} gives~$C_N\eta^N I_1$ for all these pairs together.
+
+Split the remaining pairs into dyadic bands~$k\le Y_j/Z_j<2k$, $k\ge1$. Since~$Y_j\le1$ and~$Z_j\ge h_0$, their number is~$O(1+\log(1/b))$. Indeed for~$b\le H^{-0.05}$ we have~$\log H\le20\log(1/b)$, and otherwise~$h_0\ge b$.
+
+Fix~$X,v,s',r,t'$, the sign family and any lower band slope group. For~$\delta_0=1$ let~$P_i,Q_i$ be the row masses of~$E_{1,h_1}(x,y')$ and~$E_{2k,h_1}(x,z')$. For each retained pair the winning face~$j$ at the root passes both candidate tests since~$g_j\le4Y_j$ and~$2kZ_j>Y_j\ge h_1$. In bounding the mass by~$P_iQ_i$ we allow the tests to have different witnesses.
+
+The left side of~\eqref{eq:cy5pair} retains all restrictions in~\eqref{eq:cy5locint}, including the order test at~$s(r)$ on the lower band and~$\|y\|\ge\|z\|$, $\|y\|>R_2$ on the upper band. We keep only the remaining pairs in (ii) with~$Y_j\ge h_1$, $Z_j\ge h_0$ and~$k\le Y_j/Z_j<2k$. At the actual root both proxy tests must hold on the winning face~$j$. The additional condition~$Z_j>r'>0$ gives~$Y_j\ge kZ_j>kr'$. Since~$a_j\le1$, the two proxy moduli exceed~$kr'/2$ and~$r'/2$ on this same face. The winner may depend on both inputs. Multiply the tails for each fixed face under the original product measure, then take the union over faces. Thus~\eqref{eq:cy5errors} gives
+\begin{equation}\label{eq:cy5pair}
+\begin{aligned}
+ \iint_{\{Z_j>r'\}}\xi_i(dy)\xi_i(dz)
+ &\le P_iQ_i\wedge\sum_l
+ \xi_i\{|W_{i,l}|>kr'/2\}\,\xi_i\{|W_{i,l}|>r'/2\}\\
+ &\le\min\left\{P_iQ_i,\frac{Cd}{n^2k(r')^2}\right\}\,.
+\end{aligned}
+\end{equation}
+The second bound costs one factor of~$d$. Taking a separate union for each input would cost~$d^2$. Integrating the smaller bound in~$r'$ gives~$2\sqrt{CdP_iQ_i}/(n\sqrt k)$ by splitting at the crossing point when~$P_iQ_i>0$. For zero product the integral vanishes. Apply Cauchy--Schwarz with counting measure on the rows times~$\ind_{\mathcal M_0}\,d\PP(X)\nu(dv)$. The result is bounded by
+\begin{align}
+ &\frac{C\sqrt d}{n\sqrt k}
+ \left(\mathfrak I\left[\ind_{\mathcal M_0}\sum_{i\in\mathcal A}P_i\right]\right)^{1/2}
+ \left(\mathfrak I\left[\ind_{\mathcal M_0}\sum_{i\in\mathcal A}Q_i\right]\right)^{1/2}
+ \ \le\ C_N\eta^N\frac{\sqrt d}{n}\,.\label{eq:cy5overlap}
+\end{align}
+At~$\tau=h_1$ the counts~$J_0(1),J_0(2k)$ in~\eqref{eq:cy5eligmask} are bounded by~$C_N\eta^N,C_N\eta^Nk$. Their square roots cancel~$1/\sqrt k$.
+
+\subsubsection{Both components below the upper threshold}\label{sec:cy5below}
+
+The range~$h_0\le Z_j\le\max(Y_j,Z_j)<h_1$ occurs only for~$b\le H^{-0.05}$. Round~$h_1/h_0=H^{0.0008}$ up to a dyadic~$s_0$. Both cases imply~$E_{s_0,h_0}(x,z')$ since~$g_j\le4h_1\le4s_0 Z_j$. On the upper band the restriction~$\|y\|>R_2$ gives~$y$ mass at most~$Cb/R_2\lesssim H^{-0.017}$. On the lower band, when~\eqref{eq:cy5H} holds, \eqref{eq:cy5hit} gives mass at most~$p_i(J)\le H^{-0.003}$ for~$i\notin\mathcal H$ since~$|z'_j|\ge h_0$. Integrating~$y$ first and applying~\eqref{eq:cy5eligmask} at~$h_0$ gives
+\begin{equation*}
+ C_N\eta^N h_1 H^{-0.003}s_0 H^{0.0004}
+ \lesssim_N \eta^N bH^{-0.0012}\,.
+\end{equation*}
+
+For~$i\in\mathcal H$ on the lower band, $E^J_{s_1}$ requires~$a_lz'_l\ge h_0$ regardless of~$s_1$. In (i) fix~$z$, restrict the maximum~$A$ to~$J$ and replace~$h_1$ by~$h_0$. The face~$j$ qualifies. As above, every candidate satisfies~$a_l(S_l-r)\ge-6R_2$ at the retained root and hence lies in~$J_{\rm near}(S)$. Thus~$Z_j\le A\le r_S(z')\le r_S(y')\le\|y\|$. The~$y$ integral is at most~$A\,\rho_i\{\|y\|\ge A\}\lesssim b$ by~\eqref{eq:cy5tails} and~$p_i\le\pi b/h$. Apply~\eqref{eq:cy5JH} to~$E^J_1(x,z')$ to obtain~$C_N\eta^N b$.
+
+In (ii) keep the lower band root and order tests for~$i\in\mathcal H$ and~$h_0\le Z_j<Y_j<h_1$. Split by~$k\le Y_j/Z_j<2k$, so~$2k\le2H^{0.0008}\le H^{0.0015}$. Both modified outputs pass the proxy tests at the winning face~$j\in J$ by construction. For~$Z_j>r'>0$ use the two bounds of~\eqref{eq:cy5pair} under~$\rho_i\otimes\rho_i$. First multiply the masses of~$E^J_1(x,y')$ and~$E^J_{2k}(x,z')$. For the other bound multiply the proxy tails on each fixed face before summing over faces. In~\eqref{eq:cy5overlap} sum over~$\mathcal H$ with~$\mathfrak I_*$ of Section~\ref{sec:cy5freeze}. The set~$\mathcal H$ is fixed before integrating either input. Two applications of~\eqref{eq:cy5JH} give~$C_N\eta^N\sqrt d/n$ per band.
+
+\subsubsection{Returning to the original sum}
+
+After summing the outside slope factors, the joint integral of~\eqref{eq:cy5locint} at each~$\eta$ is bounded by
+\begin{equation*}
+ C_N\eta^N\left[I_1+b+\frac{\sqrt d}n(1+\log(1/b))\right]\,.
+\end{equation*}
+Multiply by~$C/\eta$, integrate in~$s',t'$ and against~$dr/w$, and sum with~$N>1$. Include~\eqref{eq:cy5largecost} and the inactive rows of Section~\ref{sec:cy5weight}. Integrating~\eqref{eq:cy5path} bounds the change of the ramp expectation on each stage by~$CF$, uniformly in the offsets. Coupling the finite varying intensities and the finitely many rows gives continuity at~$t=1$.
+
+An initial rectangle distance~$\rho$ to~$Z'$ bounds the initial ramp error by averaging rectangles. The original thresholds give an upper bound and moving them inward by~$w$ gives a lower bound as in Section~\ref{sec:cy5huge}. Theorem~\ref{th:ac} bounds both stable strips by~$Cw$. If the inner rectangle is empty, some interval has length at most~$2w$ and its marginal density suffices, including for a singleton. For infinite endpoints intersect with increasing boxes and use continuity from below for both laws. The final distance is at most~$\rho+CF+Cw$.
+
+Take~$w=F$ and start at~$Z'$. If present, the lower band requires a switch to modified outputs and back. By~\eqref{eq:ir-transfer} as applied in Section~\ref{sec:cy5low}, each switch multiplies the current bound by at most a fixed constant and adds~$O(I_1)$. At most three stages and two switches give~\eqref{eq:cy5target}. The reduction in Section~\ref{sec:cy5low} now applies~\eqref{eq:cy4trans-main} at~$h$ to the projected reference sum, removes the common term and recovers~$S_n$ uniformly over rectangles. This proves~\eqref{eq:cy5low} and completes Lemma~\ref{thm:cy5low}.
+
+\subsection{The logarithm for small excess spectral mass}\label{sec:cyfinal}
+For small excess mass the radial tails of the active rows shorten the logarithm. Use the same sufficiently large~$C_b=C_b(p,s,B_0)$ as in Sections~\ref{sec:cylarge} and~\ref{sec:cy4transfer}. Put~$b=C_bH/n$, $L=\log(ed)$ and~$E=I_1+B$. We truncate at~$h=b\vee\{I_1\log(e+H)/L\}$ and test increments at~$h_c=b+I_1$.
+
+\begin{lemma}[Small excess spectral mass]\label{lem:cauchy-small-excess}
+Fix~$\alpha=1$, $p>1$, $0<s\le1$ and a sufficiently large~$B_0$. After the choice of~$C_b$ there are positive constants~$H_0,\varepsilon_0,C$ depending only on~$p,s,B_0$ with the following property. For integers~$n,d\ge2$ and~$(\lambda,H,K)$ satisfying~\eqref{eq:parameters}, assume that~$1<\lambda<2$, $L>10^{-3}\log(en)$, $H\ge H_0$, $E\le\varepsilon_0$ and
+\begin{equation}\label{eq:cyfinal-small}
+ d<H^2,\qquad 0<\delta<\sqrt b,\qquad u<1,\qquad I_1\le bL\,.
+\end{equation}
+Then
+\begin{equation}\label{eq:excess-few}
+ \D(n,d,\lambda,H,K)\le C\left\{I_1+b+\frac{\sqrt d}{n}\,[1+\log_+(\delta/b)]\right\}\,.
+\end{equation}
+\end{lemma}
+
+In~\eqref{eq:cyfinal-small}, $u$ is the scalar in~\eqref{eq:mainQ} with~$\delta=\lambda-1$ and~$\kappa=(H/n)\wedge\delta$. Small~$E$ implies~$H<n$, since~$H\ge n$ and~$H\le B_0d$ would give~$B\gtrsim1$. Thus~$H/B_0\le d<H^2$ gives~$L\asymp\log(e+H)$ and~$B\asymp H/n\asymp b$. By~\eqref{eq:maincent} and~\eqref{eq:cyfinal-small},
+\begin{equation*}
+ \lambda L/n\le I_1^2\le b^2 L^2,\qquad
+ n\lesssim H^2 L,\qquad b\gtrsim 1/(HL),\qquad h\asymp h_c\,.
+\end{equation*}
+This gives~\eqref{eq:cy5param}. Since~$\lambda<2$, the identity projection satisfies~\eqref{eq:cy5ell} with~$\ell'=1+\nu\{\|z\|>1\}\lesssim1$ throughout this range.
+
+Take the new ramp width
+\begin{equation*}
+ F=I_1+b+\frac{\sqrt d}{n}\,[1+\log_+(\delta/b)]\asymp I_1+B_1\,.
+\end{equation*}
+Indeed~$u<1$, $\sqrt d/n\le H/n$ and~$|\log_+(\delta/b)-\log_+(\delta/B)|\le|\log(B/b)|$ in~\eqref{eq:maincy}. By~$\D\le1$ assume~$F$ small. We prove~\eqref{eq:cy5target} afresh at this width with~$P$ the identity and~$c=0$. Both parts of~$T_P(h)$ use~$h$, so~\eqref{eq:cy4trans-main} requires no extra hypothesis~\eqref{eq:cy4trans-e}. Only the increment tests use~$h_c$.
+
+\subsubsection{Total tail mass in the active rows}
+
+Take~$\xi_i=\nu_i|_{\{\|z\|>h\}}$ as in Section~\ref{sec:cy5low}, with~$q_i(r)=\xi_i\{\|z\|>r\}$, $p_i=q_i(h)$ and~$\epsilon=0.00005$. The active rows are
+\begin{equation*}
+ \mathcal A=\left\{i:\sup_{h\le r\le n^8}r q_i(r)\ge bH^{-\epsilon}\right\}\,.
+\end{equation*}
+The bounds~\eqref{eq:cy5tails} and~\eqref{eq:cy5errors} hold, in particular~$\sum_i\int e_i\,d\xi_i\lesssim I_1$.
+
+Use original outputs. First take~$\beta_i(t)=t\xi_i$ on~$\mathcal A$ and zero elsewhere. Then keep the active rows at~$\xi_i$ and take~$\beta_i(t)=t\xi_i$ on the rest. Poisson points supply the remaining intensity with fixed compensation. Each varying row starts empty, giving~$t\xi_i^{\otimes2}$ in~\eqref{eq:cy5path}.
+
+The second stage contributes~$O(I_1+b)$ by the last stage of Section~\ref{sec:cy5weight}. Indeed the original scores satisfy~\eqref{eq:cy4shell} with full intensity as in Section~\ref{sec:cy4short}. For inactive rows the second weight in~\eqref{eq:cy5weight} uses~$b'=bH^{-\epsilon}$ and~\eqref{eq:cy5tails}--\eqref{eq:cy5errors}. Here~$b'\log(e/h)\lesssim b$. Restricting only the derivative inputs to radii at most~$n^8$ loses~$O(n^{-8})$.
+
+For the first stage put~$N_a=\#\mathcal A$. We claim
+\begin{equation}\label{eq:cyfinal-active}
+ N_a\lesssim H^\epsilon \delta\log(ed)/b,\qquad
+ \sum_{i\in\mathcal A}q_i(r)\lesssim\frac{\delta}{r\vee h}\quad(r>0)\,.
+\end{equation}
+For~$r\ge h\ge b$ the directional tails in~\eqref{eq:cylarge-q} are unchanged by restriction to~$\|z\|>h$. With~$C_0=2$ the~$G_0$ tail of each row is at most~$C/(nr)<bH^{-\epsilon}/(8r)$. Without assuming attainment, in each active row choose~$r$ with~$rq_i(r)\ge bH^{-\epsilon}/2$ and round down to~$r'$ on the grid~$h,2h,\ldots$. Since~$r<2r'$,
+\begin{equation*}
+ q_{i,D_0}(r')\ge q_i(r)-q_{i,G_0}(r')\ge bH^{-\epsilon}/(8r'),
+ \qquad \sum_i q_{i,D_0}(r')\lesssim\delta/r'\,.
+\end{equation*}
+Thus each of the~$O(\log(en))=O(L)$ grid points accounts for at most~$CH^\epsilon\delta/b$ rows. For the second bound add~$CN_a/(nr)$ to the total~$D_0$ tail at any~$r\ge h$, using~$N_a/n\lesssim\delta H^{-1+\epsilon}L\lesssim\delta$. Below~$h$ use~$q_i(r)=q_i(h)$.
+
+If~$N_a=0$ the derivative vanishes on the first stage. Otherwise~$\delta<\sqrt b$, $h_c\ge b$ and~$b\gtrsim1/(HL)$ give
+\begin{equation}\label{eq:cyfinal-number}
+ \frac{N_a}{nh_c}\lesssim H^{-1+\epsilon}L\frac{\delta}{b}
+ \lesssim H^{-1+\epsilon} b^{-1/2}L
+ \lesssim H^{-0.45}\,.
+\end{equation}
+
+\subsubsection{A single threshold for the candidate estimates}
+
+For the first stage set~$h_0=h_1=h_c$ in the arguments of Sections~\ref{sec:cy5elig} and~\ref{sec:cy5weight}. Using~\eqref{eq:cyfinal-number}, we prove for~$s\ge1$ and fixed~$\delta_0>0$ that
+\begin{align}
+ &\mathfrak I\left[\ind_{\mathcal M_k}
+    \sum_{i\in\mathcal A}\int \ind_{E_{s,h_c}(T,z)}\,\xi_i(dz)\right]
+ \lesssim_{N,\delta_0}(k+1)^2\eta^N s,\label{eq:cyfinal-eligible}\\
+ &\mathfrak I\left[\ind_{\mathcal M_0}
+    \sum_{i\in\mathcal A}\int p_i(A_m(T,z)\wedge h_c)\,\xi_i(dz)\right]
+ \lesssim_N\eta^N h_c\,.\label{eq:cyfinal-weight}
+\end{align}
+The families, slopes and intercepts may depend on~$v$ and deterministic parameters, independently of the background.
+
+In the proof of~\eqref{eq:cy5eligmask} restrict only the additional sources to~$\mathcal A$. For~$q=32sz$ the divided image and the full receiving intensity on locations satisfy
+\begin{equation*}
+ \frac1{32s}\sum_{i\in\mathcal A}\xi_i\{z:32sz\in dq\}
+ \le\nu(dq)=\left(\nu-\sum_l\beta_l(t)\right)(dq)+\sum_l\beta_l(t)(dq)\,.
+\end{equation*}
+Mark with the density of the left side relative to~$\nu$. Given the location, draw the additional label independently of the receiving label. Retention is automatic for the original outputs. Discarding~$e_i(z)>\delta_0 h_c/(64s)$ contributes at most~$C_{\delta_0}sI_1/h_c\lesssim_{\delta_0}s$ times the current event mass.
+
+Among the marked points passing this error test let~$N_j$ count those with~$|q_j|\ge\delta_0 h_c$. Their source proxies have modulus at least~$\delta_0 h_c/(64s)$ on that face. Thus~\eqref{eq:cy5errors} bounds the mean by~$C_{\delta_0}N_a/(nh_c)$ after division by~$32s$. By~\eqref{eq:cyfinal-number},
+\begin{equation*}
+ \log\E e^{(\log H)N_j/5}\lesssim_{\delta_0} H^{-0.45}(H^{1/5}-1),
+ \qquad \|\max_{j\le2d}N_j\|_2\lesssim_{\delta_0}1\,.
+\end{equation*}
+Indeed the union bound gives~$\PP(\max_jN_j>x)\lesssim_{\delta_0}H^{2-x/5}$. Integrate this tail above~$x=20$. The counts omit the witness test, so their additional labels use no~$v$ in~\eqref{eq:cy5mask}.
+
+With~$u$ the old value, zero for a Poisson insertion, exclude~$|q_l|\vee|u_l|>\eta\epsilon_k U_l^+$ on any face~$l$ at a total of~$C_N(k+1)^2s\eta^N$ by~\eqref{eq:cy5mask}. The remaining changes take~$\mathcal M_k$ into~$\mathcal M_{k+1}$. If~$a_j u_j\le16s a_j z_j$ at the witness, the maximum rises by at least~$12s a_j z_j$. At the new first maximizer either the incoming or the outgoing component has modulus at least~$\delta_0 h_c$.
+
+Only active rows have nonzero~$\gamma_l=t\xi_l$. As in Section~\ref{sec:cy5elig}, fix the new face before integrating the old row against~$\operatorname{Ber}(\gamma_l)$. By~\eqref{eq:cy5errors} the old-value term and the left side of~\eqref{eq:cy5eligold} are at most
+\begin{equation*}
+ C_{\delta_0}\left[\frac{N_a}{nh_c}+\frac{I_1}{h_c}\right]\lesssim_{\delta_0}1\,.
+\end{equation*}
+If~$a_j u_j>16s a_j z_j$, delete~$u$. By Section~\ref{sec:cy5elig}, either~$|u_{j_m(T-u)}|\ge\delta_0 h_c$ or~$E_{1,h_c}(T-u,u)$ holds. With~$32s$ outside, the receiving mass is at most~$p_l$. Empty-row domination and~$p_l\le\pi$ give for the left side of~\eqref{eq:cyfinal-eligible}
+\begin{equation*}
+ J_k(s)\le C_{N,\delta_0}(k+1)^2s\eta^N+C\pi sJ_{k+1}(1)\,.
+\end{equation*}
+For fixed parameters~\eqref{eq:cy5mask} and~$\sum_i p_i<\infty$ give uniform finiteness in~$k$. At~$s=1$ we have~$C\pi<1/2$, hence
+\begin{equation*}
+ J_k(1)\lesssim_{N,\delta_0}\eta^N\sum_{l\ge0}(C\pi)^l(k+l+1)^2
+ \lesssim_{N,\delta_0}\eta^N(k+1)^2\,.
+\end{equation*}
+Substitute this bound for~$J_{k+1}(1)$ at general~$s$ to get~\eqref{eq:cyfinal-eligible}.
+
+For~\eqref{eq:cyfinal-weight} take~$\psi_p(r)=p(r\wedge h_c)$. With dilation~$32$, the cap~$h_c$ bounds the weight on excluded changes. Apply~\eqref{eq:cy5fixed}, \eqref{eq:cy5errors} and~\eqref{eq:cy5mask} to the old values and errors as in Section~\ref{sec:cy5weight}. The inequality~$p_l\psi_{p_i}(r)\le\pi\psi_{p_l}(r)$ keeps the recursion coefficient at~$C\pi$.
+
+Let~$Y_j$ sum~$\psi_{p_i}(32|W_{i,j}|)$ over marked points. Omit the witness test and draw the additional labels without using~$v$. Each summand is at most~$h_c$ and
+\begin{equation*}
+ \E Y_j\lesssim\frac{\log(en)}{n}\sum_{i\in\mathcal A}p_i
+ \lesssim h_c H^{-0.45}\log(en)\,.
+\end{equation*}
+Taking~$s_0=(\log H)/(5h_c)$ gives
+\begin{equation*}
+ \log\E e^{s_0Y_j}\le s_0 H^{1/5}\E Y_j\lesssim1,\qquad
+ \|\max_jY_j\|_2\lesssim h_c\,.
+\end{equation*}
+Indeed~$H^{-0.25}\log H\log(en)$ is bounded and~$\log(ed)/s_0\lesssim h_c$. Apply~\eqref{eq:cy5mask} and iterate with~$C\pi<1/2$ to obtain~\eqref{eq:cyfinal-weight}. The cap and the finite input mass again give uniform finiteness.
+
+\subsubsection{Summing the ratio bands}
+
+On the first stage, where only the active rows vary, use empty-row domination and order~$\|y\|\ge\|z\|$. First suppose~$\|y\|>c$ with~$c$ as in Section~\ref{sec:cy4root}. If~$\|z\|>c$, the bounded ramp, the individual row tail and~\eqref{eq:cyfinal-active} give~$O(b\delta)$. Otherwise fix both inputs and absorb~$u=0,y$ into the offsets. By~\eqref{eq:cy4shell} with~$F+\|z\|<4c$,
+\begin{equation*}
+ \E|\Delta_z f_F(T+u)|
+ \lesssim(1\wedge\|z\|/F)(F+\|z\|)\lesssim\|z\|\,.
+\end{equation*}
+Integrating~$p_i\wedge(\pi b/r)$ up to~$c$ gives~$\int_{\|z\|\le c}\|z\|\,d\xi_i\lesssim b\log(e/b)$. Thus summing the active~$y$ tails gives~$O(\delta b\log(e/b))=O(b)$ by~$\delta<\sqrt b$.
+
+For~$\|z\|\le\|y\|\le c$ a nonzero ramp derivative requires all scores before displacement to be at most~$F+2c$ and the score at~$j$ to have modulus at most~$F+2c$. Apply Section~\ref{sec:cy4root-i} with original outputs. Now~$T$ excludes the selected observation. As in Section~\ref{sec:cy5local}, retain~$a_j|z_j|$ in~\eqref{eq:cy5locint} at the root where~$j$ maximizes~$m(x+u+t'z)$, $x=T-r\ind$, $u=0,y$, $0\le t'\le1$ and~$0\le r\le F$. Use intercepts~$-a_l r$ on~$T$ and unshifted scores for~$\mathcal M_0$.
+
+The negative slopes and fixed-coordinate terms in the decomposition at~\eqref{eq:cy5det} contribute at most~$C_N\eta^N I_1$ by~\eqref{eq:cy5fixed} and~\eqref{eq:cy5mask}. For~$Z_j=a_jz_j>0$ put~$Y_j=(a_ju_j)_+$. In (i) we have~$Y_j\le Z_j$ and~$g_j\le4Z_j$. In (ii) we have~$Y_j>Z_j$, hence~$u=y$ and~$g_j\le4Y_j$.
+
+If~$Z_j<h_c$, bound it by~$A_m(x,z)\wedge h_c$ in (i) and~$A_m(x,y)\wedge h_c$ in (ii). The other input gives~$p_i$, so~\eqref{eq:cyfinal-weight} yields~$C_N\eta^N h_c$.
+
+In (i) with~$Z_j\ge h_c$ take
+\begin{equation*}
+ A=\max\{a_lz_l:g_l\le4a_lz_l,\ a_lz_l\ge h_c\}\,.
+\end{equation*}
+Since~$Z_j\le A\le\|z\|\le\|y\|$, the~$y$ integral is bounded by~$A\,\xi_i\{\|y\|\ge A\}\lesssim b$, using~$p_i\le\pi b/h$ if~$A<h$. Apply~\eqref{eq:cyfinal-eligible} on~$E_{1,h_c}(x,z)$ to obtain~$C_N\eta^N b$.
+
+In (ii) it remains to treat~$Y_j>Z_j\ge h_c$. If either component at~$j$ exceeds twice its proxy modulus, bound~$Z_j$ by twice the corresponding error. Before splitting into bands, integrate the other input at mass~$p_i\le1$ and use~\eqref{eq:cy5errors} and~\eqref{eq:cy5mask} to obtain~$C_N\eta^N I_1$.
+
+For the remaining pairs in a dyadic band~$k\le Y_j/Z_j<2k$ we have
+\begin{equation*}
+ g_j\le4Y_j<8kZ_j,\qquad \|y\|\ge Y_j\ge kZ_j\ge kh_c\,.
+\end{equation*}
+Fix~$X,v,s',r,t'$ and the sign family as in~\eqref{eq:cy5pair}. With~$\delta_0=1$ the necessary sets for the two inputs have masses
+\begin{equation*}
+ P_i=\xi_i\{y:E_{1,h_c}(x,y),\ \|y\|\ge kh_c\},
+ \qquad Q_i=\xi_i\{z:E_{2k,h_c}(x,z)\}\,.
+\end{equation*}
+The radius restriction gives a second bound for~$P_i$ alone. By~\eqref{eq:cyfinal-active} the active tail is at most~$C\delta/(kh_c\vee h)\le C\delta/(kh_c)$, even for~$kh_c<h$, since there are no radial atoms above~$h$. Use the event mass in~\eqref{eq:cy5mask}. Alternatively use~$J_0(1)$ in~\eqref{eq:cyfinal-eligible}. For~$Q_i$ use~$J_0(2k)$ in~\eqref{eq:cyfinal-eligible}. Thus
+\begin{equation*}
+ \mathfrak I\left[\ind_{\mathcal M_0}\sum_{i\in\mathcal A}P_i\right]
+ \lesssim_N\eta^N\min\{1,\delta/(kh_c)\},\qquad
+ \mathfrak I\left[\ind_{\mathcal M_0}\sum_{i\in\mathcal A}Q_i\right]
+ \lesssim_N\eta^N k\,.
+\end{equation*}
+
+As in~\eqref{eq:cy5pair}, retain the root restrictions for the remaining pairs in (ii) with~$\|z\|\le\|y\|\le c$, $Y_j>Z_j\ge h_c$ and~$k\le Y_j/Z_j<2k$. Both proxy tests must hold on the winning face~$j$. For~$Z_j>r'>0$ the mass of these pairs is at most~$P_iQ_i$. Since~$Y_j\ge kZ_j>kr'$, these pairs also lie in the union over faces~$l$ of the events~$\{|W_{i,l}(y)|>kr'/2,\ |W_{i,l}(z)|>r'/2\}$. For each fixed~$l$ multiply the tails in~\eqref{eq:cy5errors} under~$\xi_i\otimes\xi_i$ before taking the union bound. The winning face can still vary with the inputs. Integrating the smaller bound and applying Cauchy--Schwarz as in~\eqref{eq:cy5overlap} gives at most
+\begin{align*}
+ &\mathfrak I\left[\ind_{\mathcal M_0}\sum_{i\in\mathcal A}
+  \int_0^\infty \min\left\{P_iQ_i,\frac{Cd}{n^2k(r')^2}\right\}dr'\right]\\
+ &\qquad\lesssim\frac{\sqrt d}{n\sqrt k}
+ \mathfrak I\left[\ind_{\mathcal M_0}\sum_{i\in\mathcal A}\sqrt{P_i Q_i}\right]
+ \lesssim_N \eta^N\frac{\sqrt d}{n}\min\{1,\sqrt{\delta/(kh_c)}\}\,.
+\end{align*}
+
+If~$\delta<h_c$ the sum is geometric from the first term. Otherwise exactly~$1+\lfloor\log_2(\delta/h_c)\rfloor$ terms equal one, just one when~$\delta=h_c$. The remaining terms have ratio~$2^{-1/2}$, so
+\begin{equation*}
+ \sum_{k=1,2,4,\ldots}\min\{1,\sqrt{\delta/(kh_c)}\}
+ \le C[1+\log_+(\delta/h_c)]\le C[1+\log_+(\delta/b)]\,.
+\end{equation*}
+The local bound is~$C_N\eta^N F$. Multiply by~$C/\eta$, sum over dyadic~$\eta$ with~$N>1$, average in~$s',t'$ and against~$dr/F$, and integrate in time. Including large displacements and inactive rows gives a ramp error~$O(F)$ uniformly in the offsets, starting from~$Z$. The two threshold comparisons of Section~\ref{sec:cy5local} and Theorem~\ref{th:ac} give~\eqref{eq:cy5target} at width~$F$.
+
+With~$P$ the identity, common coefficient~$c=0$, $c_0=10^{-3}$ and~$A_0=10$, apply~\eqref{eq:cy4trans-main} directly to~$S_n$. Since~$E\lesssim F$,
+\begin{equation*}
+ \dist(S_n,Z)\lesssim E+\dist(T_P(h),Z)\lesssim F\,.
+\end{equation*}
+Taking the supremum over admissible pairs proves~\eqref{eq:excess-few} and completes Lemma~\ref{lem:cauchy-small-excess}. Since~$F\asymp I_1+B_1$, this gives the remaining bound in Section~\ref{sec:closing}.
+

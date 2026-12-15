@@ -1,0 +1,492 @@
+\section{Boundary counts for mixtures of points and rows}\label{sec:part-15}
+
+To study a boundary crossing we vary the radius of an observed point on a maximizing face. The face depends on the configuration, so summing a marginal tail bound over all possible faces could cost a factor of order~$d$. Instead we enlarge the selected points. The new maximizing face identifies a group of points that we can recover at bounded cost. Repeating this argument gives the counts needed for the radial integral in Section~\ref{sec:cy4root}, even for growing spectral mass.
+
+\subsection{Counting points near the maximizing faces}\label{sec:cy4count}
+Let~$\nu$ be the symmetric homogeneous Cauchy measure in the original or projected coordinates, possibly with an independent common Cauchy component. Allow repeated and reflected coordinates, with~$d'\le4d$ faces. For fixed~$c_1,C_1>0$ assume
+\begin{equation*}
+ c_1/r\le\nu\{w:w_j>r\}\le C_1/r\qquad(r>0)\,.
+\end{equation*}
+Form~$\mathcal X$ from a finite (possibly empty) family of independent~$\operatorname{Ber}(\rho_i)$ rows and an independent Poisson process of intensity~$\rho_P$, which may have infinite mass near zero. Row~$i$ has nonzero part~$\rho_i$ and is empty with probability~$1-p_i$. Assume
+\begin{equation}\label{eq:cy4count-ass}
+ p_i=\rho_i(\R^{d'})\le\pi<1,\qquad
+ \omega=\rho_P+\sum_i\rho_i\le\nu,\qquad
+ \omega|_{\{\|w\|>b_0\}}=\nu|_{\{\|w\|>b_0\}},\qquad 0\le b_0\le1/4 .
+\end{equation}
+In projected coordinates, check the marginal bounds on the projected measure including any common component. Constants in the counting estimates may depend on~$c_1,C_1$ and on a fixed upper bound for~$\pi$ strictly below one. With rows~$t\nu_i|_{\{\|w\|>b\}}$ we take~$b_0=0$ for the full intensity and~$b_0=b$ if it is completed only above~$b$. The square sums below are finite almost surely. There are finitely many rows and finitely many Poisson jumps above one, and the expected sum of squared smaller Poisson jumps is finite by~$\rho_P\le\nu$. We use a fixed order to break ties between faces.
+
+For fixed offsets~$x$ and a floor~$u_0\ge1$ write
+\begin{equation*}
+ T_j=x_j+\sum_{w\in\mathcal X}w_j,\quad
+ A_j^2=\sum_{w\in\mathcal X}w_j^2,\quad D_j=u_0\vee A_j,\quad
+ U_j=D_j\vee(-T_j)_+\,.
+\end{equation*}
+In~$T_j$ sum all row values directly, as well as the Poisson jumps of norm greater than one. For the small Poisson jumps use the almost sure and~$L^2$ limit of~$\int_{2^{-m}<\|w\|\le1}w_j\,[N_P(dw)-\rho_P(dw)]$ as~$m\to\infty$, where~$N_P$ counts the Poisson points. This martingale is bounded in~$L^2$ since~$\rho_P\le\nu$. The intensity~$\rho_P$ need not be symmetric. Keep the compensator fixed under finite insertions, deletions and replacements. When applying these bounds at a fixed time along a path with prescribed compensation, absorb any finite deterministic difference into~$x$. Count points with multiplicity. On~$\mathsf E_e=\{T\le eD\}$, where~$0\le e\le1/4$ and inequalities are coordinatewise, put
+\begin{equation*}
+ \widehat N_\eta=\#\{w\in\mathcal X:\exists j,\ |w_j|\ge\eta U_j\}\,,\qquad
+ P_\eta=\max_j\#\{w\in\mathcal X:|w_j|\ge\eta U_j\}
+ \qquad(0<\eta\le1)\,,
+\end{equation*}
+and set both counts to zero elsewhere. Thus~$\widehat N_\eta$ counts each qualifying observation once, and~$P_\eta$ is the largest count on any single face. Each observation enters both~$T$ and~$D$. The candidate in~$Q=\nu\{w:\exists j,\ |w_j|\ge U_j\}$ leaves~$U$ unchanged. For each fixed~$q\ge1$ we will prove
+\begin{align}
+ \left\|\ind_{\mathsf E_e}
+   \nu\{w:\max_j |w_j|/U_j\ge1\}\right\|_{L^q}&\le C_q ,
+ \label{eq:cy4count-cross}\\
+ \|\widehat N_\eta\|_{L^q}+\|P_\eta\|_{L^q}&\le C_q/\eta .
+ \label{eq:cy4count-real}
+\end{align}
+For~$C_2\ge0$ and~$0<\gamma\le1$ the conditions below give~$U_j\le(1+C_2)|w_j|/\gamma$, so by homogeneity and~\eqref{eq:cy4count-cross},
+\begin{equation*}
+ \left\|\ind_{\mathsf E_e}\nu\{w:\exists j,\ |w_j|\ge\gamma D_j,\ T_j+C_2|w_j|\ge0\}\right\|_{L^q}
+ \lesssim_q(1+C_2)/\gamma\,.
+\end{equation*}
+Write~$J_e=\{j:T_j\ge-eD_j\}$ on~$\mathsf E_e$ and~$J_e=\varnothing$ otherwise. On these faces~$U_j=D_j$, so the number~$N_\eta$ of points with~$|w_j|\ge\eta D_j$ for some~$j\in J_e$ is at most~$\widehat N_\eta$.
+
+\subsubsection{Replacing rows and recovering the original points}
+Fix an integer~$m\ge1$ and an independent copy~$X$ of~$\mathcal X$. We use two configurations because only observations enter their own normalizing factors. For additional candidates integrate~$v_1,\ldots,v_m$ against~$\nu^{\otimes m}$ with~$Y=X$. For ordered distinct observations use~$Y=X+\sum_h\delta_{v_h}$. Indeed for nonnegative~$f$ of the unlabeled configuration and selected values,
+\begin{equation*}
+ \E\sum_{v_1,\ldots,v_m\in\mathcal X}^{\ne} f(\mathcal X,v_1,\ldots,v_m)
+ \le (1-\pi)^{-m}\int\E f\left(X+\sum_h\delta_{v_h},v_1,\ldots,v_m\right)\,d\omega^{\otimes m}\,.
+\end{equation*}
+For the allocation of distinct locations to sources under a reduced Palm distribution, compare Beraha, Camerlenghi and Ghilotti~\cite[Theorem~2]{BCG}.
+Their formula holds almost everywhere for the factorial moment measure.
+Off zero the independent components here are simple, with factorial moment densities relative to the corresponding powers of~$\omega$.
+We work directly with ordered tuples of distinct observations, allowing their locations to agree.
+Expand by source with distinct selected rows and iterate the Mecke identity~\eqref{eq:acmecke} for the Poisson points in the given order. Deleting a given set~$I$ of rows gives the law of~$X$ conditional on their simultaneous emptiness. Dropping this indicator leaves the factor~$\prod_{i\in I}(1-p_i)^{-1}\le(1-\pi)^{-m}$. Only now do we drop the distinctness restriction on row indices.
+
+On~$\mathsf E_e(Y)$ require witnesses~$j(h)$ with~$|v_{h,j(h)}|\ge\eta U_{j(h)}(Y)$, taking~$\eta=1$ for additional candidates. Consider first common or separated witnesses,
+\begin{equation*}
+ j(1)=\cdots=j(m)\,,\qquad\text{or}\qquad
+ |v_{l,j(h)}|<\eta U_{j(h)}(Y)/(100m)\quad(l\ne h)\,.
+\end{equation*}
+For each tuple choose one such assignment in a fixed order, so a tuple with several witnesses is counted only once. Dominate~$\omega$ by~$\nu$ for observations. Set~$K=128m/\eta$ and take~$q_h=\pm Kv_h$ positive at its witness. Split by signs, keeping the witness restrictions under substitution. For either fixed sign the image of~$\nu$ is~$K\nu$ by symmetry and homogeneity. Summing over signs costs at most~$2K$ per point.
+
+Since~$\|q_h\|\ge128m$, split~$\nu$ there as~$\rho_P+\sum_i\rho_i$ by~\eqref{eq:cy4count-ass}. Each Poisson image forms a singleton. Group images assigned to the same receiving row~$i$. Keep the first as representative and retain one integration against~$\rho_i$ for each discarded image. To change a group, insert its representative in the Poisson process or replace its row value~$z_i$ in~$X$ (zero if empty). For observations also remove from~$Y$ all originals~$v_h$ in this group, including those with discarded images. If two observations form one row group, both leave~$Y$ even if their locations coincide. Only the first image replaces~$z_i$ in~$X$, and the second is integrated separately. Additional candidates have no originals to remove.
+
+Change any nonempty collection of groups. The resulting configuration~$Y'$ satisfies
+\begin{equation}\label{eq:cy4count-win}
+ \max_j T_j(Y')/D_j(Y')\ge 3/4 .
+\end{equation}
+We need~\eqref{eq:cy4count-win} for every nonempty subset because the maximizing face can change as we undo the groups. To prove it, put~$U=U_j(Y)$ at a changed representative's witness~$j$. Initially~$T_j(Y)\ge-U$. Each of at most~$2m$ removed entries has modulus at most~$D_j(Y)\le U$. Removing entries cannot increase the square sum. Let~$V$ be the sum of the retained positive components at a common witness, or the chosen component alone in the separated case. Then~$V\ge128mU$. In the latter case the other new components have total modulus at most~$K\eta U/100\le V/100$. Thus
+\begin{equation*}
+ \frac{T_j(Y')}{D_j(Y')}\ge\frac{0.99V-(2m+1)U}{U+1.01V}\ge3/4\,.
+\end{equation*}
+After changing every group we have only insertions and replacements in~$X$. Fix the partition into groups, their types and the signs. Use ordered Mecke insertion for the Poisson representatives. For a row group the measure~$\rho_i$ of the representative is exactly the nonzero part of the law of row~$i$. Thus we can first integrate over a full configuration with its receiving sources, summing over assignments of row groups to distinct occupied rows and of Poisson groups to distinct Poisson observations.
+
+For each assigned row~$i$ the remaining factors are~$\operatorname{Ber}(\rho_i)(dz_i)$ for the old value and one~$\rho_i(dq_l)$ per discarded image. Keep the original restrictions as indicators in this integral. We sum over possible next groups to undo, bounding each integral at a face determined by the current configuration.
+
+Fix the terminal configuration with its sources. For each group already undone, fix its assignment and, for a row group, its old value and discarded images. These data determine the current configuration~$Y'$. Before assigning any remaining group, take the first maximizer~$j$ of~$T_j(Y')/D_j(Y')$ and put~$D'=D_j(Y')$. As long as some groups remain, at least one remaining representative, old value or original observation must satisfy, respectively,
+\begin{equation*}
+ |q_{h,j}|\ge D'/(16m)\,,\qquad |z_{i,j}|\ge D'/(16m)\,,\qquad |v_{l,j}|\ge D'/(16m)\,.
+\end{equation*}
+Otherwise restoring the remaining groups would give
+\begin{equation*}
+ D_j(Y)\le(1+2/16)D'\,,\qquad T_j(Y')\le[e(1+2/16)+3/16]D'<3D'/4\,,
+\end{equation*}
+contrary to~\eqref{eq:cy4count-win}. Indeed restoration adds at most~$2m$ old values and observations to the square sum and changes at most~$3m$ terms in the score, counting the removed representatives.
+
+A large representative has at most~$(16m)^2$ possible positions by the current square sum. A large original observation with retained image is covered by this case since its image is larger. For a large old value or an original observation with discarded image, integrate at the already fixed face~$j$ and sum over eligible rows. Since~$D'\ge1$, the marginal tails give
+\begin{equation*}
+ \sum_i\rho_i\{|z_j|\ge1/(16m)\}\le C_m\,,\qquad
+ \sum_i\rho_i\{|q_j|\ge K/(16m)\}\le C_m\,.
+\end{equation*}
+The old value zero never meets this threshold. Each other factor in the group has mass at most one. Induct on the number of groups left to undo. With none left, the remaining indicator is at most one. Otherwise every admissible completion has an eligible next group, so summing over all eligible choices can only increase the integral. Undo the chosen group, recovering any original observations by dividing the images by their signed multipliers. Recompute the first maximizing face before the next step. No sum over witness faces is needed. Each step costs at most~$C_m$ uniformly in the history. Allowing all groupings, types, signs and at most~$m!$ orders bounds each restricted integral by~$C_mK^m$.
+
+\subsubsection{Interactions between witnesses}
+In~$Q^m$ take first witnesses. If~$v_l$ violates separation at~$j(h)$, fix~$X$ and the other candidates. Then~$j(h)$ is fixed and~$U_{j(h)}\ge1$, so~$v_l$ has mass at most~$C_m$ by the marginal tail. Adding the separated integral gives
+\begin{equation*}
+ \E[\ind_{\mathsf E_e}Q^m]\le C_m\big(1+\E[\ind_{\mathsf E_e}Q^{m-1}]\big)\,,
+\end{equation*}
+which proves~\eqref{eq:cy4count-cross} by induction.
+
+All ordered distinct observations on a face attaining~$P_\eta$ have a common witness. Count each tuple once even if several faces qualify. With~$(a)_m=a(a-1)\cdots(a-m+1)$ this gives
+\begin{equation*}
+ \E(P_\eta)_m\le C_m\eta^{-m}\,,\qquad \|P_\eta\|_{L^m}\le C_m/\eta\,,
+\end{equation*}
+where the second bound uses the factorial moments through order~$m$.
+
+For~$\widehat N_\eta^m$ fix the configuration, take first witnesses and choose an interfering point last. Its required face is the witness of one of the other positions, giving at most~$C_m\widehat N_\eta^{m-1}P_{\eta/(100m)}$ interfering tuples, including repetitions. The separated bound and H\"older give
+\begin{equation*}
+ \E\widehat N_\eta^m\le C_m\left(\eta^{-m}+\eta^{-1}\|\widehat N_\eta\|_{L^m}^{m-1}\right)\,.
+\end{equation*}
+The square sums give~$\widehat N_\eta\le d'\eta^{-2}$, so~$x=\eta\|\widehat N_\eta\|_{L^m}$ is finite. Now~$x^m\le C_m(1+x^{m-1})$ gives~$x\lesssim_m1$, proving~\eqref{eq:cy4count-real}. Round noninteger moment orders up.
+
+\subsubsection{Inverse moments of the largest active component}
+Take~$u_0=1$, $0\le e\le\min(1/16,c_1/128)$ and sufficiently small~$\pi,I_1$. Assume the row measures admit marks~$W$ with
+\begin{equation}\label{eq:cy4count-proxy}
+ \rho_i\{|W_j|>r\}\le C/(nr),\qquad
+ \sum_i\rho_i\{\|w-W\|>r\}\le CK_n r^{-p}\quad(r>Ca).
+\end{equation}
+Use the joint measures before normalization. For projected rows form the mark of~\eqref{eq:cent-proxy} after projection. A zero mark leaves the point in the count. Restriction and thinning preserve these bounds by~\eqref{eq:cent-proxy} and~\eqref{eq:cent-tail}. In the norm tail use~$\|w-W\|\le2\|Y_i-V_i\|$ at the original threshold~$r/2$, increasing~$C$ in~$r>Ca$ accordingly. Verify marginal lower bounds and~\eqref{eq:cy4count-ass} separately.
+
+The difficulty in bounding the inverse of the largest active component is the possibility that the whole square sum is small on a randomly chosen face. We first show that for~$0<r\le1/2$ and~$4r\ge b_0$,
+\begin{equation}\label{eq:cy4count-small}
+ \PP\{\exists j\in J_e:A_j\le r\}\le C\exp(-c/r).
+\end{equation}
+Let~$n_j=\#\{w:w_j>4r\}$ and compute~$D_j^-$ by omitting these points from the square sum. Cap every positive component at~$2r$ in the score
+\begin{equation*}
+ C_j=T_j-\sum_{w\in\mathcal X}(w_j-2r)_+-eD_j^-\,.
+\end{equation*}
+On~$\mathsf E_e$ we have~$D_j-D_j^-\le\sum_{w_j>4r}w_j$, so
+\begin{equation*}
+ C_j\le\sum_{w_j>4r}\big[2r-(1-e)w_j\big]\le-rn_j\,.
+\end{equation*}
+If~$j\in J_e$ and~$A_j\le r$, the cap removes nothing and~$C_j\ge-2e$. Thus on the event in~\eqref{eq:cy4count-small} the first maximizer~$i$ of~$C$ satisfies~$n_i\le2e/r$. We estimate this lower tail together with the event that~$i$ wins, so the sum over faces will cost only the sum of their winning probabilities.
+
+Fix a face~$i$ before determining the winner. Put~$B_i=\{w:w_i>4r\}$ and~$p_{li}=\rho_l(B_i)$. Reveal only the Poisson points and the nonzero row values outside~$B_i$.
+
+Each undecided row~$l\in\mathcal I_i$ is either empty or in~$B_i$, with original masses~$1-p_l$ and~$p_{li}$. Its conditional probability of contributing to~$n_i$ is therefore~$p_{li}/(1-p_l+p_{li})$. The rows remain independent, and the independent Poisson count on~$B_i$ has its original law. Thus the conditional mean of~$n_i$ is
+\begin{equation*}
+ m_i=\rho_P(B_i)+\sum_{l\in\mathcal I_i}\frac{p_{li}}{1-p_l+p_{li}}
+ \ge \frac{c_1}{4r}-\sum_{l\notin\mathcal I_i}p_{li}\,,
+\end{equation*}
+since~$\omega(B_i)=\nu(B_i)$ and each denominator lies in~$[1-\pi,1]$. For each undecided row of positive mass in~$B_i$, draw an independent potential value from its normalized restriction. For the Poisson process in~$B_i$ draw an independent sequence in the same way if~$\rho_P(B_i)>0$. Reveal the potential values but leave the row switches and the Poisson count hidden. A successful row uses its potential value, and a count of~$k$ uses the first~$k$ terms of the sequence. Keep the compensator fixed.
+
+Given this information~$\mathcal F_i$, the switches and Poisson count remain independent. Each success raises~$C_i$ by~$2r$ since~$D_i^-$ stays fixed. Every other score rises by at most~$2r$ since its reduced square sum cannot decrease. Thus the event that~$i$ wins in the fixed tie order is increasing and the lower tail is decreasing. For bounded functions of one variable with opposite monotonicities, twice their covariance is the expected product of their increments between independent copies, hence is nonpositive. Conditioning on the last variable gives the product case by induction, since the conditional means retain their opposite monotonicities. When~$m_i\ge c_1/(8r)$, we have~$2e/r\le m_i/8$, so this covariance bound and the exponential lower-tail bound give
+\begin{equation*}
+ \PP(i\text{ wins},\ n_i\le2e/r\mid\mathcal F_i)
+ \le Ce^{-c/r}\PP(i\text{ wins}\mid\mathcal F_i)\,.
+\end{equation*}
+We conditioned on neither~$\mathsf E_e$ nor the winner. The mean~$m_i$ is~$\mathcal F_i$-measurable. Integrate on~$\{m_i\ge c_1/(8r)\}$, bound the resulting winning probability by~$\PP(i\text{ wins})$ and sum over~$i$. The tie rule gives~$\sum_i\PP(i\text{ wins})=1$, although the information~$\mathcal F_i$ differs from face to face.
+
+It remains to bound the probability that some~$m_i<c_1/(8r)$. To control the lost mass let~$B_l^*$ indicate occupancy of row~$l$. These independent indicators have means at most~$\pi$. For deterministic weights~$\theta_l\ge0$ and~$s\ge0$ with~$s\theta_l\le1$,
+\begin{equation*}
+ \sum_{l\notin\mathcal I_i}p_{li}\le\sum_l B_l^*p_{li}\,,\qquad
+ \log\E\exp\Big(s\sum_l B_l^*\theta_l\Big)\le(\exp(1)-1)\pi s\sum_l \theta_l\,.
+\end{equation*}
+For~$r\le c_2/L$ take~$s=1$, $\theta_l=p_{li}$. Since~$\sum_l \theta_l\le C_1/(4r)$, choosing~$\pi$ and then~$c_2$ small bounds the probability of exceeding~$c_1/(8r)$ on any face by~$4d e^{-c'/r}\le Ce^{-c/r}$.
+
+For~$r>c_2/L$ we have~$r>t_*$ and~$2r>Ca$ since~$aL\le t_*L\le I_1$ is small. Take~$\theta_l=\rho_l(B_i\cap\{|W_i|>2r\})$ with face index~$i$. On~$B_i$ a mark with~$|W_i|\le2r$ has~$\|w-W\|>2r$. By~\eqref{eq:cy4count-proxy},
+\begin{equation*}
+ \sum_l(p_{li}-\theta_l)\lesssim K_n r^{-p}\le \frac{K_n t_*^{1-p}}r
+ \le\frac{t_*L}r\le\frac{I_1}r\,,\qquad \max_l \theta_l\lesssim1/(nr)\,.
+\end{equation*}
+For small~$I_1$ the discarded mass is at most~$c_1/(16r)$. Taking~$s=c'nr$ with small~$c'$ gives~$\PP\{\sum_l B_l^*\theta_l>c_1/(16r)\}\le e^{-c''n}$. Since~$1/r<L/c_2$ and~$L/n\lesssim I_1^2$, we have~$4de^{-c''n}\le Ce^{-c/r}$. Thus in both ranges
+\begin{equation*}
+ \PP\left\{\max_i\sum_l B_l^*p_{li}>c_1/(8r)\right\}\le Ce^{-c/r}\,.
+\end{equation*}
+This proves~\eqref{eq:cy4count-small}. Without rows there is no loss of mass, and the proof needs neither marks nor a bound on~$I_1$.
+
+Put~$V_j=\sup_{w\in\mathcal X}|w_j|$ and take empty maxima of nonnegative quantities to be zero. Read a ratio with zero denominator as~$+\infty$ until the tail estimate rules it out. For each fixed~$q\ge1$,
+\begin{equation}\label{eq:cy4count-neg}
+ \left\|\max_{j\in J_e}\frac{D_j}{V_j\vee b_0}\right\|_{L^q}\le C_q .
+\end{equation}
+Suppose~$j\in J_e$ and~$V_j\vee b_0\le\eta D_j$, $0<\eta<1/16$. If~$A_j\le\eta^{1/4}$ then~$D_j=1$, $b_0\le\eta$ and~\eqref{eq:cy4count-small} gives probability at most~$Ce^{-c\eta^{-1/4}}$ for any such face to exist. Otherwise~$U_j=D_j$ gives
+\begin{equation*}
+ \eta^{1/2}\le A_j^2/D_j^2\le\sum_{l\ge0}(2^{-l}\eta)^2\widehat N_{2^{-l-1}\eta}\,.
+\end{equation*}
+This upper bound uses only counts of the full configuration and holds for every such~$j$ at once. By~\eqref{eq:cy4count-real} the right side has~$L^M$ norm at most~$C_M\eta$ for fixed~$M\ge1$. Markov's inequality gives probability at most~$C_M\eta^{M/2}$. Integrating with~$M>2q$ proves the claim.
+
+\subsection{One inserted point in the normalizing factors}\label{sec:cy4plus}
+Take~$u_0=1$ and~$e$ small in Section~\ref{sec:cy4count}. The radial integral singles out a point~$v$ that must enter both the score and the square sum. Use~$+$ for~$\mathcal X+\delta_v$, so
+\begin{equation*}
+ T^+_j=T_j+v_j\,,\quad D^+_j=1\vee(A_j^2+v_j^2)^{1/2}\,,\quad
+ U^+_j=D^+_j\vee(-T^+_j)_+\,,\quad V^+_j=V_j\vee|v_j|\,.
+\end{equation*}
+Write~$Q^+=\nu\{y:\exists j,\ |y_j|\ge U_j^+\}$, $W^+=\max_{j\in J_e^+}D_j^+/(V_j^+\vee b_0)$ and
+\begin{equation*}
+ G_\eta(v)=\{T^+\le eD^+,\ \exists j:\ |v_j|\ge\eta U_j^+\}\,,\qquad
+ \mathcal I_\eta(g)=\int\E[\ind_{G_\eta(v)}g(\mathcal X,v)]\,\nu(dv)\,.
+\end{equation*}
+For the~$W^+$ term with rows, assume~\eqref{eq:cy4count-proxy} and take~$\pi,I_1$ small as in~\eqref{eq:cy4count-neg}. For every fixed~$m\ge1$,
+\begin{equation}\label{eq:cy4plus-main}
+ \displaystyle
+ \mathcal I_\eta\big[(1+Q^++s\widehat N_s^++W^+)^m\big]\le C_m/\eta,
+ \qquad 0<\eta,s\le1 .
+\end{equation}
+Since~$\sum_{s=1,1/2,\ldots}s=2$, Minkowski's inequality allows the dyadic sum~$\sum_{s=1,1/2,\ldots}s^2\widehat N_s^+$ in place of~$s\widehat N_s^+$. If we omit~$W^+$, the estimate requires no mark assumption.
+
+\subsubsection{A fixed insertion threshold}
+Fix~$\eta=\eta_0>0$. For the counts and~$Q^+$ allow~$e\le1/8$ without marks. On~$G_{\eta_0}(v)$, if~$T\le D/4$ then at a witness~$U_j\le U_j^++|v_j|\le(1+\eta_0^{-1})|v_j|$. Otherwise the first maximizer of~$T_j/D_j$ satisfies
+\begin{equation*}
+ D_j/4<T_j\le(D_j+|v_j|)/8+|v_j|\quad\Longrightarrow\quad |v_j|\ge D_j/9\ge1/9\,.
+\end{equation*}
+Homogeneity in the first case and the fixed marginal tail in the second give
+\begin{equation*}
+ \nu\{v:G_{\eta_0}(v)\}\le(1+\eta_0^{-1})Q(\mathcal X)\ind_{\{T\le D/4\}}+C\,.
+\end{equation*}
+By~\eqref{eq:cy4count-cross} at width~$1/4$ and Cauchy--Schwarz, every background event~$B$ satisfies
+\begin{equation}\label{eq:cy4plus-bad}
+ \mathcal I_{\eta_0}(\ind_B)\le C\eta_0^{-1}\PP(B)^{1/2}.
+\end{equation}
+
+To estimate moments after insertion, first take integer~$m$ and exclude~$v$ from the count but keep it in the scales. On~$G_{\eta_0}(v)$ take its first witness~$h$. Use the substitution of Section~\ref{sec:cy4count} with multipliers
+\begin{equation*}
+ K_0=256(m+1)/\eta_0\quad\text{for }v\,,\qquad
+ K=10^3(m+1)K_0/s\quad\text{for the other points}\,.
+\end{equation*}
+Choose signs positive at the witnesses. Retain the image of~$v$ first in its group and remove~$v$ when changing that group. For~$k\le m$ other observations the inverse count gives
+\begin{equation*}
+ C_mK_0 K^k\le C_m\eta_0^{-k-1}s^{-k}\,,
+\end{equation*}
+provided~\eqref{eq:cy4count-win} holds for every nonempty subset of changes. Here~$v$ has measure~$\nu$, all enlarged radii exceed one and we can use~$m+1$ in place of~$m$ at each inverse step. In the discarded-image bound use the multiplier of that position. The representative of the group containing~$v$ always determines~$v$ itself.
+
+To isolate possible cancellations at~$h$, let~$N_h=\#\{w\in\mathcal X:|w_h|\ge U_h^+/(100K)\}$. Give these points multiplier~$10^5(m+1)K$, keeping~$K_0$ for~$v$. For any nonempty subset the sum~$V$ of retained positive components at the common witness~$h$ satisfies
+
+\begin{equation*}
+ V\ge256(m+1)U_h^+\,,\qquad
+ \frac{T'_h}{D'_h}\ge\frac{V-(2m+3)U_h^+}{V+U_h^+}\ge3/4\,.
+\end{equation*}
+Consequently, for~$1\le k\le m$,
+\begin{equation*}
+ \mathcal I_{\eta_0}[(N_h)_k]\le C_mK_0[10^5(m+1)K]^k\,,\qquad
+ \mathcal I_{\eta_0}[N_h^m]\le C_{m,\eta_0}s^{-m}\,.
+\end{equation*}
+Here and below in this argument~$C_{m,\eta_0}\le C_m\eta_0^{-N_m}$ for some~$N_m$.
+
+For the remaining observations~$w_l$ use~$K$ again. The cross terms satisfy
+\begin{equation*}
+ \sum_{l=1}^k(K+1)|w_{l,h}|\le m U_h^+/50\,,\qquad
+ (K_0+1)|v_j|\le (K_0+1)U_j^+\le KsU_j^+/100\,.
+\end{equation*}
+If the group of~$v$ changes, test at~$h$. The retained image of~$v$ contributes at least~$256(m+1)U_h^+$, and the first bound controls all other new contributions there. If this group stays unchanged, test at a changed representative's witness. Its image contributes at least~$KsU_j^+$, and~$v$ stays in the original score. The second bound shows that even the sum of the sizes of~$v_j$ and its image is at most~$KsU_j^+/100$. As in Section~\ref{sec:cy4count}, the loss from removed entries is at most~$2(m+1)U_j^+$ at the chosen face. Thus~\eqref{eq:cy4count-win} holds when the other witnesses agree or satisfy
+\begin{equation*}
+ |w_{l,j(a)}|<sU_{j(a)}^+/(100(m+1))\qquad(l\ne a)\,.
+\end{equation*}
+The common-witness estimate bounds the factorial moments through order~$m$ of the largest single-face count among the remaining points. Adding at most~$N_h+1$ gives~$\mathcal I_{\eta_0}[(P_s^+)^m]\le C_{m,\eta_0}s^{-m}$.
+
+At most~$C_m(\widehat N_s^+)^{m-1}P_{s/(100(m+1))}^+$ remaining tuples violate separation, by choosing the interfering point last. Use the separated bound for the rest, restore~$N_h$ and~$v$, and apply H\"older to obtain
+\begin{equation*}
+ \mathcal I_{\eta_0}[(\widehat N_s^+)^m]\le C_{m,\eta_0}
+ \left(s^{-m}+s^{-1}\mathcal I_{\eta_0}[(\widehat N_s^+)^m]^{1-1/m}\right)\,.
+\end{equation*}
+For~$m=1$ use the total mass in~\eqref{eq:cy4plus-bad} for the factor of order zero. For~$(Q^+)^m$ take~$s=1$ and integrate~$m$ candidates given~$\mathcal X,v$, leaving~$U^+$ fixed. A candidate reaching~$U_h^+/(100K)$ at~$h$ or violating separation at another's first witness has mass at most~$C_{m,\eta_0}$ by the marginal tail with the others fixed. For the remaining tuples change groups as above, removing~$v$ when its group changes. The candidates themselves are absent from the initial configuration, so there are no original observations to remove for them. Hence
+\begin{equation*}
+ \mathcal I_{\eta_0}[(Q^+)^m]\le C_{m,\eta_0}\big(1+\mathcal I_{\eta_0}[(Q^+)^{m-1}]\big)\,.
+\end{equation*}
+Absorption for the counts and induction from~\eqref{eq:cy4plus-bad} for~$Q^+$ yield
+\begin{equation}\label{eq:cy4plus-real}
+ \mathcal I_{\eta_0}[(1+Q^++s\widehat N_s^+)^m]\le C_m\eta_0^{-N_m}
+ \qquad(0\le e\le1/8,\ 0<s,\eta_0\le1).
+\end{equation}
+
+\subsubsection{Small square sums after insertion}
+Keep~$\eta_0$ fixed and take~$e$ sufficiently small. With rows, retain the hypotheses for~$W^+$ in~\eqref{eq:cy4plus-main}. For~$a'>0$, $0<r\le1/4$ and~$4r\ge b_0$ we show
+\begin{equation}\label{eq:cy4plus-small}
+ \mathcal I_{\eta_0}\{\exists j\in J_e^+:\ A_j^+\le r\}
+  \le C_{a',\eta_0}r^{a'}\,.
+\end{equation}
+The occupancy exception in the proof of~\eqref{eq:cy4count-small} depends only on the background and has probability at most~$Ce^{-c/r}$. Discard it by~\eqref{eq:cy4plus-bad}. The event~$Q^+>r^{-1/3}$ depends also on~$v$. Discard it by~\eqref{eq:cy4plus-real} with moment order above~$3a'$. Together these events cost~$O_{a',\eta_0}(r^{a'})$.
+
+In~$\mathcal X+\delta_v$ count~$n_j$ above~$4r$ and omit these components in forming~$D_j^0$ with floor one. On~$G_{\eta_0}(v)$,
+\begin{equation*}
+ C_j=T_j^+-\sum_{w\in\mathcal X+\delta_v}(w_j-2r)_+-eD_j^0\le-rn_j\,.
+\end{equation*}
+Some face has~$C_j\ge-2e$ on the event in~\eqref{eq:cy4plus-small}, so the first maximizer~$i$ satisfies~$n_i\le2e/r$.
+
+We must preserve the witness for~$v$ while increasing the count on the winning face. Insert~$k=\lceil C'_{a'}\log(1/r)\rceil$ ordered points, each from the Poisson source or a previously unused, initially empty row. Fix~$i$ and all~$U_j^+$ at their initial values and require
+\begin{equation*}
+ y_i>4r\,,\qquad |y_j|\le10^{-3}U_j^+/k\quad\text{for every }j\,.
+\end{equation*}
+Subtract occupied rows, oversized points and previously used rows. The excluded mass for oversized points is at most~$10^3kQ^+$ by homogeneity. Since~$Q^+\le r^{-1/3}$ and~$kr^{2/3}\to0$, the available mass at each step for small~$r$ is at least
+\begin{equation*}
+ c_1/(4r)-c_1/(8r)-10^3kQ^+-k\pi\ge c_3/r\,,\qquad c_3=c_1/16\,.
+\end{equation*}
+Each insertion raises~$C_i$ by~$2r$ and other scores by at most~$2r$, preserving the first maximizer. Each of~$T_j^+,D_j^+,U_j^+$ changes in total by at most~$\sum_y|y_j|\le10^{-3}U_j^+$. Faces below~$-D_j^+$ stay negative and all others start with~$U_j^+=D_j^+$. There the new score is at most~$(e+10^{-3})D_j^+$ and the square sum can only increase. At the witness for~$v$ the new scale is at most~$(1+10^{-3})U_j^+$. Thus for~$e\le1/64$ the endpoint satisfies~$G_{\eta_0/2}(v)$ at width~$1/16$.
+
+For the reverse count keep~$v$ fixed and retain the source of each inserted observation. A specified row~$l$ contributes~$(1-p_l)\rho_l(dy)$ in the forward integral, bounded by the terminal factor~$\rho_l(dy)$. For the Poisson positions use ordered Mecke insertion. Thus for a nonnegative test~$F$ of the final configuration and the ordered insertions, the forward integral is bounded by
+\[
+ \E\sum_{y_1,\ldots,y_k\in\mathcal X}^{\ne}
+ F(\mathcal X+\delta_v,y_1,\ldots,y_k)\,.
+\]
+The tuple excludes~$v$. Each ordered tuple of distinct observations determines its source pattern, so summing over these patterns introduces no extra factor.
+
+Recover~$i$ from the terminal scores~$C_j$ computed with~$v$ and the original~$e$. Excluding~$v$, at most~$2e/r+k$ observations exceed~$4r$ on this face. Hence there are at most~$(2e/r+k)^k$ ordered choices. By~\eqref{eq:cy4plus-bad} the mass at the relaxed width and threshold is~$O(\eta_0^{-1})$. Dividing by the forward lower bound gives
+\begin{equation*}
+ C\eta_0^{-1}\frac{(2e/r+k)^k}{(c_3/r)^k}
+ =C\eta_0^{-1}\left(\frac{2e+kr}{c_3}\right)^k
+\end{equation*}
+outside the discarded events. Choose~$e<c_3/8$ and then~$C'_{a'}>a'/\log 2$. For small~$r$ the ratio is at most~$1/2$. For the remaining~$r$ use~\eqref{eq:cy4plus-bad}. This proves~\eqref{eq:cy4plus-small}.
+
+For~$0<h\le4^{-4}$ take~$j\in J_e^+$ with~$V_j^+\vee b_0\le hD_j^+$. If~$A_j^+\le h^{1/4}$ then~$b_0\le h$ and~\eqref{eq:cy4plus-small} applies at~$r=h^{1/4}$. Otherwise the dyadic sum from~\eqref{eq:cy4count-neg} with~$\widehat N^+_{2^{-l-1}h}$ is at least~$h^{1/2}$ and has~$L^M(\mathcal I_{\eta_0})$ norm at most~$C_{M,\eta_0}h$ by~\eqref{eq:cy4plus-real}. Taking~$a'>4m$, $M>2m$ and using the mass bound for larger~$h$ gives~$\mathcal I_{\eta_0}[(W^+)^m]\le C_{m,\eta_0}$ by tail integration.
+
+\subsubsection{Varying the threshold}
+Now choose~$\eta_0>0$ small, then take~$e\ge0$ so that~$e'=4(e+\eta_0)\le\min(1/16,c_1/128)$ for~\eqref{eq:cy4count-neg}. The integral over~$G_{\eta_0}$ is now bounded by~$C_m$. This suffices if~$\eta\ge\eta_0$. On~$G_\eta(v)\setminus G_{\eta_0}(v)$ we have~$|v_j|<\eta_0 U_j^+$ on every face, so
+\begin{equation*}
+ (1-\eta_0)U_j^+\le U_j\le(1+\eta_0)U_j^+\,.
+\end{equation*}
+If~$T_j^+<-D_j^+$ then~$T_j<0$. Otherwise~$U_j^+=D_j^+$ and~$D_j\ge(1-\eta_0)D_j^+$. Hence~$T\le e'D$ and~$J_e^+\subset J_{e'}$. Since~$V_j^+\ge V_j$,
+\begin{equation*}
+ W^+\le2\max_{j\in J_{e'}}D_j/(V_j\vee b_0)\,,\qquad
+ \widehat N_s^+\le1+\widehat N_{s/2}\,,\qquad Q^+\le2Q\,,
+\end{equation*}
+with the right sides evaluated before insertion at width~$e'$. For fixed background the admissible mass is at most~$2Q\ind_{\{T\le e'D\}}/\eta$, since some~$|v_j|\ge\eta U_j/2$. Apply H\"older's inequality with~\eqref{eq:cy4count-cross}, \eqref{eq:cy4count-real} and~\eqref{eq:cy4count-neg} to obtain~\eqref{eq:cy4plus-main}. Larger integer moments suffice for real~$m$.
+
+\subsection{Large jumps and coordinate weights}\label{sec:cy4large}
+We return to the original coordinates. The next comparison allows the spectral mass to grow, at the cost of a term~$bL$. For~\eqref{eq:cy4big} through Section~\ref{sec:cy4root} assume~$L=\log(ed)\ge c_0\log(en)$ with~$c_0=10^{-3}$ and~$I_1+HL/n$ sufficiently small. We specify separately the bounds for other ramp widths. Choose~$\pi$ small and then take~$C_b$ large and put
+\begin{equation*}
+ b=C_bH/n\,,\qquad h=b\vee\{I_1\log(e+H)/L\}\,,\qquad F_*=I_1+bL\,.
+\end{equation*}
+Since~$I_1^2\ge\lambda L/n$, $t_*L\le I_1$, $1\le\log(e+H)\lesssim L$ and~$b\gtrsim1/n$,
+\begin{equation}\label{eq:cy4par}
+ \frac{\lambda\log(e+H)}{nh}\lesssim I_1,\quad t_*\le h,\quad
+ h\lesssim F_*,\quad b\log(e/b)\lesssim_{c_0} F_*.
+\end{equation}
+In particular, the choice of~$h$ gives~$\lambda\log(e+H)/(nh)\le\lambda L/(nI_1)\le I_1$, and~$\log(e/b)\lesssim\log(en)\lesssim_{c_0}L$. With the row laws of Section~\ref{sec:cyintro} write~$\xi_i=\nu_i|_{\{\|y\|>h\}}$ and~$p_i=\xi_i(\R^d)$. Since~$h\ge b\ge r_0$, \eqref{eq:ir-reference} gives
+\begin{equation*}
+ \xi=\sum_i\xi_i=\nu|_{\{\|y\|>h\}}\,,\qquad
+ q_i(r)=\xi_i\{\|y\|>r\}\le\pi b/r\quad(r\ge h)\,,\qquad
+ \sum_i p_i\lesssim\lambda/h\,,
+\end{equation*}
+where the row bound follows by taking~$C_b\ge C/\pi$. Take independent~$U_i\sim\operatorname{Ber}(\xi_i)$ and an independent compensated sum~$\Pi_{\nu,\le h}$ of the remaining jumps. Our goal in Section~\ref{sec:cy4root} is to prove
+\begin{equation}\label{eq:cy4big}
+ \dist\left(\sum_i U_i+\Pi_{\nu,\le h}, Z\right)\lesssim F_* .
+\end{equation}
+\subsubsection{A logarithmic weight depending on the row}
+Keep~$\Pi_{\nu,\le h}$ fixed in law. Above~$h$ use independent rows~$U_i\sim\operatorname{Ber}(t\xi_i)$ and an independent Poisson sum of intensity~$(1-t)\xi$, for~$0\le t\le1$. The total Poisson intensity is~$\nu-t\xi$. The band above~$h$ is symmetric in aggregate, so its Poisson sum needs no shift. Before adding offsets, the sum has law~$Z$ at~$t=0$ and the law on the left of~\eqref{eq:cy4big} at~$t=1$.
+
+Write~$T$ for the sum with offsets and~$T_i^-$ for the sum omitting only Bernoulli row~$i$. Retain every Poisson source and the full compensation. Use both signs of every coordinate to preserve radii, taking monotone limits for infinite endpoints.
+
+Put~$\varphi_p(r)=b\log(1+pr/b)$ for~$r\ge0$, $0\le p\le1$. This weight is nondecreasing and subadditive in~$r$. The row tail is bounded by~$p_i\wedge(b/s)$ even for~$s<h$, since~$p_i\le\pi b/h$. Its integral up to~$r$ is bounded by~$bx$ for~$x=p_i r/b\le1$ and by~$b(1+\log x)$ for~$x>1$. Also, concavity in~$p$ gives~$p_l\varphi_\pi(r)\le\pi\varphi_{p_l}(r)$. Thus
+\begin{align}
+ \int (r\wedge\|z\|)\,\xi_i(dz)&\lesssim\varphi_{p_i}(r),&
+ \min(p_i r,b)&\lesssim\varphi_{p_i}(r),\notag\\
+ p_l\varphi_{p_i}(r)&\le\pi\varphi_{p_l}(r)
+ \quad (p_i,p_l\le\pi).\label{eq:cy4phi}
+\end{align}
+Given~$y=V_i$, draw~$W_i$ of Section~\ref{sec:cyintro} by its conditional law, including zero outputs. Write~$d_i(y)=\|y-W_i\|$. All marked integrals include this averaging. In both transport bounds below,~$p>1$ is the exponent in~\eqref{eq:mainann}. We have~$\xi_i\{|W_{ij}|>r\}\le C/(nr)$ and
+\begin{equation}\label{eq:cy4err}
+ \sum_i\int d_i\,d\xi_i\lesssim\sum_{2^j r_0>h/2}K_n(2^jr_0)^{1-p}
+ \lesssim K_n h^{1-p}\lesssim I_1 .
+\end{equation}
+More generally, for every allowed projection~$P$ and~$u\ge r_0$, with~$W_i$ formed after projection,
+\begin{equation*}
+  \sum_i\E\big[\|PV_i-W_i\|\ind_{\{\|PV_i\|>u\}}\big]\lesssim K_n u^{1-p}\,.
+\end{equation*}
+A projected radius above~$u$ requires an original reference band~$(r,2r]$ with~$2r>u$. On retained pairs~\eqref{eq:cent-proxy} bounds the error by~$2\|Y_i-V_i\|\le2r d_r(Y_i,V_i)$. The plan in Section~\ref{sec:coupling} has~$\int d_r\,d\pi_r\lesssim K_n r^{-p}$. It discards at most~$8^s\int d_r\,d\pi_r$ of reference mass on this band. On reallocation the error is bounded by~$\|PV_i\|\le2r$, even if the other endpoint comes from another band. Thus the band costs~$O(K_n r^{1-p})$, summable because~$p>1$. This estimate needs no dimension restriction. Taking~$P$ to be the identity and~$u=h$ gives~\eqref{eq:cy4err}, since for~$u\ge t_*$ and small~$I_1$ we have~$K_n u^{1-p}\le t_*L\le I_1$.
+
+For each face~$j$,
+\begin{align}
+ b\sum_i\int\big[\exp\{\varphi_{p_i}(|y_j|)/(2b)\}-1\big]\,\xi_i(dy)
+ &\lesssim \frac{\log(e+H)}n\sum_i p_i+I_1
+ \lesssim I_1 .\label{eq:cy4mgf}
+\end{align}
+The function~$x\mapsto b(\sqrt{1+p_i x/b}-1)$ on~$[0,\infty)$ has derivative at most~$p_i/2$. Replacing~$y_j$ by~$W_{ij}$ changes the integral, including the factor~$b$, by at most~$C\int d_i\,d\xi_i$. For~$x=p_i|W_{ij}|/b$ the unnormalized tail gives
+\begin{equation*}
+ \xi_i\{x>u\}\le p_i\min(1,C/(nbu))\,,\qquad
+ b\int_0^\infty\frac{\xi_i\{x>u\}}{2\sqrt{1+u}}\,du\lesssim p_i\log(e+nb)/n\,.
+\end{equation*}
+Split at~$1/(nb)$ and~$1$, using~$nb=C_b H\ge1$. The first and last intervals each cost~$O(p_i/n)$, and the middle one costs~$O(p_i\log(nb)/n)$. Thus each row on the left of~\eqref{eq:cy4mgf} contributes at most~$Cp_i\log(e+H)/n+C\int d_i\,d\xi_i$, uniformly in~$j$. Sum using~\eqref{eq:cy4err} and~\eqref{eq:cy4par}. With weight parameter one and row mass bounded by one, the same calculation and~$\log(1+x)\le2(\sqrt{1+x}-1)$ give
+\begin{equation}\label{eq:cy4fixed}
+ \sup_j\int\varphi_1(|u_j|)\,\xi_l(du)
+ \le C\log(e+H)/n+C\int d_l\,d\xi_l=:r_l .
+\end{equation}
+\subsubsection{Counts after dilation}
+Take~$K_0=32$ and~$L_0y=K_0y$. The images~$(L_0)_\#\xi_i$ sum to~$K_0\nu|_{\{\|q\|>K_0h\}}$. A point~$q$ there comes from the Poisson process or a receiving row~$l$, with respective intensities~$\nu-t\xi$ and~$t\xi_l$. Give it an additional label~$i(q)$ for the source before dilation, with probabilities
+\begin{equation*}
+ \kappa_i(q)=\frac{d(L_0)_\#\xi_i}{d(K_0\nu)}(q)\,.
+\end{equation*}
+Given the points and their actual sources, draw these labels independently, using the kernel at each point's own location. This additional label records a possible source of~$q/K_0$. The receiving source specifies where~$q$ was observed. The two need not agree. Put
+\begin{equation*}
+ Z_*=\max_j\sum_{q\in\mathcal X:\ \|q\|>K_0 h}
+       \varphi_{p_{i(q)}}(|q_j|)
+        + \sum_{l:U_l\ne0}r_l\,.
+\end{equation*}
+For every fixed~$k\ge1$,
+\begin{equation}\label{eq:cy4z}
+ \|Z_*\|_{L^k}\lesssim_k F_* .
+\end{equation}
+For the first sum~$S_j$ at face~$j$, the Poisson exponential formula and~$\log(1+x)\le x$ for each row combine the receiving measures into~$\nu$. Integrating the extra label against~$\nu$ gives~$\kappa_i\,d\nu=K_0^{-1}d((L_0)_\#\xi_i)$ in the specified range. By~$\varphi_p(K_0r)\le K_0\varphi_p(r)$,
+\begin{equation*}
+ \log\E e^{S_j/(2K_0b)}
+ \le\frac1{K_0}\sum_i\int\big[e^{\varphi_{p_i}(|y_j|)/(2b)}-1\big]\,\xi_i(dy)
+ \lesssim I_1/b
+\end{equation*}
+by~\eqref{eq:cy4mgf}. Summing the exponential tail bounds over the faces gives~$\PP\{\max_j S_j>C(I_1+bL+bu)\}\le e^{-u}$ for~$u\ge0$. For the second sum the errors in~\eqref{eq:cy4fixed} total at most~$CI_1$. The number of occupied rows is a sum of independent indicators with mean at most~$\sum_i p_i$. Its factorial moment of order~$m$ is at most~$(\sum_i p_i)^m$ by independence, so
+\begin{equation*}
+ \left\|\sum_{l:U_l\ne0}r_l\right\|_{L^k}\lesssim_k
+ I_1+\frac{\log(e+H)}n\left(1+\sum_i p_i\right)\lesssim F_*
+\end{equation*}
+by~\eqref{eq:cy4par}. Conditional expectation over the additional labels preserves~\eqref{eq:cy4z}.
+
+\subsection{A weighted estimate near a maximizing face}\label{sec:cy4mask}
+We will integrate over insertions for which~$|v_j|$ is comparable to~$\eta D_j^+$ and every observed component on the same active face has modulus at most~$4\eta D_j^+$. The inverse moment bound will give an arbitrarily high power of~$\eta$. We allow small successive changes of the background while retaining the same face.
+
+For~\eqref{eq:cy4maskmom} and the conditional bound after it we need only the hypotheses of~\eqref{eq:cy4plus-main} with~$b_0=0$. Use the notation of Section~\ref{sec:cy4plus} with arbitrary offsets. For dyadic~$0<\eta\le1$ let~$\mathcal M_0$ be the event
+\begin{equation*}
+ T^+\le e_*D^+\,,\qquad
+ \exists j:\quad T_j^+\ge-e_*D_j^+\,,\quad
+ |v_j|\ge\eta D_j^+/4\,,\quad V_j^+\le4\eta D_j^+\,.
+\end{equation*}
+Take~$e_*$ small. Put~$\epsilon_k=c_*/(k+1)^2$ and~$l_k=\sum_{r<k}20\epsilon_r$, starting at~$k=0$. Define~$\mathcal M_k$ by replacing~$(e_*,1/4,4)$ by~$(e_*+l_k,1/4-l_k,4+l_k)$. Choose~$c_*$ so that~$l_\infty<1/20$ and~\eqref{eq:cy4plus-main} applies at width~$e_*+l_\infty$. Use this width throughout for~$\widehat N^+_r$, $W^+$ and~$G_{\eta/5}(v)$.
+
+Keep~$v$ fixed. Inserting, deleting or replacing a background point on~$\mathcal M_k$ gives~$\mathcal M_{k+1}$ if, with the initial scales, each incoming or outgoing point~$u$ satisfies
+\begin{equation*}
+ |u_j|\le\eta\epsilon_k U_j^+\qquad\text{for every }j\,.
+\end{equation*}
+The quantities~$T_j^+,D_j^+,V_j^+$ change by at most~$2\eta\epsilon_k U_j^+$. Faces below~$-D_j^+$ stay negative. Elsewhere~$U_j^+=D_j^+$, so the new denominator lies between~$(1-2\eta\epsilon_k)D_j^+$ and~$(1+2\eta\epsilon_k)D_j^+$. In particular the new ratio of the largest component to this denominator at the witness is at most
+\[
+ \eta\,\frac{4+l_k+2\epsilon_k}{1-2\eta\epsilon_k}
+ \le\eta(4+l_k+20\epsilon_k)\,.
+\]
+The lower bound for the fixed component~$|v_j|$ uses the upper denominator, and the score bounds use the lower one. The same allowance~$20\epsilon_k$ covers both changes.
+
+Write~$\mathfrak I(g)=\int\E g(\mathcal X,v)\,\nu(dv)$. For every fixed~$N>0$, uniformly in~$k$,
+\begin{equation}\label{eq:cy4maskmom}
+ \mathfrak I\left[\ind_{\mathcal M_k}
+   (1+Q^++r \widehat N^+_r)\right]\le C_N\eta^N\qquad(0<r\le1),
+\end{equation}
+since at the enlarged width the witness gives~$G_{\eta/5}(v)$ and~$W^+\ge1/(5\eta)$. A fixed moment above~$N+2$ in~\eqref{eq:cy4plus-main} absorbs the factor~$1/\eta$.
+
+For~$Z_0\ge0$ depending on the background and auxiliary labels drawn conditionally on it without using~$v$,
+\begin{equation*}
+ \mathfrak I[\ind_{\mathcal M_k}Z_0]\le C_N\eta^N\|Z_0\|_2\,.
+\end{equation*}
+Since the conditional law of the labels does not use~$v$, integrating over~$v$ first gives~$\E[M_k Z_0]$, where~$M_k(\mathcal X)=\int\ind_{\mathcal M_k}\,\nu(dv)$ satisfies~$\|M_k\|_q\lesssim_q1/\eta$ for fixed~$q\ge1$ by the bound preceding~\eqref{eq:cy4plus-bad}. Use~\eqref{eq:cy4maskmom} with power~$3N+2$ in~$\|M_k\|_2\le\|M_k\|_1^{1/3}\|M_k\|_4^{2/3}$ to get~$\|M_k\|_2\lesssim_N\eta^N$. Cauchy--Schwarz gives the assertion.
+
+\subsubsection{Integrating potential maximizers}
+Return to rows~$t\xi_i$ and intensity~$\nu-t\xi$ as in Section~\ref{sec:cy4large}. A face with a small deficit can become a maximizer after insertion of~$y$. We need a bound that allows this face to depend on~$y$. For each~$v$ fix measurably a nonempty family of faces and coefficients independently of the background and~$y$. With~$T$ before insertion of~$v$, put
+\begin{equation*}
+ m(T)=\max_j(a_jT_j+c_j)\,,\quad 0<a_j\le1\,,\qquad g_j(T)=m(T)-a_jT_j-c_j\,.
+\end{equation*}
+Among faces with deficit at most four times their positive increment, take the largest increment,
+\begin{equation*}
+ A(T,y)=\max\{a_jy_j:\ y_j>0,\ g_j(T)\le4a_jy_j\}\,,
+\end{equation*}
+with empty maximum zero. Then
+\begin{equation}\label{eq:cy4maskJ}
+ J_0:=\mathfrak I\left[\ind_{\mathcal M_0}
+       \sum_i\int\varphi_{p_i}(A(T,y))\,\xi_i(dy)\right]
+ \le C_N\eta^N F_* .
+\end{equation}
+
+Define~$J_k$ by replacing~$\mathcal M_0$ by~$\mathcal M_k$. Fix~$v$ and the corresponding family and coefficients throughout each change of configuration. For~$A=A(T,y)>0$ choose its first maximizing face~$j$. Map~$y$ to~$q=K_0y$. On~$\{\|q\|>K_0h\}$ the image measure with original source~$i$ is
+\begin{equation*}
+ K_0\kappa_i(q)\Big[(\nu-t\xi)(dq)+\sum_l t\xi_l(dq)\Big]\,.
+\end{equation*}
+Keep~$K_0$ outside the estimates. Let~$u$ be the old value in row~$l$ or zero for a Poisson insertion.
+If~$|q_{j_1}|>\eta\epsilon_k U_{j_1}^+$ on some face~$j_1$, homogeneity bounds the image mass by~$K_0(\eta\epsilon_k)^{-1}Q^+$. For~$\|q\|\le n^4$ we have~$A\le\|y\|\le\|q\|$, so the weight is at most~$Cb\log(en)$. For larger radii,
+\begin{equation*}
+ \int_{\|q\|>n^4}b\log(1+\|q\|/b)\,\nu(dq)
+ \lesssim b\lambda n^{-4}\log(1+n^4/b)\lesssim b\log(en)\,.
+\end{equation*}
+Here~$\lambda L/n\le I_1^2$ and~$b\gtrsim1/n$. On~$\mathcal M_k$ each old row value violating the restriction contributes to~$\widehat N^+_{\eta\epsilon_k}$ at width~$e_*+l_\infty$. For any such row~$l$, sum the source probabilities at~$q$ and bound the weight by~$\varphi_1(\|q\|)$. The integral against~$t\xi_l$ is at most~$\int_0^\infty b(b+s)^{-1}\min(1,b/s)\,ds\lesssim b$. Thus~\eqref{eq:cy4maskmom} with~$r=\eta\epsilon_k$ and power~$N+1$ absorbs the factor~$1/(\eta\epsilon_k)$ up to~$C(k+1)^2$. Since~$b\log(en)\lesssim_{c_0}F_*$, the total cost is at most~$C_N(k+1)^2\eta^NF_*$.
+\paragraph{Replacing the old value.}
+For the remaining points suppose~$a_ju_j\le K_0 A/2$. Insert~$q$ in the Poisson process or replace~$u$ by~$q$. Testing at~$j$ and then at the new first maximizer~$j'$ gives
+\begin{equation*}
+ (K_0/2-4)A\le m(T+q-u)-m(T)\le |q_{j'}|+|u_{j'}|\,.
+\end{equation*}
+The first inequality uses~$g_j(T)\le4A$ and~$a_jq_j=K_0 A$. Both the old and the new points satisfy the component bounds, so the new configuration lies in~$\mathcal M_{k+1}$. As~$K_0/2-4=12$, monotonicity and subadditivity bound the weight by~$\varphi_{p_i}(|q_{j'}|)+\varphi_{p_i}(|u_{j'}|)$.
+
+Use Mecke's identity for a Poisson insertion or~$t\xi_l(dq)$ for an occupied receiving row. In the resulting configuration~$q$ is observed, with the additional label drawn from~$\kappa(q)$. For fixed~$v$ this configuration determines~$j'$ before we choose which observation to undo. The sum of the first weights is bounded by the maximum in~$Z_*$. For the second weight integrate the old value~$u$ against its full row law at the fixed face~$j'$. By~$\varphi_{p_i}\le\varphi_1$ and~\eqref{eq:cy4fixed} this costs at most~$r_l$ per occupied row. For a Poisson insertion the second weight vanishes.
+
+After these bounds only~$Z_*$ remains as a weight. Its labels use the observed locations alone, so~\eqref{eq:cy4z} and the conditional bound following~\eqref{eq:cy4maskmom} give~$C\mathfrak I[\ind_{\mathcal M_{k+1}}Z_*]\lesssim_N\eta^N F_*$.
+
+\paragraph{A larger old value.}
+If~$a_ju_j>K_0 A/2$, delete~$u$ alone. This gives~$\mathcal M_{k+1}$. Write~$T'=T-u$ and let~$j_0$ be the first maximizer of~$m(T')$. Since~$m(T')\le m(T)+|u_{j_0}|$,
+\begin{equation*}
+ g_j(T')\le4A+a_ju_j+|u_{j_0}|\,.
+\end{equation*}
+When~$A\le|u_{j_0}|$, bound the weight by~$\varphi_1(|u_{j_0}|)$ and integrate~$q$ at mass at most~$p_l$, apart from the factor~$K_0$. The deleted background and~$v$ fix~$j_0$ before we integrate~$u$. Integration against~$t\xi_l(du)$ costs at most~$r_l$ by~\eqref{eq:cy4fixed}. The deleted law costs at most~$(1-tp_l)^{-1}$ times the full law for the enlarged event. Since~$\sum_l p_l r_l\lesssim I_1$ by~\eqref{eq:cy4par} and~\eqref{eq:cy4err}, the event mass bound in~\eqref{eq:cy4maskmom} gives a total of at most~$C_N\eta^NI_1$.
+
+Otherwise~$g_j(T')\le5A+a_ju_j<4a_ju_j$. Thus~$j$ qualifies for~$A(T',u)$ and~$A\le A(T',u)$. Fix~$T',u,v$. The new argument~$A(T',u)$ does not involve~$q$. The receiving measure has mass at most~$p_l$, and~$\sum_i\kappa_i(q)=1$. Applying~\eqref{eq:cy4phi} before integrating gives
+\begin{equation*}
+ \int_{\|q\|>K_0h}\sum_i\kappa_i(q)\varphi_{p_i}(A(T',u))\,t\xi_l(dq)
+ \le\pi\varphi_{p_l}(A(T',u))\,.
+\end{equation*}
+Integrate~$u$ against~$t\xi_l$. The deleted law is dominated by~$(1-tp_l)^{-1}$ times the full law for this nonnegative integrand. Summing over~$l$ yields
+\begin{equation*}
+ J_k\le C_N(k+1)^2\eta^NF_*+C\pi J_{k+1}\,.
+\end{equation*}
+The last case costs at most~$K_0\pi/(1-\pi)$ times~$J_{k+1}$, including the dilation factor. Hence the constant multiplying~$\pi$ is independent of~$k,\eta,N$. Take~$C\pi<1/2$. For fixed parameters, $A(T,y)\le\|y\|$ and the row tails give finite logarithmic moments. All~$\mathcal M_k$ lie in~$G_{\eta/5}(v)$ at the enlarged width, whose mass is finite by~\eqref{eq:cy4plus-bad}. Thus~$\sup_k J_k<\infty$. The series~$\sum_{k\ge0}(k+1)^2 2^{-k}$ converges, so iteration proves~\eqref{eq:cy4maskJ}.
+

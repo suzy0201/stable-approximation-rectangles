@@ -1,0 +1,462 @@
+\section{Weighted bounds for large jumps}\label{sec:part-11}
+
+Order the two insertions from one row by the lower endpoints of their radial bands, keeping the given order within a band. Let~$\theta$ be the ratio of these endpoints after capping each at the clipping level. For steps clipped so that the enlarged endpoints lie in the convexity neighborhood, the secant estimate in Lemma~\ref{lem:local-convex-differences} bounds the mixed difference by~$C\theta$ times the sum of two symmetric differences. One of these uses a displacement enlarged by~$4/\theta$. We must keep the factor~$\theta$ when summing over pairs, both for the convex comparison and for the error of clipping the displacements.
+
+We first estimate crossings under the weights that result from this change of scale. Restoring a point to an empty row lets us count possible insertions on a single face selected by the restored sum.
+
+\subsection{Weighted crossings}\label{sec:cgflux}
+
+Return to~$1<\alpha<2$. Fix a thinning probability~$0<\tau\le1$ and rescale by~$\tau^{-1/\alpha}$ to restore the stable scale. We use~$\tau=1$ for the higher dimensional comparison and need the full range for the recursion in Section~\ref{sec:ctrans}. Let~$\rho_i$ be the image of~$\tau\xi_i$ under~$z\mapsto\tau^{-1/\alpha}z$. Write~$B$ for the rescaled cutoff and put
+\begin{equation*}
+ \rho=\sum_i\rho_i,\qquad B=\tau^{-1/\alpha}b,\qquad e_*=\tau^{-1/\alpha}\mathcal E,\qquad
+ \ell'=1+\nu_P\{\|z\|>1\}\,.
+\end{equation*}
+By~\eqref{eq:ct-rare}, $\rho$ is the restriction of~$\nu_P$ to the retained directions and radii above~$B$, since~$\tau(\tau^{-1/\alpha})^\alpha=1$. Write~$\nu^+\ge\rho$ for the symmetric homogeneous stable intensity after completing the marginal scales to one. The row masses are multiplied by~$\tau$, so for~$r\ge B$,
+\begin{equation*}
+ q_i(r)=\rho_i\{\|z\|>r\}\le\pi(B/r)^\alpha,\qquad
+ p_i=q_i(B),\qquad \sum_i q_i(r)\le C\ell' r^{-\alpha}\,.
+\end{equation*}
+Here and in Section~\ref{sec:cgclose} use the identity in low dimensions or with directions omitted. In higher dimensions with all directions retained we use only the projections in Section~\ref{sec:cgproj} with
+\begin{equation*}
+ J=(\log(ed)/\mathcal E)^8,\qquad m=\nu_P\{\|z\|>J\}\le1/\mathcal E\,.
+\end{equation*}
+For larger masses that section bounds both probabilities directly for each original rectangle. The maps have at most~$2d$ outputs. Put~$V_B=(\ell'/n)B^{2-2\alpha}$. When the linear term in Bernstein's inequality is too large, the following bounds will let us use a larger exponential parameter in the coordinate estimates.
+\begin{gather}
+ B\ge a,\quad BG_n\lesssim_\pi e_*,\quad \sqrt{a^{2-\alpha}\log(ed)}\le I_\alpha,
+ \quad \ell'\lesssim\lambda,\quad \log(ed)\le N^{2\beta},\notag\\
+ B\log(ed)>\sqrt{a^{2-\alpha}\log(ed)}\quad\Longrightarrow\quad
+ \min\{nB^\alpha,B^2\log(ed)/V_B\}\gtrsim n^{c_\alpha}\quad(c_\alpha>0)\,.
+ \label{eq:cgflux-par}
+\end{gather}
+The first line follows from~\eqref{eq:cgproj-budget}, \eqref{eq:ct-bchoice} and~$\ell'\le1+b_\alpha\lambda$. In particular~$V_B\lesssim a^{2-\alpha}$. Fix~$C_3=\beta(24\alpha+1)$ and~$0<\varepsilon<1/(4+2C_3)$. In low dimensions or with directions omitted, $\lambda\le\max(2,n^{\varepsilon_0})$, so~$N\ge n^\varepsilon$ for large~$n$. Otherwise homogeneity and~\eqref{eq:cgproj-budget} give the bound used in~\eqref{eq:cgproj-ell},
+\begin{equation*}
+ \ell'=1+mJ^\alpha\le1+\log^{8\alpha}(ed)\mathcal E^{-(8\alpha+1)}
+ \le1+N^{C_3}\,.
+\end{equation*}
+
+Suppose~$B^2\log(ed)>a^{2-\alpha}$. Since~$\log(ed)\le a^{-(2-\alpha)}$, we have~$B>a^{2-\alpha}$. Thus
+\begin{equation*}
+ NB^\alpha>N^{\alpha-1},\qquad
+ \frac{B^2\log(ed)}{V_B}\gtrsim NB^{2\alpha-2}a^{2-\alpha}=(NB^\alpha)^{2-2/\alpha}\,.
+\end{equation*}
+Both exponents are positive for~$\alpha>1$, which suffices if~$N\ge n^\varepsilon$. Otherwise~$B\ge a$ gives~$nB^\alpha\ge n/N$ and
+\begin{equation*}
+ \frac{B^2\log(ed)}{V_B}=\frac{nB^{2\alpha}\log(ed)}{\ell'}
+ \gtrsim nN^{-2-C_3}\ge n^{1/2}\,.
+\end{equation*}
+This proves~\eqref{eq:cgflux-par} for any~$0<c_\alpha<\min\{1/2,\varepsilon(\alpha-1)(2-2/\alpha)\}$.
+
+With~$\tau$ fixed, take~$X=D_0+\sum_i U_i$ with independent~$U_i\sim\operatorname{Ber}(t\rho_i)$, $0<t\le1$, and an arbitrary independent background~$D_0$. Here~$t$ is the interpolation parameter. Embed each vector as~$(v,-v)$, preserving the norm and giving~$p'\le4d$ faces. We use the same symbols for the embedded laws and measures. The projection is now fixed. In the crossing estimates~$P$ denotes the vector of thresholds, and a scalar added to~$P$ shifts all thresholds. Infinite thresholds follow by limits. For a crossing width~$s>0$ put
+\begin{equation*}
+ K(P,s;w)=\int w(v)\PP\{X\le P,\ X+v\not\le P+s\}\,\rho(dv),\qquad h_s=1\wedge(B/s)\,.
+\end{equation*}
+Only~$\|v\|>s$ contributes. For every~$w\in\mathcal W_s$ defined below we prove, uniformly in~$P,D_0$,
+\begin{equation}\label{eq:cgflux-main}
+ K(P,s;w)\le\frac{C_\pi}{t}\left[\frac{e_*}{s}+\left(\frac{e_*}{s}\right)^2\right]\,.
+\end{equation}
+
+\subsubsection{Admissible weights}
+In~$W_i^P,E_i^P$ the superscript still denotes the projection of Section~\ref{sec:ctprep}. Restrict the joint law as for~$\xi_i$, without renormalizing. Here~$F_i,D_i$ denote the two parts of the rescaled projected error, with~$D_i$ reserved locally for the part above the truncation threshold. Under~$\rho_i$ write~$z=W_i+F_i+D_i$ with
+\begin{equation*}
+ (W_i,F_i,D_i)=\tau^{-1/\alpha}
+ \big(W_i^P,E_i^P\ind_{\{\|E_i^P\|\le T_*\}},E_i^P\ind_{\{\|E_i^P\|>T_*\}}\big)\,.
+\end{equation*}
+Integrals include the conditional marks given the point. With~$\widetilde T=\tau^{-1/\alpha}T_*$ and~$\widetilde V=\tau^{1-2/\alpha}V_*$, \eqref{eq:cent-proxy} and~\eqref{eq:cent-mom} give
+\begin{gather*}
+ \|W_i\|\le2\|z\|,\quad \rho_i\{|W_{ij}|>u\}\le C/(nu^\alpha),\quad
+ \|F_i\|\le\widetilde T,\quad \max_j\sum_i\int F_{ij}^2\,d\rho_i\lesssim\widetilde V\,,\\
+ \sum_i\int\|D_i\|\,d\rho_i\lesssim e_*,\qquad
+ \sqrt{\widetilde V\log(ed)}+\widetilde T\log(ed)\lesssim e_*\,.
+\end{gather*}
+The coordinate tail coefficient is unchanged since~$\tau(\tau^{-1/\alpha})^\alpha=1$. The first moment of~$D_i$ scales by~$\tau^{1-1/\alpha}$.
+
+Fix a numerical constant~$C_{\rm row}\ge1$ for the row bound below. Then choose~$C_*$ sufficiently large in terms of~$C_{\rm row}$, $\pi$ and the fixed parameters. A deterministic weight~$0\le w\le h_s$ belongs to~$\mathcal W_s$ if, given~$z$ under~$w\rho$, we can decompose~$z=A+F+D$ with
+\begin{align}
+ \sup_j\int w(z)\E[1\wedge(A_j/s)^2\mid z]\,\rho(dz)&\le C_*V_B/s^2,\notag\\
+ \sup_j\int w(z)\E[F_j^2\mid z]\,\rho(dz)&\le C_*\widetilde V,\qquad
+ w(z)\E[\|F\|\mid z]\le C_*\widetilde T,\notag\\
+ \int w(z)\E[\|D\|\mid z]\,\rho(dz)&\le C_*e_*\,.
+ \label{eq:cgflux-mom}
+\end{align}
+Decreasing~$w$ preserves the bounds with the same conditional law. Set~$w(0)=0$.
+
+If~$0\le a_i(v)\le a_i^*\le h_s$ and~$\sum_i a_i^*\le C_{\rm row}\ell'B^{-\alpha}h_s$, the density of~$\sum_i a_i\rho_i$ relative to~$\rho$ belongs to~$\mathcal W_s$. For a larger fixed multiplier we first rescale the weights to meet this bound. Retain the source row given the output. Use~$(W_i,F_i,D_i)$, dropping weights on the errors. Integrating the coordinate tail against~$2u\,du/s^2$ up to~$s$ bounds the first integral by
+\begin{equation}\label{eq:cgflux-p}
+ C\sum_i\frac{a_i^*}{ns^\alpha}\lesssim
+ \frac{h_s\ell'B^{-\alpha}}{ns^\alpha}
+ =h_s(s/B)^{2-\alpha}V_B/s^2\le V_B/s^2\,.
+\end{equation}
+For~$s\le B$ the final factor~$h_s(s/B)^{2-\alpha}$ is at most one since~$\alpha<2$. For~$s\ge B$ it is~$(B/s)^{\alpha-1}$. We will use~$a_i^*=p_i h_s$, whose sum is at most~$\ell' B^{-\alpha}h_s$ by the aggregate tail.
+
+\subsubsection{Coordinate counts}
+We need counts both at a face selected by the sum and at a face fixed before insertion. For~$w\in\mathcal W_s$, $a_i^*$ as above and~$\omega(s)=e_*/s+(e_*/s)^2$, we have
+\begin{align}
+ \E\max_j\sum_i w(U_i)\ind_{\{|U_{ij}|\ge s\}}&\le C_\pi\omega(s),\notag\\
+ \max_j\sum_i a_i^*\int\ind_{\{|y_j|\ge s/4\}}\,\rho_i(dy)&\le C_\pi\omega(s)\,.
+ \label{eq:cgflux-count}
+\end{align}
+For the second bound, one of~$|W_{ij}|,|F_{ij}|,\|D_i\|$ must reach~$s/12$. By~\eqref{eq:cgflux-p} and the error bounds the sum is~$O_\pi((V_B+\widetilde V)/s^2+e_*/s)$.
+
+For the first bound use
+\begin{equation*}
+ \ind_{\{|v_j|\ge s\}}\le\ind_{\{|A_j|\ge s/3\}}+
+ \ind_{\{|F_j|\ge s/3\}}+\ind_{\{\|D\|\ge s/3\}}\,.
+\end{equation*}
+Take the conditional probabilities in the decomposition given~$v$ and multiply by~$w(v)$. Evaluated at~$U_i$, these are functions of independent rows even though the decomposition uses the aggregate measure. The sums of their means are integrals against~$t\rho$, since~$w(0)=0$. The last term contributes at most~$3C_*e_*/s$ for all faces together.
+
+For the middle term the sum of means is at most~$9C_*\widetilde V/s^2$ and each summand at most~$3C_*\widetilde T/s$. Their product bounds the sum of variances. Bounding the square root term by the arithmetic mean in Bernstein's inequality gives~$C_\pi(\widetilde V/s^2+\widetilde T\log(ed)/s)\lesssim_\pi\omega(s)$ for the expected maximum.
+
+For the first term each summand is at most~$h_s\le1$, and the mean and variance sums are at most~$C_\pi V_B/s^2$. Since~$\sqrt{V_B\log(ed)}\lesssim I_\alpha$, Bernstein suffices when~$B\log(ed)\le\sqrt{a^{2-\alpha}\log(ed)}$, using~$h_s\le B/s$. Otherwise put~$u=c\log(en)s/B$. For~$0\le Y\le h_s$, $\log\E e^{u(Y-\E Y)}\le u^2e^{uh_s}\E Y^2/2$. By~\eqref{eq:cgflux-par} the sum of these bounds is at most
+\begin{equation*}
+ C_\pi u^2 e^{u h_s} V_B/s^2
+ \le C_\pi\log^2(en)\,(en)^c V_B/B^2\lesssim_\pi\log(ed)
+\end{equation*}
+for small~$c$. Summing exponentials over at most~$4d$ faces gives an expected centered maximum at most~$C_\pi B\log(ed)/(s\log(en))\lesssim_\pi e_*/s$. Add the means to obtain~\eqref{eq:cgflux-count}.
+
+\subsubsection{Restoring and exchanging rows}
+Split~$\rho=\sum_i\rho_i$ in~$K$ and write~$x=X-U_i$. By independence and~$\PP(U_i=0)\ge1-\pi$, we have~$\mathcal L(x)\le(1-\pi)^{-1}\mathcal L(X)$ for nonnegative integrands.
+
+When row~$i$ is empty, drop its empty probability and integrate~$v$ against~$t\rho_i$ at a factor~$1/t$. This restores the row. If~$x\le P$ and~$x+v\not\le P+s$, the first maximizer~$j$ of~$x+v-P$ has~$v_j>s$. This choice depends only on the restored sum, so adding the rows gives at most
+\begin{equation*}
+ t^{-1}\E\max_j\sum_i w(U_i)\ind_{\{|U_{ij}|>s\}}\le C_\pi\omega(s)/t\,.
+\end{equation*}
+On~$U_i=y\ne0$ integrate~$tw(v)\rho_i(dy)\rho_i(dv)$ over~$x+y\le P$, $x+y+v\not\le P+s$. If~$x\not\le P+s/4$, the first maximizer~$j$ of~$x-P$ has~$y_j<-s/4$. After deletion domination this coordinate is common to all rows. Use~$\int w\,d\rho_i\le p_i h_s$ and the second line of~\eqref{eq:cgflux-count} to get~$O_\pi(t\omega(s))$.
+
+Otherwise~$x\le P+s/4$. Since~$x+y+v$ is the midpoint of~$x+2v$ and~$x+2y$, at least one endpoint exceeds~$P+s$ in some coordinate. After deletion domination take~$P'=P+s/4$, $s'=3s/4$. Integrating out the unused point gives the images under doubling of
+\begin{equation*}
+ \sum_i p_i w(z)\rho_i(dz),\qquad
+ \sum_i a_i\rho_i(dz),\qquad a_i=\int w(v)\rho_i(dv)\le p_i h_s\,.
+\end{equation*}
+Divide both image measures by~$C_4\pi$, where~$C_4=2^{\alpha+5}$. Both densities relative to~$\rho$ belong to~$\mathcal W_{s'}$. The first original density is at most~$\pi w$, so its normalized image vanishes below~$2B$ and satisfies~$w_1(2z)\le2^\alpha w(z)/C_4\le h_{s'}$. Double the components in~\eqref{eq:cgflux-mom} and use
+\begin{equation*}
+ w_1(2z)\E[\|2F\|\mid z]\le (2^{\alpha+1}/C_4)C_*\widetilde T,\qquad
+ C_4^{-1}\max\{(2s/s')^2,4,2\}\le1\,.
+\end{equation*}
+For the second, $a_i\le\pi h_s$ gives density at most~$2^\alpha h_s/C_4\le h_{s'}$. Keep the row label and double its marks. The small error is at most~$2\widetilde T$, and~$a_i\le\pi$ suffices for both error integrals. For the first component, \eqref{eq:cgflux-p} with~$a_i^*=p_i h_s$ gives~$CV_B/(\pi(s')^2)$ after normalization, absorbed by~$C_*\ge C/\pi$.
+
+Taking~$\mathcal K(s)=\sup_P\sup_{w\in\mathcal W_s}K(P,s;w)$ gives
+\begin{equation*}
+ \mathcal K(s)\le C_\pi\omega(s)/t+C_5\pi\,\mathcal K(3s/4)\,.
+\end{equation*}
+Each image contributes a factor~$tC_4\pi/(1-\pi)$, so~$C_5=4C_4$ suffices. Choose~$\pi$ with~$C_5\pi(4/3)^2<1/2$ before fixing~$C_b,C_*$. Since~$\mathcal K(s)\le\rho(\R^{p'})<\infty$ and~$\omega(3s/4)\le(4/3)^2\omega(s)$, iteration proves~\eqref{eq:cgflux-main}.
+
+\subsection{Truncating the weighted marks}\label{sec:cgweights}
+
+In the setting of Section~\ref{sec:cgflux} take any clipping level~$\sigma\ge e_*$, with no upper bound. Write~$v_j^c=(-\sigma)\vee(v_j\wedge\sigma)$ and put
+\begin{equation*}
+ h(v)=1\wedge\frac{B}{\|v\|\wedge\sigma}=\frac{B\wedge\sigma}{\|v\|\wedge\sigma}\qquad(\|v\|>B)\,.
+\end{equation*}
+Extend weights by zero elsewhere. Group points by norm in bands~$I_r=(r,2r]$, $r=2^jB$, $j\ge0$. Order the two bands by~$r\le R$ and put~$a_{rR}=(r\wedge\sigma)/(R\wedge\sigma)$. Within a single band we keep the given order. The two symmetric differences will require the following images of the pair measure. For deterministic measurable~$0\le k_i(y,z)\le1$ define
+\begin{equation}\label{eq:cgweights-push}
+ \int\varphi\,d\gamma_\sigma
+ =\sum_{r\le R}\sum_i\iint_{I_r\times I_R}
+ a_{rR} k_i(y,z)\sum_{\pm}
+ \big[\varphi(\pm2z)+\varphi(\pm4y/a_{rR})\big]\,\rho_i(dy)\rho_i(dz)\,.
+\end{equation}
+The first images may also be~$\pm z$. For some~$C_2$ depending only on~$\alpha$,
+\begin{equation}\label{eq:cgweights-density}
+ w=(C_2\pi)^{-1}\,d\gamma_\sigma/d\rho\le h\,.
+\end{equation}
+We retain the density in~\eqref{eq:cgweights-density} because its source determines the conditional marks used below. For this weight or any smaller deterministic nonnegative weight~$w$,
+\begin{align}
+ \E\Big\|\sum_i\big[w(U_i)U_i^c-\E(w(U_i)U_i^c)\big]\Big\|
+       &\lesssim_\pi e_*,\label{eq:cgweights-lin}\\
+ \max_j\int w(v)|v_j-v_j^c|\,\rho(dv)&\lesssim_\pi e_*\,.\label{eq:cgweights-tail}
+\end{align}
+For squares and crossings we allow either~$w_i=w$ for all rows or separate deterministic weights
+\begin{equation}\label{eq:cgweights-extra}
+ 0\le w_i(v)\le p_i h(v)\,.
+\end{equation}
+For example, $a_i=\int(\|z\|\wedge\sigma)w(z)\rho_i(dz)\le(B\wedge\sigma)p_i$ by~\eqref{eq:cgweights-density}, so we may take~$w_i(v)=a_i/(\|v\|\wedge\sigma)$ on~$\|v\|>B$. In either case
+\begin{equation}\label{eq:cgweights-sq}
+ \E\max_j\sum_i w_i(U_i)|U_{ij}^c|^2+
+ \max_j\sum_i\int w_i(v)|v_j^c|^2\,\rho_i(dv)
+ \lesssim_\pi e_*\sigma\,.
+\end{equation}
+This also holds with every~$w_i$ replaced by the common density~$d(\sum_i w_i\rho_i)/d\rho$. For fixed~$c>0$, $d_0\ne0$ and~$s=c\sigma$,
+\begin{equation}\label{eq:cgweights-flux}
+ \sum_i\int w_i(v)\PP\{X\le P,\ X+d_0v\not\le P+s\}\,\rho_i(dv)
+ \lesssim_{\pi,c,d_0}\frac{e_*}{t\sigma}\,.
+\end{equation}
+The constants are uniform in~$t,\tau,\sigma,P$.
+
+\subsubsection{Combining the bands above the cutoff}
+Set~$\Sigma=\sigma\vee B$. On the support of~$\rho$ we have~$h(v)=B/(\|v\|\wedge\Sigma)$, and replacing~$\sigma$ by~$\Sigma$ leaves~$a_{rR}$ unchanged. For~$j_*=\lceil\log_2(\Sigma/B)\rceil$, merge the bands starting at~$r_*=2^{j_*}B\in[\Sigma,2\Sigma)$ into one band of scale~$\Sigma$. Keep the original lower endpoint for every earlier band, even one straddling~$\Sigma$. Thus with scales~$x\le y$ we have~$a_{rR}=x/y$. If both points are in the last band, drop their ordering for an upper bound.
+
+The row and total masses at scale~$x$ are at most~$\pi(B/x)^\alpha$ and~$C\ell'x^{-\alpha}$. Drop~$k_i\le1$ for this upper bound. First integrate the other point in the same row, then sum the source measures over rows. Use symmetry and homogeneity only for this sum. For the larger and smaller sources, respectively, this bounds the densities by
+\begin{align*}
+ 2\cdot2^\alpha(x/y)\pi(B/x)^\alpha&=2^{\alpha+1}\pi(B/y)(B/x)^{\alpha-1}\,,\\
+ 2(4y/x)^\alpha(x/y)\pi(B/y)^\alpha&=2\cdot4^\alpha\pi(B/y)(B/x)^{\alpha-1}\,.
+\end{align*}
+For~$y<\Sigma$ the output radius lies in~$(2y,8y]$, or in~$(y,8y]$ if we use~$\pm z$ in place of~$\pm2z$. This change only decreases the first bound. At fixed output~$v$ at most four such scales contribute, with~$B/y\le8h(v)$. For~$y=\Sigma$ use~$B/y\le h(v)$.
+
+Since~$\alpha>1$, $\sum_x(B/x)^{\alpha-1}\le1+(1-2^{1-\alpha})^{-1}$ including the last band. As~$2(4\cdot8+1)\cdot2<200$, we obtain~\eqref{eq:cgweights-density} with~$C_2=200(2^\alpha+4^\alpha)/(1-2^{1-\alpha})$.
+
+\subsubsection{Truncated moments and the tail above the cutoff}
+For~$\phi_\Sigma(u)=|u|^2\wedge(\Sigma|u|)$ we claim a decomposition~$v=A+F+D$ under~$w\rho$ with
+\begin{align}
+ \max_j\int w(v)\phi_\Sigma(A_j)\,\rho(dv)&\lesssim_\pi V_B,\notag\\
+ \max_j\int w(v)F_j^2\,\rho(dv)&\lesssim_\pi\widetilde V,\qquad
+ w(v)\|F\|\lesssim_\pi\widetilde T,\notag\\
+ \int w(v)\|D\|\,\rho(dv)&\lesssim_\pi e_*\,.
+ \label{eq:cgweights-mom}
+\end{align}
+Here~$\|A\|\le2\|v\|$. For row weights use~$\sum_i\int w_i\,d\rho_i$ and the individual~$w_i$ in the pointwise bound.
+
+In~\eqref{eq:cgweights-push}, given~$v=c'u$ retain the source~$u$, multiplier~$c'$ and row~$i$. Draw the marks from their conditional law given~$i,u$ and take~$(A,F,D)=c'(W_i,F_i,D_i)$. For a minorant keep the same conditional law given~$v$. At scale~$x<\Sigma$, $\|W_i\|\le4x$, so~$\int_{\rm band} W_{ij}^2\,d\rho_i\lesssim x^{2-\alpha}/n$ by the coordinate tail. If the source itself is in the last band then~$|c'|\le4$ and
+\begin{equation*}
+ \int\phi_\Sigma(W_{ij})\,d\rho_i
+ \lesssim n^{-1}\left[\int_0^\Sigma u^{1-\alpha}\,du+
+                 \Sigma\int_\Sigma^\infty u^{-\alpha}\,du\right]
+ \lesssim\Sigma^{2-\alpha}/n\,.
+\end{equation*}
+The two integrals use~$\alpha<2$ and~$\alpha>1$, respectively. The source bound is uniform in the row. For a source of scale~$y$ the multiplier is bounded by two. For a source of scale~$x$ it is~$4y/x$, whose square enters the moment bound. Multiplying by~$x/y$ and the total mass of the other point gives, respectively,
+\begin{equation*}
+ C_\pi\frac{\ell'}n\frac{x}{y}x^{-\alpha}y^{2-\alpha},
+ \qquad
+ C_\pi\frac{\ell'}n\frac{x}{y}(y/x)^2y^{-\alpha}x^{2-\alpha}\,.
+\end{equation*}
+Both are~$C_\pi(\ell'/n)x^{1-\alpha}y^{1-\alpha}$. Summing the two geometric series gives~$O_\pi(V_B)$.
+
+For the smaller source the squared multiplier leaves a factor of order~$y/x$ after weighting. Sum~$\sum_{y\ge x}(y/x)\pi(B/y)^\alpha\lesssim\pi$ within the row. This includes the multiplier~$4\Sigma/x$ when only the larger point is in the last band. For the larger source use~$a_{rR}\le1$ and the other point's total mass~$p_i\le\pi$. This bounds the small error integral. Since~$\|u\|\ge x$ and~$|c'|\le4\Sigma/x$,
+\begin{equation*}
+ w(v)|c'|\le\frac{B|c'|}{\|v\|\wedge\Sigma}
+ =\max\left\{\frac{B}{\|u\|},\frac{B|c'|}{\Sigma}\right\}
+ \le4B/x\le4\,.
+\end{equation*}
+Hence~$w(v)\|F\|\le4\widetilde T$. For the large error the first power suffices, since~$(x/y)|c'|\le4$ and the other mass is at most~$\pi$.
+
+For~\eqref{eq:cgweights-extra} use the original decomposition and drop the weights on the errors. The first bound follows from~$\sum_i p_i\lesssim\ell'B^{-\alpha}$ and~$\sum_{x\le\Sigma}(B/x)x^{2-\alpha}/n\lesssim B^{2-\alpha}/n$. For the aggregate density retain the source row conditionally, using~$\|F\|\le\widetilde T$. This proves~\eqref{eq:cgweights-mom}. For the clipping error,
+\begin{align*}
+ |v_j-v_j^c|&\le |A_j|\ind_{\{|A_j|>\sigma/3\}}+|F_j|\ind_{\{|F_j|>\sigma/3\}}+\|D\|\\
+ &\le 3[\phi_\Sigma(A_j)+F_j^2]/\sigma+\|D\|\,.
+\end{align*}
+Since~$V_B+\widetilde V\lesssim e_*^2/\log(ed)$ and~$\sigma\ge e_*$, integration gives~\eqref{eq:cgweights-tail}.
+
+For~\eqref{eq:cgweights-flux} increase~$|d_0|$ to at least one without changing sign and reduce~$c$ to at most one. A crossing persists at the same face. Push the weighted measure to~$v'=d_0v$, keeping~$\|v'\|>s$. Since~$\|v\|\wedge\sigma\ge s/|d_0|$, symmetry and homogeneity bound the density by~$|d_0|^{\alpha+1}h_s$.
+
+Multiply all components by~$d_0$. As~$s\le\Sigma$, $1\wedge(d_0 A_j/s)^2\le d_0^2\phi_\Sigma(A_j)/s^2$. Thus by~\eqref{eq:cgweights-mom} division by~$C_\pi|d_0|^{\alpha+2}$ gives a density in~$\mathcal W_s$. Using~\eqref{eq:cgflux-main} and~$\sigma\ge e_*$ gives the constant~$C_\pi(1\vee|d_0|)^{\alpha+2}(1\vee c^{-2})$ for the original parameters.
+
+\subsubsection{Independent sums after clipping}
+Write~$C(v)=v^c$ and split the clipped point into
+\begin{equation*}
+ A'=C(A),\qquad F'=C(A+F)-C(A),\qquad D'=C(v)-C(A+F)\,.
+\end{equation*}
+By the contraction property, each coordinate of~$A',F',D'$ is bounded in modulus by the corresponding magnitude in~$A,F,D$ and by~$2\sigma$. Given~$U_i$, take means for the linear terms and use~$(A'_j+F'_j+D'_j)^2\le3[(A'_j)^2+(F'_j)^2+(D'_j)^2]$ for squares. Both~$|D'_j|$ and~$|D'_j|^2/\sigma$ are at most~$2\|D\|$, with expected weighted total~$O_\pi(e_*)$.
+
+For~$H=A',F'$ we need bounds on two sums of independent variables. Their summands are~$w_i(U_i)\E[H_j\mid U_i]$ for the linear term and~$w_i(U_i)\E[H_j^2\mid U_i]/\sigma$ for the quadratic term. The first two columns below apply to both sums by conditional Jensen, $w_i\le1$ and~$H_j^4/\sigma^2\le4H_j^2$. The last column bounds the sum of means for the quadratic term.
+\begin{equation*}
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{c|ccc}
+ &\text{individual bound}&\text{sum of variances}&\sum_i\E[w_i(U_i)H_j^2]/\sigma\\[1.35pt] \hline
+ F'&C_\pi\widetilde T&C_\pi\widetilde V&C_\pi\widetilde V/\sigma\\
+ A'&CB&C_\pi V_B&C_\pi V_B/\sigma
+\end{array}
+\end{equation*}
+Indeed~$w_i\|A'\|\le2B$, $(A'_j)^2\le\phi_\Sigma(A_j)$ and~\eqref{eq:cgweights-mom} controls the errors. Apply Bernstein to~$F'$ and to~$A'$ if~$B\log(ed)\le\sqrt{a^{2-\alpha}\log(ed)}$. Otherwise use~$u=c_0\log(en)/B$ for~$A'$. By~\eqref{eq:cgflux-par}, for small~$c_0$ the centered log moment generating function is at most~$C_\pi u^2e^{CuB}V_B\lesssim_\pi\log(ed)$. Summing over signed coordinates gives~$O_\pi(B\log(ed)/\log(en))=O_\pi(e_*)$ for the expected centered maximum as in~\eqref{eq:cgflux-count}.
+
+For the squares add back the means and multiply by~$\sigma$. For the deterministic integrals apply~\eqref{eq:cgweights-mom} directly, without the Bernoulli factor~$t$. This proves~\eqref{eq:cgweights-lin} and~\eqref{eq:cgweights-sq} uniformly for~$0<t\le1$.
+
+\subsection{Integrating a crossing with a random weight}\label{sec:cgcost}
+
+We now take the clipping level to be the scale of the remaining stable component. In the setting of Section~\ref{sec:cgflux} write
+\begin{equation*}
+ e_*\le\sigma=(1-t)^{1/\alpha}\le1,\qquad x=(X-P)/\sigma,\qquad u=v/\sigma\,.
+\end{equation*}
+Use the independent unit stable process of Section~\ref{sec:cgcount} with intensity~$\nu^+\ge\rho$. Write~$T_j(x)=x_j+Z_j$, $D_j=1\vee A_j$ and~$m_D(x)=\max_j T_j(x)/D_j$. Here~$A_j,D_j$ again refer to the square sum and scale on face~$j$ of the stable process. At~$x+u$ we select active faces anew but still form the denominators and counts from the original base points.
+
+\subsubsection{A moment bound for the cutoffs}
+Take~$e_0=1/32$ and~$100\epsilon<e_0$. With the active set~$J_{e_0}(x)$ of Section~\ref{sec:cgcount} put
+\begin{equation*}
+ \mathcal P_0(x)=1+W_{e_0}^*(x)+\sum_{\eta=1,1/2,\ldots}\eta^{\alpha+1}N_{\eta/8}(x),
+ \qquad \mathcal P(x)=C\mathcal P_0(x)^{50}\,.
+\end{equation*}
+By~\eqref{eq:cgcount-moment} and Minkowski's inequality the series has~$L^q$ norm at most~$C_q\sum_\eta\eta$. Thus~\eqref{eq:cgcount-floor-weight} gives~$\sup_x\E\mathcal P(x)^q\le C_q$ for fixed~$q\ge1$. In~\eqref{eq:cgone-main} multiply the restricted measure by~$\tau_0^\alpha$. Using the bound proved at the end of Section~\ref{sec:cgone}, the same argument at order~$50q$ gives
+\begin{equation*}
+ \int\E[\ind_{G_z}\mathcal P(x+z)^q]\,\nu^+(dz)\le C_q\tau_0^{-\alpha},
+ \qquad \tau_0=[(1+2/\delta)\vee(2C_0)]^{-1}
+\end{equation*}
+for~$G_z$ at width~$e_0$ and parameters~$\delta,C_0$.
+
+A nonzero~$\chi^+_{I,\eta}(x)$ requires one or two labels counted by~$N_{\eta/8}$ and, for~$\eta<1$, an active face with~$m_j\le2\eta$. Hence
+\begin{equation*}
+ \sum_{I,\eta}C\eta^{-6}\ind_{\{\chi^+_{I,\eta}(x)>0\}}
+ \le C\sum_{\eta\gtrsim1/W_{e_0}^*}\eta^{-6}(N_{\eta/8}+N_{\eta/8}^2)
+ \le\mathcal P(x)\,.
+\end{equation*}
+Indeed~$N_{\eta/8}\le\eta^{-\alpha-1}\mathcal P_0$, so the dyadic sum is at most~$C\mathcal P_0^2(W_{e_0}^*)^{8+2\alpha}$. At fixed~$x$, if~$\chi^+_{I,\eta}(x)>0$, then~$m_D(x)\le10\epsilon$ and each~$E\in\mathcal A_{I,\eta}$ contains a face~$j$ with~$T_j(x)/D_j\ge-10\epsilon$. These witnesses lie in~$J_{10\epsilon}(x)\subseteq J_{e_0}(x)$. The count only requires that each~$E$ meet~$J_{e_0}(x)$.
+The quantity~$\mathcal P(x)$ also bounds~$W_{e_0}^*$ times the number of distinct labels maximizing the absolute base component on an active face, since each has relative size at least~$1/W_{e_0}^*$.
+
+\subsubsection{A large displacement}
+For small~$d_0>0$ and large~$C_0'$ depending only on~$\epsilon$ let
+\begin{equation*}
+ \mathcal L(x,u)=\{\exists j:\ |u_j|\ge d_0D_j,\ T_j(x)\ge-C_0'|u_j|\}\,.
+\end{equation*}
+Take~$w\rho$ with~$w$ as in~\eqref{eq:cgweights-density} or any nonnegative minorant, or take~$\sum_i w_i\rho_i$ with~\eqref{eq:cgweights-extra}. Apply a fixed dilation~$v\mapsto cv$, $|c|\ge1$, including~$c=1$. In this estimate~$v$ denotes the output of the dilation, $u=v/\sigma$ and~$w$ the new density relative to~$\rho$.
+
+Fix an integer~$q>\alpha/(\alpha-1)$ depending only on~$\alpha$. Then~$\xi=\alpha/q$ satisfies~$1+\xi<\alpha$ for the time integral in Section~\ref{sec:cgclose}. Put~$\mathcal C_t=e_* /(t\sigma^{1+\xi})$. Since~$\sigma\le1$, we have~$e_* /(t\sigma)\le\mathcal C_t$. At either endpoint~$a'=x,x+u$,
+\begin{equation}\label{eq:cg-cost}
+ \int w(v)\E\!\left[\ind_{\{m_D(a')\le e_0\}}\ind_{\mathcal L(a',u)}
+ \mathcal P(a')\right]\,\rho(dv)\lesssim_{\pi,c}\mathcal C_t\,.
+\end{equation}
+
+We estimate the mass of the event by fixing the stable process, then its weighted moment by fixing~$X$. In the first estimate omit~$\mathcal P$. If~$m_D(x)\le2e_0$, a witness at either endpoint gives~$T_j(x)\ge-(C_0'+1)|u_j|$. The threshold~$P'=P-\sigma Z+2e_0\sigma D$ is now fixed independently of the rows. We have~$X\le P'$ and
+\begin{equation*}
+ P'_j-X_j\le 2e_0\sigma D_j+(C_0'+1)|v_j|,\qquad |v_j|\ge d_0\sigma D_j\,.
+\end{equation*}
+For~$C'>2e_0/d_0+C_0'+2$ one of~$X\pm C'v$ crosses~$P'+d_0\sigma$. Apply~\eqref{eq:cgweights-flux} before dilation with multipliers~$\pm C'c$ to obtain~$C_{\pi,c}e_* /(t\sigma)$.
+
+If~$m_D(x)>2e_0$, only~$a'=x+u$ can contribute. At the first maximizing face of~$m_D(x)$, chosen before insertion, we have~$|v_j|>e_0\sigma$. For any such coordinate we clip before dilation, using for~$v=cz$ and~$c'>0$ the bound
+\begin{equation*}
+ \ind_{\{|v_j|\ge c'\sigma\}}\le\frac{|c|^2(|z_j|\wedge\sigma)^2}{[(1\wedge c')\sigma]^2}\,.
+\end{equation*}
+The deterministic integral in~\eqref{eq:cgweights-sq} gives~$O_{\pi,c,c'}(e_*/\sigma)$.
+
+For the integral with~$\mathcal P^q$ fix~$X$ instead. Tonelli's theorem allows either order. On~$\|v\|\ge d_0\sigma$, homogeneity and~$h$ before dilation give~$w(v)\le |c|^{\alpha+1}B/(d_0\sigma)$. Use this bound and~$\rho\le\nu^+$.
+
+At~$x$, scaling to~$(1\vee C_0')v/\sigma$ bounds the event intensity on~$\mathsf E_{e_0}$ by~$[(1\vee C_0')/\sigma]^\alpha M_{d_0}$. Use~\eqref{eq:cgcount-cross} and H\"older's inequality. At~$x+u$, scaling to~$v/\sigma$ gives~$\sigma^{-\alpha}$ times the restricted integral from~\eqref{eq:cgone-main} with~$\delta=d_0$, $C_0=C_0'$. Including the density bound gives~$C_{\pi,c,q}(B/\sigma)\sigma^{-\alpha}$ at either endpoint.
+
+H\"older's inequality on the same joint measure restricted to the two events in~\eqref{eq:cg-cost} gives
+\begin{equation*}
+ C_{\pi,c,q}\left(\frac{e_*}{t\sigma}\right)^{1-1/q}
+ \left(\frac B\sigma\sigma^{-\alpha}\right)^{1/q}
+ \lesssim_{\pi,c}\mathcal C_t\,,
+\end{equation*}
+since~$Bt\lesssim_\pi e_*$. The dependence on~$|c|$ is at most polynomial.
+
+\paragraph{Application to pairs.}
+For points~$y,z$ in bands~$I_r,I_R$ with~$r\le R$, we now use~$u,v$ for their displacements in stable units. Define the enlarged displacements~$U,V$ by
+\begin{equation*}
+ \theta=\frac{r\wedge\sigma}{R\wedge\sigma},\qquad
+ u=y/\sigma,\quad v=z/\sigma,\qquad U=4u/\theta,\quad V=2v\,.
+\end{equation*}
+The images of~$\theta\sum_i\rho_i(dy)\rho_i(dz)$ under the maps to~$\pm\sigma U$ and~$\pm\sigma V$ sum over the bands to~\eqref{eq:cgweights-push} with~$k_i=1$. Thus~$4/\theta$ enters the density before we apply~\eqref{eq:cg-cost}. At~$x+v$ use~$\pm z$ in place of~$\pm2z$.
+
+There is also a direct bound at the smaller step~$x+u$ in the range~$\|u\|\gtrsim1$. This restriction applies only to the following estimate. Then~$\theta\gtrsim1$ and~$\|z\|>R\ge r\ge\|y\|/2$. Retain~$y$ and bound the mass of~$z$ by~$q_i(c\sigma)$ for fixed small~$c>0$. Taking~$q_i=p_i$ below~$B$, we get
+\begin{equation*}
+ q_i(c\sigma)\lesssim\pi h_\sigma,\qquad
+ \sum_i q_i(c\sigma)\lesssim\ell'B^{-\alpha}h_\sigma\,.
+\end{equation*}
+After constant normalization these are the row bounds in~\eqref{eq:cgflux-p}. For a preselected coordinate use the second line of~\eqref{eq:cgflux-count} at a fixed multiple of~$\sigma$. For crossings, \eqref{eq:cgflux-p} and the error moments give~\eqref{eq:cgflux-mom} at scale~$\sigma$. Under fixed dilation by~$M\ge1$ and a change to~$s=c'\sigma$, the first integrand grows by at most~$1\vee(M/c')^2$ and the density bound by at most~$M^\alpha$. After further constant normalization apply~\eqref{eq:cgflux-main}. Higher moments need only the density bound~$O(B/\sigma)$. No individual tail bound by~$p_i h_\sigma$ is needed.
+
+For the row exchange in Section~\ref{sec:cgclose} we will instead integrate a weighted displacement in the other variable, giving~\eqref{eq:cgweights-extra} with no lower bound on the step at which we evaluate the cutoff. We may restrict the pairs deterministically or reverse their order. For a deleted row use domination by~$(1-\pi)^{-1}$ on nonnegative integrands.
+
+\subsection{Mixed differences at arbitrary displacements}\label{sec:cgmixed}
+
+The convexity comparison for~$F_a$ holds on a small ball. We clip the displacements for that comparison, then bound the change in the indicators. The functions~$\Psi_\iota$ are globally convex.
+
+For~$\iota=(I,\eta)$ from Section~\ref{sec:cglocal} write~$\int f_\iota\,d\beta=\sum_{I,\eta}C\eta^{-6}f_\iota$, without taking expectations. Choose the measurable subgradient~$g_\iota$ of~$\Psi_\iota$ described there. By duality for~$\|\cdot\|_D$ the Lipschitz bound gives~$\sum_j D_j|g_{\iota,j}|\le1$. Put
+\begin{equation*}
+ h_\iota=\Psi_\iota\wedge1,\quad
+ R_\iota(x,u)=\Delta_u\Psi_\iota(x)-g_\iota(x)\cdot u,\quad
+ u^c_j=(-1)\vee(u_j\wedge1)\,.
+\end{equation*}
+Thus~$(z/\sigma)^c=z^c/\sigma$ for clipping at the two respective levels.
+
+Let~$S(x,u)=\mathcal L(x,u)^{\rm c}$. In this local comparison take~$\kappa=\epsilon/1000$, $d_0=\kappa/200$ and~$C_0'=10^5/\kappa$. If~$|u_j|\ge d_0D_j$ on~$S(x,u)$, then~$T_j(x)<-C_0'|u_j|\le-500D_j$. Thus
+\begin{equation*}
+ S(x,u)\ \Longrightarrow\
+ \begin{cases}
+ |u_j|\le\kappa D_j/100,&|T_j(x)|\le200D_j,\\
+ |u_j|\le |T_j(x)|/100,&T_j(x)<-200D_j\,.
+ \end{cases}
+\end{equation*}
+On~$S(x,u)$ with~$m_D(x)\le10\epsilon$ the second group stays below~$-100D_j$. The normalized maximum stays below one with or without its displacement. Setting that displacement to zero preserves~$\Psi_\iota$ by~\eqref{eq:cglocal-locality} applied in both directions, using each endpoint as center and the bound for maxima up to one proved in Section~\ref{sec:cglocal}. The subgradient at~$x$ vanishes on this group. The first group moves by at most~$\kappa/100$ in~$\|\cdot\|_D$. Thus by~\eqref{eq:cglocal-norm} and Lipschitz continuity, if~$\chi_\iota(x)>0$ and~$S(x,u)$,
+\begin{equation*}
+ \Psi_\iota(x+u)=h_\iota(x+u),\qquad 0\le R_\iota(x,u)\le C\,.
+\end{equation*}
+The bounds still hold for the sum of two such displacements, since even twice the allowed motion leaves each far face below~$-100D_j$. If~$S(x,u)$ holds, then so does~$S(x,cu)$ for any scalar~$c$ with~$|c|\le1$, since any witness for~$\mathcal L(x,cu)$ would also witness~$\mathcal L(x,u)$. For a pair of bands we test~$S(x,U)$ and~$S(x,V)$ on the enlarged steps themselves. In particular the variable factor~$4/\theta$ belongs inside the map in~\eqref{eq:cgweights-push}.
+
+Let~$\mathcal W$ consist of the normalized densities in~\eqref{eq:cgweights-density} and all their nonnegative minorants. Set
+\begin{equation}\label{eq:cg-J}
+ J(w)=\int w(z)\E\int\chi_\iota(x)
+ \ind_{S(x,z/\sigma)}R_\iota(x,z/\sigma)\,d\beta\,\rho(dz),
+ \qquad J_*=\sup_{w\in\mathcal W}J(w)\,.
+\end{equation}
+Since~$\mathcal P(x)$ bounds the cutoff sum, averaging first over the stable process gives~$J_*\le C\rho(\R^{p'})<\infty$. We prove
+\begin{equation}\label{eq:cg-mixed}
+ \sum_i\iint\E|\Delta_{y/\sigma}\Delta_{z/\sigma}F(x_i^-)|\,\rho_i(dy)\rho_i(dz)
+ \le C\pi J_*+C_\pi\mathcal C_t,\qquad x_i^-=(X-U_i-P)/\sigma\,.
+\end{equation}
+Apply deletion domination to the absolute mixed difference in~\eqref{eq:cg-mixed}, replacing~$x_i^-$ by the common~$x$ at cost~$(1-\pi)^{-1}$. Fix~$X,y,z$ and condition on the base points~$a$. Since~$F=\E_a F_a$, it suffices to bound the absolute mixed difference of~$F_a$ and then average. The radial marks retain their product law, and~$\chi_\iota(x)$ stays inside the radial expectation.
+
+Split by band order, taking~$u,v,U,V,\theta$ from Section~\ref{sec:cgcost}. For the clipped difference, Lemma~\ref{lem:local-convex-differences} gives the weight~$\theta$ in~\eqref{eq:cgweights-push}. When both~$r/\sigma$ and~$\theta$ are small, a strip estimate in one radial mark recovers this factor in the clipping error.
+
+\subsubsection{A local second difference}
+\begin{lemma}[Mixed differences under local convexity]\label{lem:local-convex-differences}
+Let~$\Psi$ and~$G$ be real-valued functions on an open convex neighborhood of~$x$ in a finite-dimensional real vector space.
+Suppose that~$\Psi+G$ and~$\Psi-G$ are convex there.
+There is an absolute constant~$C$ such that for~$0<\theta\le1$ and all~$u,v$ with~$x\pm2v$ and~$x\pm4u/\theta$ in this neighborhood,
+\begin{equation*}
+ |\Delta_u\Delta_v G(x)|
+ \le C\theta\big[\delta^2_{2v}\Psi(x)+\delta^2_{4u/\theta}\Psi(x)\big]\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Apply the secant argument of Lemma~\ref{lem:convex-plane-increments} to~$w\mapsto(\Psi\pm G)(x+w)$ with steps~$u,v$. For~$b=2/\theta$ and~$a=2bu$, the four endpoints lie in the translated domain by hypothesis. Subtract the mixed differences and divide by two. Averaging the bounds cancels the second differences of~$G$.
+\end{proof}
+
+We apply the lemma with steps clipped in the ratio~$\theta$. This keeps the length of the enlarged first step bounded in~$\|\cdot\|_D$ even as~$\theta$ tends to zero. Given the base points, put
+\begin{equation*}
+ \bar u_j=\operatorname{clip}_{\theta\kappa D_j}(u_j),\qquad
+ \bar v_j=\operatorname{clip}_{\kappa D_j}(v_j)\,.
+\end{equation*}
+Neither displacement depends on the radial marks. In~$d\beta$ take the constant at least as large as in~\eqref{eq:cglocal-core}. Keep the cutoffs fixed at~$x$ inside the radial average
+\begin{equation*}
+ \Psi_x(w)=\E_s\int\chi_\iota(x)\Psi_\iota(w)\,d\beta\,.
+\end{equation*}
+For~$\eta<1$ a nonzero cutoff requires~$2\eta\ge\min_j m_j>0$.
+At each remaining scale the square sums give only finitely many labels above the slope threshold.
+The conditional test~$F_a$ is continuous since each face has a nonzero slope in a mark with continuous density.
+Summing~\eqref{eq:cglocal-core} and using~$\nabla^2 F_a=\sum_\eta\Gamma_{\eta,a}$, we find that every directional second derivative of~$\Psi_x\pm F_a$ is nonnegative in distributions on the~$\|\cdot\|_D$ ball of radius~$\epsilon/8$ about~$x$.
+Convolution with a nonnegative smooth approximate identity on smaller balls and passage to the limit by continuity give convexity there. The displacements~$\pm2\bar v$ and~$\pm4\bar u/\theta$ have norm~$\|\cdot\|_D$ at most~$4\kappa<\epsilon/8$. Lemma~\ref{lem:local-convex-differences} gives
+\begin{equation*}
+ |\Delta_{\bar u}\Delta_{\bar v} F_a(x)|
+ \le C\theta\,\E_s\int\chi_\iota(x)
+ [\delta^2_{2\bar v}\Psi_\iota(x)+\delta^2_{4\bar u/\theta}\Psi_\iota(x)]\,d\beta\,.
+\end{equation*}
+When~$\chi_\iota(x)>0$ and~$S(x,V)$, $\delta^2_{2\bar v}\Psi_\iota(x)=\delta^2_V\Psi_\iota(x)$ since clipping leaves near faces unchanged and far faces stay below~$-100D_j$ for both signs. The same holds for~$4\bar u/\theta$ on~$S(x,U)$. For either output~$W=U,V$ we then have
+\begin{equation*}
+ \delta^2_W\Psi_\iota(x)=R_\iota(x,W)+R_\iota(x,-W)\,.
+\end{equation*}
+Both remainders are nonnegative and~$S$ is invariant under sign reversal. On~$\mathcal L(x,W)$ the clipped second difference is bounded by Lipschitz continuity. Summing the cutoffs there gives at most~$C\theta\mathcal P(x)$ with~$m_D(x)\le2\epsilon$.
+
+For either band order the factor~$\theta$ is exactly~$a_{rR}$ in~\eqref{eq:cgweights-push}. The images of the two signs therefore integrate the remainders against~$C_2\pi w\rho$ with~$w\in\mathcal W$. By~\eqref{eq:cg-J} their contribution is at most~$C\pi J_*$. The exceptional terms cost~$C_\pi\mathcal C_t$ by~\eqref{eq:cg-cost}.
+
+\subsubsection{Removing the clipping}
+With the base points fixed, use~$f(x)=\ind_{\{m_D(x)\le0\}}$ locally for the rectangle indicator. The error for~$F_a$ is bounded by the radial expectation of the absolute value of
+\begin{equation*}
+ \Delta_u\Delta_v f(x)-\Delta_{\bar u}\Delta_{\bar v}f(x)\,.
+\end{equation*}
+For every~$0<\theta\le1$, clipping preserves the indicator at each of the four corners if~$m_D(x)\le4\epsilon$ and both~$S(x,U)$ and~$S(x,V)$ hold. Indeed, on faces with~$T_j(x)\ge-200D_j$ we have~$|u_j|\le\theta\kappa D_j/400$ and~$|v_j|\le\kappa D_j/200$, so neither step is clipped there. All lower faces stay negative at every corner with or without clipping. First consider~$r/\sigma\ge\kappa/100$ or~$\theta\ge1/10$. Then~$\theta\ge\min\{\kappa/100,1/10\}$, so inserting the weight~$\theta$ costs a bounded factor. When~$m_D(x)\le4\epsilon$, a nonzero error requires at least one enlarged step to fail~$S$, so~\eqref{eq:cg-cost} applies after the change of variables in~\eqref{eq:cgweights-push}.
+
+If~$m_D(x)>4\epsilon$, fix~$X$ and the stable process and choose the first maximizing face~$j$ at~$x$ before integrating the pair. Even two clipped steps leave this score positive. A nonzero error thus requires~$|u_j|\vee|v_j|>2\epsilon D_j$. For some~$W=U,V$ we then have~$|(\sigma W)_j|>4\epsilon\sigma$ since~$D_j\ge1$. Push forward the weighted pair measure by~\eqref{eq:cgweights-push}. On this fixed face divide the deterministic square bound in~\eqref{eq:cgweights-sq} by~$(4\epsilon\sigma)^2$ to get~$O_{\pi,\epsilon}(e_*/\sigma)$, which suffices.
+
+It remains to consider~$r/\sigma<\kappa/100$ and~$\theta<1/10$. Here inserting~$\theta$ could cost an unbounded factor. Instead use the width of the strip swept out by the smaller step. We have~$\|\bar u\|\le\|u\|\le a_0:=2r/\sigma\le2\theta$ since~$R\wedge\sigma\le\sigma$. Write the difference as
+\begin{equation*}
+ [\Delta_u f(x+v)-\Delta_{\bar u}f(x+\bar v)]-
+ [\Delta_u f(x)-\Delta_{\bar u}f(x)]\,.
+\end{equation*}
+If it is nonzero, some first difference crosses zero. Thus~$|\max_j T_j(w)|\le a_0$ at some~$w=x,x+\bar v,x+v$. Let~$j$ maximize this unnormalized score. For~$w=x,x+\bar v$ we have~$m_D(x)\le2\kappa$ and~$|T_j(x)|\le2\kappa D_j$. In either case, if both enlarged steps satisfied~$S$, clipping would preserve all four indicators. Since the error is nonzero, at least one of~$\mathcal L(x,U),\mathcal L(x,V)$ occurs.
+
+For~$w=x+v$ we have~$m_D(x+v)\le a_0$. A witness for~$\mathcal L(x,V)$ gives~$\mathcal L(x+v,v)$ with parameters~$d_0/2,2C_0'+1$ since~$V=2v$. If~$m_D(x)>4\epsilon$, its maximizing face~$i$ has~$|v_i|\ge(4\epsilon-a_0)D_i$ and~$T_i(x+v)\ge-|v_i|$, with the same consequence.
+
+In the remaining case~$S(x,V)$ holds and~$m_D(x)\le4\epsilon$. The strip maximizer cannot come from below~$-200D_j$ at~$x$. Thus~$|T_j(x)|\le2\kappa D_j$. By the same four-corner argument the nonzero error now forces~$\mathcal L(x,U)$.
+
+In each case we have a large-displacement event at~$x_0=x$ or~$x+v$, with
+\begin{equation*}
+ m_D(x_0)\le4\epsilon,\qquad T_j(x_0)\ge-3\kappa D_j\,.
+\end{equation*}
+Treat the finitely many choices of~$w,x_0$ and displacement separately. Given the base points and~$X,y,z$, assign each potential maximizer~$j$ to a label~$l$ maximizing~$|a_{jl}|$. Group by label, sign of~$a_{jl}$ and scale~$2^{-m-1}<|a_{jl}|/D_j\le2^{-m}$, $m\ge0$.
+
+Fix all radial marks except~$s_l$ before testing whether the group wins. Since~$D_j\ge1$ and~$\bar v$ is fixed, all slopes in the group have the same sign and modulus greater than~$2^{-m-1}$. The group maximum of~$T_j(w)$ therefore spends an interval of length at most~$4\cdot2^m a_0$ in~$[-a_0,a_0]$. Boundedness of the radial density gives a conditional probability at most~$C2^m a_0$ of winning in this strip.
+
+If the joint event is feasible, resampling~$s_l$ within~$\epsilon$ of a feasible value in the radial support has uniformly positive probability by compactness. All normalized scores move by at most~$\epsilon$. At~$x_0$ the maximum stays below~$e_0$ and the same face remains active with the same largest component, even if it no longer wins. If the witness displacement at face~$i$ has size at least~$dD_i$, the score change is at most~$\epsilon/d$ times this size. Increase the witness constant by~$\epsilon/d$, taking~$d=d_0/2$ for the translated witness.
+
+The enlarged event requires~$m_D(x_0)\le e_0$, the relaxed witness and an active face in the same group. It requires neither a strip hit nor a win. The conditional probability of the original event is thus at most~$C2^m a_0$ times the probability of this enlarged event. There~$2^m\le W_{e_0}^*(x_0)$ and~$l$ is counted by~$N_{2^{-m-1}}(x_0)$. Average and sum over labels and signs using
+\begin{equation*}
+ \sum_{2^m\le W_{e_0}^*(x_0)}2^m N_{2^{-m-1}}(x_0)\lesssim\mathcal P(x_0)\,.
+\end{equation*}
+Indeed~$N_{2^{-m-1}}\le N_{2^{-m}/8}\le2^{m(\alpha+1)}\mathcal P_0$, so the sum is at most~$C\mathcal P_0(W_{e_0}^*)^{\alpha+2}$. This leaves~$a_0\le2\theta$ multiplying the integrand in~\eqref{eq:cg-cost}. At~$x$ use the amplified outputs and at~$x+v$ use the image~$z$ in place of~$2z$. Integrating over band pairs proves~\eqref{eq:cg-mixed}.
+
