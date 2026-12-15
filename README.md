@@ -1,4 +1,4 @@
-# Sharp rates for stable approximation on rectangles
+# Sharp high-dimensional stable approximation on rectangles
 
 [**Read the manuscript (PDF)**](Stable_Rectangles_v1.1.pdf) · Version 1.1 · December 2026 · 217 pages
 
@@ -40,5 +40,7 @@ Please open a GitHub issue with the version, page number and equation or lemma i
 
 ## Version verification
 
-Manuscript SHA-256: 97eea6257a9c428addb0fa4b59f3caf32bc8fe8da2f727b5a5612e1f56f5725c
-Private record SHA-256: bd2c9a5d19b1ea161f0afc2727b7b5eb0a25d53090fd35de7cfb39c880dc5a6b
+```text
+Manuscript SHA-256: d7c3c309c1b33786dda5813e04836f78738c2a8d6798b7ab4a370162b95b339e
+Private record SHA-256: 96f73c2b66a554b55b50e8739287e6e8b970b89c93d343de36eab55867a043e8
+```
